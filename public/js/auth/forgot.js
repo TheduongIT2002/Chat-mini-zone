@@ -38,7 +38,7 @@ function send_mail_reset() {
             if (res.status === 200) {
                 Swal.fire({
                     title: 'Thông báo',
-                    text: res.success.msg,
+                    text: res.success,
                     backdrop: true,
                     timer: 3500,
                     showConfirmButton: false,

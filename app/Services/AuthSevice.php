@@ -139,12 +139,6 @@ class AuthSevice
     }
 
     public function processSendMailForgotPass($request){
-        $result = [
-            'message' => '',
-            'success' => false,
-        ];
-        DB::beginTransaction();
-
         $validate = Validator::make($request->all(), [
             'email' => 'required|email'
         ], [
@@ -157,42 +151,47 @@ class AuthSevice
                 'message' => $validate->messages(),
                 'success' => false,
             ];
-        }
-        try {
-            $values = $request->post();
-            $code = Str::random(12);
-            $expiresAt = Carbon::now()->addMinutes(2);
+        } else {
+            try {
+                DB::transaction(function () use ($request) {
+                    $values = $request->post();
+                    $code = Str::random(12);
+                    $expiresAt = Carbon::now()->addMinutes(2);
+                    $row = Password_reset::where("email", $values['email'])->first();
 
-            $row = Password_reset::where("email", $values['email'])->first();
+                    if (!$row) {
+                        Password_reset::create([
+                            'email' => $values['email'],
+                            'code' => $code,
+                            'expires_at' => $expiresAt
+                        ]);
+                    } else {
+                        $row->update([
+                            'code' => $code,
+                            'expires_at' => $expiresAt
+                        ]);
+                    }
 
-            if (!$row) {
-                Password_reset::create([
-                    'email' => $values['email'],
-                    'code' => $code,
-                    'expires_at' => $expiresAt
-                ]);
-            } else {
-                $row->update([
-                    'code' => $code,
-                    'expires_at' => $expiresAt
-                ]);
-            }
+                    $user = User::where('email', $values['email'])->first();
 
-            $Users = User::select('*')->where('email', $values['email'])->first();
-            if (!$Users) {
+                    if (empty($user)) {
+                        throw new \Exception(__('auth.email_not_found'));
+                    }
+
+                    Mail::to($user->email)->queue(new sendCodeForgotPassEmail($user, $code));
+                });
+
                 $result = [
-                    'message' => ['fail' => __('auth.email_not_found')],
+                    'message' => __('auth.send_mail_success'),
+                    'success' => true,
+                ];
+            } catch (\Exception $e) {
+                Log::error($e);
+                $result = [
+                    'message' => $e->getMessage(),
                     'success' => false,
                 ];
             }
-            Mail::to($Users->email)->queue(new sendCodeForgotPassEmail($Users, $code ));
-            $result = [
-                'message' => ['msg' => __('auth.send_mail_success')],
-                'success' => true,
-            ];
-        }catch (Exception $e){
-            Log::error($e);
-            DB::rollback();
         }
 
         return $result;

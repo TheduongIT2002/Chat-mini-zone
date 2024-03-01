@@ -103,7 +103,8 @@ class AuthController extends Controller
     }
 
     public function sendMailForgotPassword(Request $request){
-      $sendMail =  $this->authService->processSendMailForgotPass($request);
+        $sendMail = $this->authService->processSendMailForgotPass($request);
+
         if ($sendMail['success']){
             return response()->json([
                 'status' => 200,
@@ -122,5 +123,7 @@ class AuthController extends Controller
         $page_title = trans('auth.confirm_otp');
         return view('pages.auth.form_code', compact('page_title'));
     }
+
+
 
 }
