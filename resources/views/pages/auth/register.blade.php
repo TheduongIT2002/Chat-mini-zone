@@ -226,7 +226,7 @@
     <script>
         {{--var routeAdminAccount = "{{ route('dashboard') }}"--}}
         var routeCheckRegiter = "{{route('auth.handle-register') }}"
-
+        var routeLogin = "{{route('auth.login') }}"
         var phoneInput = document.getElementById('phone-input');
         var cleave = new Cleave(phoneInput, {
             phone: true,
