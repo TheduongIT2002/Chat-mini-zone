@@ -53,7 +53,7 @@ function checkRegiter() {
             if (res.status === 200) {
                 toastr.info('Đăng kí tài khoản thành công!');
                 setTimeout(function (){
-                    window.location = routeAdminAccount
+                    window.location = routeLogin
                 }, 500)
             }
             if (res.status === 400) {
