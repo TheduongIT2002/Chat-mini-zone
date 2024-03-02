@@ -3,14 +3,19 @@
 namespace App\Services;
 
 
+use App\Mail\SendCodeForgotPassEmail;
+use App\Models\password_reset;
 use App\Models\User;
 use Exception;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use App\Mail\RegistrationSuccessEmail;
+use Illuminate\Support\Facades\Mail;
 
 class AuthSevice
 {
@@ -65,6 +70,7 @@ class AuthSevice
             'message' => '',
             'success' => false,
         ];
+        DB::beginTransaction();
 
         $validator = Validator::make($request->all(), [
             'phone' => 'required|min:10',
@@ -99,28 +105,20 @@ class AuthSevice
                 'success' => false,
             ];
         }
-        DB::beginTransaction();
         try {
-            $href = Str::slug($request->name);
-            $href_count = 0;
-            while (User::where('href', $href)->exists()) {
-                $href_count++;
-                $href = Str::slug($request->name) . '-' . $href_count;
-            }
-
             $save = User::create([
                 'name' => $request->name,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
                 'phone' => $request->phone,
                 'address' => $request->address,
-                'href' => $href,
                 'province' => $request->province,
                 'district' => $request->district,
                 'wards' => $request->wards
             ]);
             DB::commit();
             if ($save) {
+                Mail::to($save->email)->queue(new RegistrationSuccessEmail($save));
                 Auth::login($save);
                 $result = [
                     'message' => 'Tạo tài khoản thành công',
@@ -135,6 +133,65 @@ class AuthSevice
         } catch (Exception $e) {
             Log::error($e);
             DB::rollback();
+        }
+
+        return $result;
+    }
+
+    public function processSendMailForgotPass($request){
+        $validate = Validator::make($request->all(), [
+            'email' => 'required|email'
+        ], [
+            'email.required' => __('auth.email_required'),
+            'email.email' => __('auth.email')
+        ]);
+
+        if ($validate->fails()) {
+            $result = [
+                'message' => $validate->messages(),
+                'success' => false,
+            ];
+        } else {
+            try {
+                DB::transaction(function () use ($request) {
+                    $values = $request->post();
+                    $code = Str::random(12);
+                    $expiresAt = Carbon::now()->addMinutes(2);
+                    $row = Password_reset::where("email", $values['email'])->first();
+
+                    if (!$row) {
+                        Password_reset::create([
+                            'email' => $values['email'],
+                            'code' => $code,
+                            'expires_at' => $expiresAt
+                        ]);
+                    } else {
+                        $row->update([
+                            'code' => $code,
+                            'expires_at' => $expiresAt
+                        ]);
+                    }
+
+                    $user = User::where('email', $values['email'])->first();
+
+                    if (empty($user)) {
+                        throw new \Exception(__('auth.email_not_found'));
+                    }
+
+                    Mail::to($user->email)->queue(new sendCodeForgotPassEmail($user, $code));
+                });
+
+                $result = [
+                    'message' => __('auth.send_mail_success'),
+                    'success' => true,
+                ];
+            } catch (\Exception $e) {
+                Log::error($e);
+                $result = [
+                    'message' => $e->getMessage(),
+                    'success' => false,
+                ];
+            }
         }
 
         return $result;
