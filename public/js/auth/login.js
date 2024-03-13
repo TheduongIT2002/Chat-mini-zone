@@ -30,7 +30,7 @@ function checkLogin() {
                 // Xử lý thành công
                 toastr.info('Đăng nhập thành công!');
                 setTimeout(function (){
-                    window.location = routeAdminAccount;
+                    window.location = routeProfile;
                 }, 500)
             }
             if (res.status === 400) {

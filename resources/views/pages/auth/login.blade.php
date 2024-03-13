@@ -1,4 +1,3 @@
-
 @extends('templates.auth.master')
 @section('content')
     <style>
@@ -56,12 +55,14 @@
                                                 oninput="checkPassword()">
                                             <label for="password">Mật khẩu *</label>
                                         </div>
-                                        <span class="input-group-text cursor-pointer" id="multicol-confirm-password2"><i class="mdi mdi-eye-off-outline"></i></span>
+                                        <span class="input-group-text cursor-pointer" id="multicol-confirm-password2"><i
+                                                class="mdi mdi-eye-off-outline"></i></span>
                                     </div>
                                 </div>
                                 <div class="invalid-feedback-pw"></div>
                                 <div id="defaultFormControlHelp" class="form-text">
-                                    Mật khẩu phải từ 8 đến 64 kí tự, chứa các ký tự a-z, A-Z, và 0-9, không bao gồm khoảng trắng và tiếng Việt có dấu
+                                    Mật khẩu phải từ 8 đến 64 kí tự, chứa các ký tự a-z, A-Z, và 0-9, không bao gồm
+                                    khoảng trắng và tiếng Việt có dấu
                                 </div>
                             </div>
                             <div style="color: red; padding-bottom: 10px" class="invalid-feedback-fail"></div>
@@ -92,19 +93,20 @@
                         </div>
 
                         <div class="d-flex justify-content-center gap-2">
-{{--                            <a href="{{url('dang-nhap/facebook')}}" class="btn btn-icon btn-lg rounded-pill btn-text-facebook">--}}
-{{--                                <i class="tf-icons mdi mdi-24px mdi-facebook"></i>--}}
-{{--                            </a>--}}
+                            {{--                            <a href="{{url('dang-nhap/facebook')}}" class="btn btn-icon btn-lg rounded-pill btn-text-facebook">--}}
+                            {{--                                <i class="tf-icons mdi mdi-24px mdi-facebook"></i>--}}
+                            {{--                            </a>--}}
 
-{{--                            <a href="{{url('dang-nhap/twitter')}}" class="btn btn-icon btn-lg rounded-pill btn-text-twitter">--}}
-{{--                                <i class="tf-icons mdi mdi-24px mdi-twitter"></i>--}}
-{{--                            </a>--}}
+                            {{--                            <a href="{{url('dang-nhap/twitter')}}" class="btn btn-icon btn-lg rounded-pill btn-text-twitter">--}}
+                            {{--                                <i class="tf-icons mdi mdi-24px mdi-twitter"></i>--}}
+                            {{--                            </a>--}}
 
-{{--                            <a href="javascript:;" class="btn btn-icon btn-lg rounded-pill btn-text-github">--}}
-{{--                                <i class="tf-icons mdi mdi-apple-icloud"></i>--}}
-{{--                            </a>--}}
+                            {{--                            <a href="javascript:;" class="btn btn-icon btn-lg rounded-pill btn-text-github">--}}
+                            {{--                                <i class="tf-icons mdi mdi-apple-icloud"></i>--}}
+                            {{--                            </a>--}}
 
-                            <a href="{{route('auth.login-google')}}" class="btn btn-icon btn-lg rounded-pill btn-text-google-plus">
+                            <a href="{{route('auth.login-google')}}"
+                               class="btn btn-icon btn-lg rounded-pill btn-text-google-plus">
                                 <i class="tf-icons mdi mdi-24px mdi-google"></i>
                             </a>
                         </div>
@@ -125,7 +127,7 @@
 @push('js')
     <script>
         var routeCheckLogin = "{{ route('auth.check-login') }}"
-        {{--var routeAdminAccount = "{{ route('dashboard') }}"--}}
+        var routeProfile = "{{ route('users.profile') }}"
     </script>
     <script src="{{ url('js/auth/login.js') }}"></script>
 @endpush
