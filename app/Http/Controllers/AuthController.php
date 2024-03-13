@@ -92,7 +92,7 @@ class AuthController extends Controller
             ]);
             Auth::login($newUser, true);
         }
-        return redirect()->to('/');
+        return redirect()->to('profile');
     }
     /* end login google */
 
@@ -124,6 +124,13 @@ class AuthController extends Controller
         return view('pages.auth.form_code', compact('page_title'));
     }
 
+    public function logout(Request $request){
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect(route('auth.login'));
+    }
 
 
 }
