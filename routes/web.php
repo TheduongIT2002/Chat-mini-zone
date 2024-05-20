@@ -51,4 +51,7 @@ Route::group(['as' => 'users.', 'middleware' => 'auth'], function (Router $route
 
     $router->post('chat/message',[UserController::class, 'messageReceived'])->name('chat-message');
     /* send message */
+
+
+
 });

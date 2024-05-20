@@ -61,5 +61,8 @@ class User extends Authenticatable
 
             $user->href = $slug;
         });
+
     }
+
+
 }

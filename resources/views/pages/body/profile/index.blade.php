@@ -470,10 +470,8 @@
                                                     </span>
                                                 <div class="user-content">
                                                     <h6 class="line-height-0">Elizabeth Elliott</h6>
-                                                    <p class="medium-small blue-grey-text text-lighten-3 pt-3">Thank
-                                                        you</p>
+                                                    <p id="user-status" class="medium-small blue-grey-text text-lighten-3 pt-3">online</p>
                                                 </div>
-                                                <span class="secondary-content medium-small">5.00 AM</span>
                                             </li>
                                         </ul>
                                     </div>
@@ -609,5 +607,5 @@
     </div>
 @endsection
 @push('js')
-    <script src="{{url('js/body/profile.js')}}"></script>
+    <script src="{{url('js/body/profile.js')}}"></script
 @endpush
