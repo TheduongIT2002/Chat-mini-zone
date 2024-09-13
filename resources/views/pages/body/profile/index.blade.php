@@ -501,21 +501,6 @@
                                         <p class="medium-small">How can we help? We're here for you!</p>
                                     </div>
                                 </li>
-                                <li class="collection-item display-flex avatar pl-5 pb-0" data-target="slide-out-chat">
-                                        <span class="avatar-status avatar-online avatar-50"><img
-                                                src="template/body/images/avatar/avatar-7.png" alt="avatar"/>
-                                        </span>
-                                    <div class="user-content speech-bubble">
-                                        <p class="medium-small">I am looking for the best admin template.?</p>
-                                    </div>
-                                </li>
-                                <li class="collection-item display-flex avatar justify-content-end pl-5 pb-0"
-                                    data-target="slide-out-chat">
-                                    <div class="user-content speech-bubble-right">
-                                        <p class="medium-small">Materialize admin is the responsive materializecss admin
-                                            template.</p>
-                                    </div>
-                                </li>
 
                                 <li class="collection-item display-grid width-100 center-align">
                                     <p>8:20 a.m.</p>
@@ -543,59 +528,15 @@
                                         <p class="medium-small">How can I purchase it?</p>
                                     </div>
                                 </li>
-
-                                <li class="collection-item display-grid width-100 center-align">
-                                    <p>9:00 a.m.</p>
-                                </li>
-
-                                <li class="collection-item display-flex avatar justify-content-end pl-5 pb-0"
-                                    data-target="slide-out-chat">
-                                    <div class="user-content speech-bubble-right">
-                                        <p class="medium-small">From ThemeForest.</p>
-                                    </div>
-                                </li>
-                                <li class="collection-item display-flex avatar justify-content-end pl-5 pb-0"
-                                    data-target="slide-out-chat">
-                                    <div class="user-content speech-bubble-right">
-                                        <p class="medium-small">Only $24</p>
-                                    </div>
-                                </li>
-                                <li class="collection-item display-flex avatar pl-5 pb-0" data-target="slide-out-chat">
-                                        <span class="avatar-status avatar-online avatar-50"><img
-                                                src="template/body/images/avatar/avatar-7.png" alt="avatar"/>
-                                        </span>
-                                    <div class="user-content speech-bubble">
-                                        <p class="medium-small">Ohh! Thank you.</p>
-                                    </div>
-                                </li>
-                                <li class="collection-item display-flex avatar pl-5 pb-0" data-target="slide-out-chat">
-                                        <span class="avatar-status avatar-online avatar-50"><img
-                                                src="template/body/images/avatar/avatar-7.png" alt="avatar"/>
-                                        </span>
-                                    <div class="user-content speech-bubble">
-                                        <p class="medium-small">I will purchase it for sure.</p>
-                                    </div>
-                                </li>
-                                <li class="collection-item display-flex avatar justify-content-end pl-5 pb-0"
-                                    data-target="slide-out-chat">
-                                    <div class="user-content speech-bubble-right">
-                                        <p class="medium-small">Great, Feel free to get in touch on</p>
-                                    </div>
-                                </li>
-                                <li class="collection-item display-flex avatar justify-content-end pl-5 pb-0"
-                                    data-target="slide-out-chat">
-                                    <div class="user-content speech-bubble-right">
-                                        <p class="medium-small">https://pixinvent.ticksy.com/</p>
-                                    </div>
-                                </li>
                             </ul>
                         </li>
                         <li class="center-align chat-footer">
-                            <form class="col s12" onsubmit="slideOutChat()" action="javascript:void(0);">
+                            <form class="col s12" action="javascript:void(0);">
                                 <div class="input-field">
-                                    <input id="icon_prefix" type="text" class="search"/>
+                                    <input id="input-message"  name="message" type="text" class="message"/>
+                                    <input type="hidden" id="chat-id" value="1">
                                     <label for="icon_prefix">Type here..</label>
-                                    <a onclick="slideOutChat()"><i class="material-icons prefix">send</i></a>
+                                    <a id="send-message"><i class="material-icons prefix">send</i></a>
                                 </div>
                             </form>
                         </li>
@@ -607,5 +548,34 @@
     </div>
 @endsection
 @push('js')
-    <script src="{{url('js/body/profile.js')}}"></script
+    <script src="{{url('js/body/profile.js')}}"></script>
+    <script src="{{ mix('js/app.js') }}"></script>
+    <script>
+        $('#send-message').on('click', function () {
+            var message = $('#input-message').val();
+            var chatId = $('#chat-id').val();
+            $.ajax({
+                url: '{{ route('chat.message') }}',
+                type: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                data: {
+                    message: message,
+                    chat_id: chatId
+                },
+                success: function (response) {
+                    var messageHtml = `
+                <li class="collection-item display-flex avatar justify-content-end pl-5 pb-0">
+                    <div class="user-content speech-bubble-right">
+                        <p class="medium-small">${response.message.message}</p>
+                    </div>
+                </li>
+            `;
+                    $('#slide-out-chat .collection').append(messageHtml);
+                    $('#input-message').val('');
+                }
+            });
+        });
+    </script>
 @endpush

@@ -48,10 +48,8 @@ Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $route
 
 Route::group(['as' => 'users.', 'middleware' => 'auth'], function (Router $router) {
     $router->get('profile', [UserController::class, 'profile'])->name('profile');
+});
 
-    $router->post('chat/message',[UserController::class, 'messageReceived'])->name('chat-message');
-    /* send message */
-
-
-
+Route::group(['as' => 'chat.', 'middleware' => 'auth'], function (Router $router) {
+     $router->post('/send-message', [\App\Http\Controllers\MessageController::class, 'store'])->name('message');
 });

@@ -15,8 +15,9 @@ return new class extends Migration
     {
         Schema::create('messages', function (Blueprint $table) {
             $table->id();
-            $table->text('content');
+            $table->text('message');
             $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('chat_id');
             $table->timestamps();
         });
     }
