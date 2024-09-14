@@ -19,10 +19,8 @@
                     <div class="app-brand justify-content-center mt-5">
                         <a href="javascript:;" class="app-brand-link gap-2">
                 <span class="app-brand-logo demo">
-                 <img src="{{url('uploads/logo/icon-logo.png')}}" alt="">
-                </span>
-                            <span class="app-brand-text demo text-heading fw-bold">Chat Zone</span>
-                        </a>
+                 <img src="{{url('uploads/logo/icon-logo.jpg')}}" alt="" style="width: 250px">
+                </span> </a>
                     </div>
                     <!-- /Logo -->
                     <div class="card-body mt-2">

@@ -26,8 +26,8 @@ function send_mail_reset() {
         },
         success: function (res) {
             if (res.status === 400) {
-                if (res.errors.email) {
-                    toastr.error(res.errors.email);
+                if (res.errors) {
+                    toastr.error(res.errors);
                     frm.find('button').text("Xác nhận").removeAttr('disabled');
                 }
                 if (res.errors.fail) {
@@ -80,7 +80,9 @@ function reset_pass() {
             confirm_password:confirm_password
         },
         success: function (res) {
+
             if (res.status === 400) {
+
                 if (res.errors.confirm_password) {
                     confirm_passwordInput.addClass('error')
                     $('.pass-cf').css('border-color', 'red')
@@ -134,7 +136,7 @@ function reset_pass() {
             if (res.status === 200) {
                 toastr.info('Thay đổi mật khẩu thành công!');
                 setTimeout(function (){
-                    window.location = routeAdminAccount
+                    window.location = routeUserProfile
                 }, 500)
             }
         }

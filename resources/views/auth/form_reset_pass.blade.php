@@ -1,11 +1,3 @@
-<?php
-
-use App\Models\Setting;
-
-$setting = Setting::select('*')->first();
-
-
-?>
 
 @extends('templates.auth.master')
 @section('content')
@@ -40,10 +32,8 @@ $setting = Setting::select('*')->first();
                     <div class="app-brand justify-content-center mt-5">
                         <a href="javascript:;" class="app-brand-link gap-2">
                 <span class="app-brand-logo demo">
-                 <img src="{{url($setting->logo)}}" alt="">
-                </span>
-                            <span class="app-brand-text demo text-heading fw-bold">{{$setting->name_web}}</span>
-                        </a>
+                 <img src="{{url('uploads/logo/icon-logo.jpg')}}" alt="" style="width: 250px">
+                </span> </a>
                     </div>
                     <!-- /Logo -->
                     <!-- Reset Password -->
@@ -120,8 +110,8 @@ $setting = Setting::select('*')->first();
 @endsection
 @push('js')
     <script>
-        var routeAdminAccount = "{{ route('dashboard') }}"
-        var routeSaveResetPass = "{{route('saveResetPass')}}"
+        var routeUserProfile = "{{ route('users.profile') }}"
+        var routeSaveResetPass = "{{route('auth.handle-reset-pass')}}"
     </script>
     <script src="{{ url('js/auth/forgot.js') }}"></script>
 @endpush

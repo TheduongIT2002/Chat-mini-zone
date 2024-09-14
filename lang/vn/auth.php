@@ -20,6 +20,7 @@ return [
     'password_new_suitable' => 'Mật khẩu mới không hợp lệ',
     'password_auth_suitable' => 'Mật khẩu không hợp lệ',
 
+
     'password_confirm_required' => 'Bạn vui lòng không để trống trường Nhập lại mật khẩu',
     'password_confirm_required_with' => 'Mật khẩu nhập lại không khớp nhau',
     'password_cf_suitable' => 'Mật khẩu nhập lại không hợp lệ',
@@ -77,4 +78,5 @@ return [
     'confirm_otp'  => 'Quên Mật Khẩu',
 
     'send_mail_success' => 'Hệ thống đã gửi cho bạn một mã xác nhận. Bạn vui lòng kiểm tra hòm thư để nhập mã xác nhận của mình',
+
 ];
