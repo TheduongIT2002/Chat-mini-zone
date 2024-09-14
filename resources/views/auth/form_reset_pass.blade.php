@@ -1,11 +1,3 @@
-<?php
-
-use App\Models\Setting;
-
-$setting = Setting::select('*')->first();
-
-
-?>
 
 @extends('templates.auth.master')
 @section('content')
@@ -119,7 +111,7 @@ $setting = Setting::select('*')->first();
 @push('js')
     <script>
         var routeUserProfile = "{{ route('users.profile') }}"
-        var routeSaveResetPass = "{{route('auth.reset-password')}}"
+        var routeSaveResetPass = "{{route('auth.handle-reset-pass')}}"
     </script>
     <script src="{{ url('js/auth/forgot.js') }}"></script>
 @endpush

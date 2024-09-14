@@ -80,7 +80,9 @@ function reset_pass() {
             confirm_password:confirm_password
         },
         success: function (res) {
+
             if (res.status === 400) {
+
                 if (res.errors.confirm_password) {
                     confirm_passwordInput.addClass('error')
                     $('.pass-cf').css('border-color', 'red')

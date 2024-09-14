@@ -45,7 +45,8 @@ Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $route
     $router->get('code', [AuthController::class, 'formCode'])->name('form-code');
     $router->post('check/code', [AuthController::class, 'checkCode'])->name('check-code');
 
-    $router->get('reset/password', [AuthController::class, 'saveResetPass'])->name('reset-password');
+    $router->get('reset/password', [AuthController::class, 'resetPass'])->name('reset-password');
+    $router->post('reset/password', [AuthController::class, 'handleResetPass'])->name('handle-reset-pass');
     /* end forgot pass */
 });
 /* end auth */

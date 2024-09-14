@@ -244,14 +244,14 @@ class AuthSevice
             'password' => 'required|min:8|max:64|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d\s]+$/u',
             'confirm_password' => 'required|required_with:password|same:password'
         ], [
-            'password.required' => __('errors.password_required'),
-            'password.min' => __('errors.password_min'),
-            'password.max' => __('errors.password_max'),
-            'password.regex' => __('errors.password_suitable'),
+            'password.required' => __('auth.password_required'),
+            'password.min' => __('auth.password_min'),
+            'password.max' => __('auth.password_max'),
+            'password.regex' => __('auth.password_auth_suitable'),
 
-            'confirm_password.required' => __('errors.password_confirm_required'),
-            'confirm_password.required_with' => __('errors.password_confirm_required_with'),
-            'confirm_password.same' => __('errors.password_confirm_required_with'),
+            'confirm_password.required' => __('auth.password_confirm_required'),
+            'confirm_password.required_with' => __('auth.password_confirm_required_with'),
+            'confirm_password.same' => __('auth.password_confirm_required_with'),
         ]);
 
         if ($validator->fails()) {

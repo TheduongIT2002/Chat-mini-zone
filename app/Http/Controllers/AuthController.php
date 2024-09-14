@@ -147,7 +147,7 @@ class AuthController extends Controller
     }
 
 
-    public function saveResetPass($request)
+    public function handleResetPass(Request $request)
     {
         $result = $this->authService->processSaveResetPass($request);
 
