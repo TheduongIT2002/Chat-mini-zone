@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Broadcast;
 class UserController extends Controller
 {
     public function profile(){
-        return view('pages.body.profile.index');
+        return view('websites.pages.users.profile');
     }
 
     public function messageReceived(Request $req){

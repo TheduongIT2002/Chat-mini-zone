@@ -14,16 +14,14 @@ function check_code() {
         },
         dataType: "json",
         success: function (res) {
+            console.log(res)
             if (res.status === 400) {
-                if (res.errors.code) {
-                    toastr.error(res.errors.code);
-                }
                 if (res.errors.fail) {
                     toastr.error(res.errors.fail);
                 }
             }
             if (res.status === 200) {
-                window.location = routeResetPass
+                window.location = routeResetPass;
             }
         }
     })

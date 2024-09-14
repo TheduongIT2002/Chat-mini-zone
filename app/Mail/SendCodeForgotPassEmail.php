@@ -8,6 +8,7 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Lang;
 
 class SendCodeForgotPassEmail extends Mailable
 {
@@ -33,7 +34,7 @@ class SendCodeForgotPassEmail extends Mailable
     public function envelope()
     {
         return new Envelope(
-            subject: 'CHAT MINI ZONE - Lấy lại mật khẩu',
+            subject: 'CHAT MINI ZONE - Đăng kí tài khoản',
         );
     }
 
@@ -45,7 +46,7 @@ class SendCodeForgotPassEmail extends Mailable
     public function content()
     {
         return new Content(
-            view: 'pages.email.reset_pass',
+            view: 'websites.email.reset_pass',
         );
     }
 

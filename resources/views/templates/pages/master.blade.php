@@ -2,14 +2,14 @@
 <html class="loading" lang="en" data-textdirection="ltr">
 <!-- BEGIN: Head-->
 
-@include('templates.body.layout.head')
+@include('templates.pages.partials.head')
 <!-- END: Head-->
 
 <body class="horizontal-layout page-header-light horizontal-menu preload-transitions 2-columns   " data-open="click"
       data-menu="horizontal-menu" data-col="2-columns">
 
 <!-- BEGIN: Header-->
-@include('templates.body.layout.header')
+@include('templates.pages.partials.header')
 <!-- END: Header-->
 <ul class="display-none" id="default-search-main">
     <li class="auto-suggestion-title"><a class="collection-item" href="#">
@@ -91,7 +91,8 @@
                     <div class="avatar"><img class="circle" src="template/body/images/avatar/avatar-10.png" width="30"
                                              alt="sample image"></div>
                     <div class="member-info display-flex flex-column"><span
-                            class="black-text">Milena Gibson</span><small class="grey-text">Digital Marketing</small>
+                            class="black-text">Milena Gibson</span><small class="grey-text">Digital
+                            Marketing</small>
                     </div>
                 </div>
             </div>
@@ -114,12 +115,13 @@
 </ul>
 <ul class="display-none" id="search-not-found">
     <li class="auto-suggestion"><a class="collection-item display-flex align-items-center" href="#"><span
-                class="material-icons">error_outline</span><span class="member-info">No results found.</span></a></li>
+                class="material-icons">error_outline</span><span class="member-info">No results found.</span></a>
+    </li>
 </ul>
 
 
 <!-- BEGIN: SideNav-->
-@include('templates.body.layout.aside')
+@include('templates.pages.partials.aside')
 <!-- END: SideNav-->
 
 <!-- BEGIN: Page Main-->
@@ -130,9 +132,9 @@
 <!-- END: Page Main-->
 
 <!-- BEGIN: Footer-->
-@include('templates.body.layout.footer')
+@include('templates.pages.partials.footer')
 <!-- END: Footer-->
-@include('templates.body.layout.script')
+@include('templates.pages.partials.script')
 <script src="{{asset('js/app.js')}}"></script>
 @stack('js')
 </body>

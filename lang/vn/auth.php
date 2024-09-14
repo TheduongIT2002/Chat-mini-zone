@@ -77,4 +77,5 @@ return [
     'confirm_otp'  => 'Quên Mật Khẩu',
 
     'send_mail_success' => 'Hệ thống đã gửi cho bạn một mã xác nhận. Bạn vui lòng kiểm tra hòm thư để nhập mã xác nhận của mình',
+
 ];

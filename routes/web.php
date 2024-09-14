@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MessageController;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
@@ -29,7 +30,7 @@ Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $route
 
     $router->get('/', [AuthController::class, 'Login'])->name('login');
     $router->post('check/login', [AuthController::class, 'checkLogin'])->name('check-login');
-     /* end login */
+    /* end login */
 
     $router->get('register', [AuthController::class, 'Register'])->name('register');
     $router->post('handle/register', [AuthController::class, 'handleRegister'])->name('handle-register');
@@ -37,11 +38,14 @@ Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $route
 
     $router->get('login/google', [AuthController::class, 'loginGoogle'])->name('login-google');
     $router->get('auth/google/callback', [AuthController::class, 'loginGoogleCallback'])->name('login-google-callback');
-   /* end login google */
+    /* end login google */
 
-    $router->get('forgot/password', [AuthController::class, 'forgotPassword'])->name('forgot-Pass');
+    $router->get('forgot/password', [AuthController::class, 'forgotPassword'])->name('forgot-password');
     $router->post('send/email/forgot/password', [AuthController::class, 'sendMailForgotPassword'])->name('send-mail-forgot-pass');
     $router->get('code', [AuthController::class, 'formCode'])->name('form-code');
+    $router->post('check/code', [AuthController::class, 'checkCode'])->name('check-code');
+
+    $router->get('reset/password', [AuthController::class, 'saveResetPass'])->name('reset-password');
     /* end forgot pass */
 });
 /* end auth */
@@ -51,5 +55,5 @@ Route::group(['as' => 'users.', 'middleware' => 'auth'], function (Router $route
 });
 
 Route::group(['as' => 'chat.', 'middleware' => 'auth'], function (Router $router) {
-     $router->post('/send-message', [\App\Http\Controllers\MessageController::class, 'store'])->name('message');
+    $router->post('/send-message', [MessageController::class, 'store'])->name('message');
 });

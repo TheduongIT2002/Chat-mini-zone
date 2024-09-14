@@ -1,8 +1,8 @@
-@extends('templates.body.master')
+@extends('templates.pages.master')
 @section('content')
     <div class="row">
         <div class="pt-1 pb-0" id="breadcrumbs-wrapper">
-            <hr >
+            <hr>
             <!-- Search for small screen-->
             <div class="container">
                 <div class="row">
@@ -470,7 +470,9 @@
                                                     </span>
                                                 <div class="user-content">
                                                     <h6 class="line-height-0">Elizabeth Elliott</h6>
-                                                    <p id="user-status" class="medium-small blue-grey-text text-lighten-3 pt-3">online</p>
+                                                    <p id="user-status"
+                                                       class="medium-small blue-grey-text text-lighten-3 pt-3">
+                                                        online</p>
                                                 </div>
                                             </li>
                                         </ul>
@@ -533,7 +535,7 @@
                         <li class="center-align chat-footer">
                             <form class="col s12" action="javascript:void(0);">
                                 <div class="input-field">
-                                    <input id="input-message"  name="message" type="text" class="message"/>
+                                    <input id="input-message" name="message" type="text" class="message"/>
                                     <input type="hidden" id="chat-id" value="1">
                                     <label for="icon_prefix">Type here..</label>
                                     <a id="send-message"><i class="material-icons prefix">send</i></a>

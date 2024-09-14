@@ -10,6 +10,7 @@ use Exception;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
@@ -195,6 +196,89 @@ class AuthSevice
         }
 
         return $result;
+    }
+
+    public function checkCode( $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'code' => 'required',
+        ], [
+            'code.required' => __('errors.code_required'),
+        ]);
+
+        if ($validator->fails()) {
+            return [
+                'success' => false,
+                'errors' => $validator->messages()
+            ];
+        }
+
+        $code = $request->post('code');
+        $row = Password_reset::where('code', $code)->first();
+
+        if ($row) {
+            $expiresAt = Carbon::parse($row->expires_at);
+            if (Carbon::now()->lte($expiresAt)) {
+                $user = User::where('email', $row->email)->first();
+                session(['user_id' => $user->id]);
+                $row->delete();
+                session()->put('otp_authenticated', true);
+                return ['success' => true];
+            } else {
+                return [
+                    'success' => false,
+                    'errors' => ['fail' => __('auth.code_expired')]
+                ];
+            }
+        } else {
+            return [
+                'success' => false,
+                'errors' => ['fail' => __('auth.code_check_fail')]
+            ];
+        }
+    }
+
+    public function processSaveResetPass( $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'password' => 'required|min:8|max:64|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d\s]+$/u',
+            'confirm_password' => 'required|required_with:password|same:password'
+        ], [
+            'password.required' => __('errors.password_required'),
+            'password.min' => __('errors.password_min'),
+            'password.max' => __('errors.password_max'),
+            'password.regex' => __('errors.password_suitable'),
+
+            'confirm_password.required' => __('errors.password_confirm_required'),
+            'confirm_password.required_with' => __('errors.password_confirm_required_with'),
+            'confirm_password.same' => __('errors.password_confirm_required_with'),
+        ]);
+
+        if ($validator->fails()) {
+            return [
+                'success' => false,
+                'errors' => $validator->messages()
+            ];
+        }
+
+        $user_id = session('user_id');
+        $user = User::find($user_id);
+        if ($user) {
+            $user->update([
+                'password' => Hash::make($request->password)
+            ]);
+            Auth::login($user);
+            session()->forget('user_id');
+            return [
+                'success' => true,
+                'msg' => 'Đổi mật khẩu thành công và đã đăng nhập vào website'
+            ];
+        } else {
+            return [
+                'success' => false,
+                'msg' => 'Có lỗi xảy ra, vui lòng thử lại sau'
+            ];
+        }
     }
 
 }
