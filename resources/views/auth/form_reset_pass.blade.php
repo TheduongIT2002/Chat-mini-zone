@@ -100,10 +100,10 @@
                 <!-- /Reset Password -->
                 <img
                     alt="mask"
-                    src="{{url('themes/auth/img/illustrations/auth-basic-reset-password-mask-light.png')}}"
+                    src="{{url('template/auth/img/illustrations/auth-basic-register-mask-light.png')}}"
                     class="authentication-image d-none d-lg-block"
-                    data-app-light-img="illustrations/auth-basic-reset-password-mask-light.png"
-                    data-app-dark-img="illustrations/auth-basic-reset-password-mask-dark.png"/>
+                    data-app-light-img="illustrations/auth-basic-register-mask-light.png"
+                    data-app-dark-img="illustrations/auth-basic-register-mask-dark.png"/>
             </div>
         </div>
     </div>

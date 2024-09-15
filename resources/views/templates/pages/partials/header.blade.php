@@ -7,7 +7,7 @@
                         <img src="{{url('uploads/logo/icon-logo.jpg')}}" alt="materialize logo" style="width: 100px; border-radius: 30%; padding: 10px 10px">
                     </li>
                 </ul>
-                <ul class="navbar-list right">
+                <ul class="navbar-list right" style="padding: 20px 10px ">
                     <li class="dropdown-language"><a class="waves-effect waves-block waves-light translation-button"
                                                      href="javascript:void(0);" data-target="translation-dropdown"><span
                                 class="flag-icon flag-icon-gb"></span></a></li>
