@@ -27,7 +27,7 @@
                         <h4 class="mb-2 fw-semibold">Chào bạn đến với chat zone! 👋</h4>
                         <p class="mb-4">Vui lòng đăng nhập hoặc đăng ký để truy cập hệ thống</p>
 
-                        <form onsubmit="event.preventDefault(); return checkLogin()" id="formAuthentication"
+                        <form onsubmit="event.preventDefault(); return checkLogin()" id="formAuthentication "
                               class="mb-3 frm_check_login" method="POST">
                             <div class="form-floating form-floating-outline mb-3">
                                 <input

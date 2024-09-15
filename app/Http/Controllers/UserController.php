@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\Broadcast;
 class UserController extends Controller
 {
     public function profile(){
-        return view('websites.pages.users.profile');
+        $user = auth()->user();
+        return view('websites.pages.users.profile', compact('user'));
     }
 
     public function messageReceived(Request $req){
