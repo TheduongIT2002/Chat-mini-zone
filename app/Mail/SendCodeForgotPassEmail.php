@@ -46,7 +46,7 @@ class SendCodeForgotPassEmail extends Mailable
     public function content()
     {
         return new Content(
-            view: 'websites.email.reset_pass',
+            view: 'websites.email.reset-pass',
         );
     }
 
