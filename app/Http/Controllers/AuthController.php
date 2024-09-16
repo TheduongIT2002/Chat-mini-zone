@@ -99,7 +99,7 @@ class AuthController extends Controller
     public function forgotPassword()
     {
         $page_title = __('auth.for_got_pass');
-        return view('auth.forgot_password', compact('page_title'));
+        return view('auth.forgot-password', compact('page_title'));
     }
 
     public function sendMailForgotPassword(Request $request){
@@ -121,7 +121,7 @@ class AuthController extends Controller
     public function formCode()
     {
         $page_title = trans('auth.confirm_otp');
-        return view('auth.form_code', compact('page_title'));
+        return view('auth.form-code', compact('page_title'));
     }
 
     public function checkCode(Request $request)
@@ -143,7 +143,7 @@ class AuthController extends Controller
     {
         $page_title = 'Đổi mật khẩu';
 
-        return view('auth.form_reset_pass', compact('page_title'));
+        return view('auth.form-reset-pass', compact('page_title'));
     }
 
 

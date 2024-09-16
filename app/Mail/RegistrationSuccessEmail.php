@@ -45,7 +45,7 @@ class RegistrationSuccessEmail extends Mailable
     public function content()
     {
         return new Content(
-            view: 'websites.email.registration_success',
+            view: 'websites.email.registration-success',
         );
     }
 
