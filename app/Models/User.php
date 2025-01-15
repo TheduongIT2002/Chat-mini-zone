@@ -21,7 +21,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'id','name','birthday', 'email', 'password','phone','avatar','cover','address','href',
-        'province','district','deleted','wards'
+        'province','district','deleted','wards','is_online', 'last_active_at'
     ];
 
     /**
@@ -60,9 +60,33 @@ class User extends Authenticatable
             }
 
             $user->href = $slug;
+
+
         });
 
     }
 
+
+    public function getAvatarAttribute($value)
+    {
+        return $value ?:  'uploads/image/avatar_default.png';
+    }
+
+    // Danh sách những người mà user này đã follow
+    public function following()
+    {
+        return $this->belongsToMany(User::class, 'followers', 'follower_id', 'followed_id');
+    }
+
+    // Danh sách những người đã follow user này
+    public function followers()
+    {
+        return $this->belongsToMany(User::class, 'followers', 'followed_id', 'follower_id');
+    }
+
+    public function message()
+    {
+        return $this->hasMany(Message::class, 'sender_id');
+    }
 
 }

@@ -15,12 +15,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
+
        $this->app->singleton(MessageRepository::class, function ($app) {
             return new MessageRepository();
         });
        $this->app->singleton(MessageService::class, function ($app) {
             return new MessageService($app->make(MessageRepository::class));
         });
+
     }
 
     /**

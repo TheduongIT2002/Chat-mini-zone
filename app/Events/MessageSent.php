@@ -10,30 +10,39 @@ use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 use App\Models\User;
+use Illuminate\Support\Facades\Log;
 
 class MessageSent implements ShouldBroadcast
 {
-    use Dispatchable, InteractsWithSockets, SerializesModels;
-
-
-    public $message;
-
-    /**
-     * Create a new event instance.
-     */
-    public function __construct( $message)
+    public function __construct($message)
     {
-
         $this->message = $message;
+        \Log::info("Broadcasting message: ", $message->toArray());
     }
 
-    /**
-     * Get the channels the event should broadcast on.
-     *
-     * @return array<int, \Illuminate\Broadcasting\Channel>
-     */
     public function broadcastOn()
     {
-        return new PrivateChannel('chat.' . $this->message->chat_id);
+        $senderId = $this->message->sender_id;
+        $receiverId = $this->message->receiver_id;
+
+        $chatId = $senderId < $receiverId
+            ? "chat.{$senderId}.{$receiverId}"
+            : "chat.{$receiverId}.{$senderId}";
+
+
+        return new PrivateChannel($chatId);
+    }
+
+    public function broadcastWith()
+    {
+        return [
+            'id' => $this->message->id,
+            'sender_id' => $this->message->sender_id,
+            'receiver_id' => $this->message->receiver_id,
+            'message' => $this->message->message,
+            'sender_avatar' => $this->message->sender->avatar,
+            'created_at' => $this->message->created_at->toDateTimeString(),
+        ];
     }
 }
+

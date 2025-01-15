@@ -4,6 +4,8 @@ namespace App\Providers;
 
 
 use App\Listeners\BroadcastUserLoginNotification;
+use App\Listeners\UpdateUserOfflineStatus;
+use App\Listeners\UpdateUserOnlineStatus;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Auth\Events\Registered;
@@ -25,12 +27,11 @@ class EventServiceProvider extends ServiceProvider
         ],
 
         Login::class => [
-            BroadcastUserLoginNotification::class,
+            UpdateUserOnlineStatus::class,
         ],
 
         Logout::class => [
-
-
+            UpdateUserOfflineStatus::class
         ],
 
     ];

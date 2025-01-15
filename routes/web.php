@@ -25,6 +25,11 @@ Route::get('/clear-cache', function () {
 
     die('clear!!!');
 });
+
+Route::post('/broadcasting/auth', function () {
+    return Auth::check();
+});
+
 Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $router) {
 
@@ -53,6 +58,8 @@ Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $route
 
 Route::group(['as' => 'users.', 'middleware' => 'auth'], function (Router $router) {
     $router->get('profile', [UserController::class, 'profile'])->name('profile');
+    $router->get('chat', [UserController::class, 'chat'])->name('chat');
+    $router->get('chat/{userId}', [UserController::class, 'loadChat'])->name('load-chat');
 });
 
 Route::group(['as' => 'chat.', 'middleware' => 'auth'], function (Router $router) {
