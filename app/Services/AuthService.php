@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Log;
 use App\Mail\RegistrationSuccessEmail;
 use Illuminate\Support\Facades\Mail;
 
-class AuthSevice
+class AuthService
 {
 
 

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Password_reset;
 use App\Models\User;
-use App\Services\AuthSevice;
+use App\Services\AuthService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -18,7 +18,7 @@ class AuthController extends Controller
 {
  protected $authService;
 
-    public function __construct(AuthSevice $authService)
+    public function __construct(AuthService $authService)
     {
         $this->authService = $authService;
     }

@@ -9,5 +9,15 @@ class Message extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'chat_id', 'message'];
+    protected $fillable = ['sender_id', 'receiver_id', 'message', 'chat_id'];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function sender()
+    {
+        return $this->belongsTo(User::class, 'sender_id');
+    }
 }

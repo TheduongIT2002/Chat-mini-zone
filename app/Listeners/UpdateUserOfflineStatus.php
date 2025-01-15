@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Listeners;
+
+use App\Events\UserOnlineStatusChanged;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\InteractsWithQueue;
+
+class UpdateUserOfflineStatus
+{
+    /**
+     * Create the event listener.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        //
+    }
+
+    /**
+     * Handle the event.
+     *
+     * @param  object  $event
+     * @return void
+     */
+    public function handle($event)
+    {
+        $user = $event->user;
+        $user->update([
+            'is_online' => false,
+            'last_active_at' => now(),
+        ]);
+
+        broadcast(new UserOnlineStatusChanged($user))->toOthers();
+    }
+}

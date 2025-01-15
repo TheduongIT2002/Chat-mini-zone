@@ -422,7 +422,6 @@
                         </div>
                     </div>
                 </div>
-                <x-users.user-aside-chat-profile></x-users.user-aside-chat-profile>
             </div>
             <div class="content-overlay"></div>
         </div>

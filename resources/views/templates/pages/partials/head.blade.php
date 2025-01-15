@@ -10,6 +10,7 @@
     <meta name="author" content="ThemeSelect">
     <title>{{'Chat Zone - '.$pageTitle}}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="user-id" content="{{ auth()->user()->id ?? "" }}">
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{url('uploads/logo/icon-logo.png')}}" />
@@ -31,6 +32,7 @@
     <link rel="stylesheet" type="text/css" href="{{url('template/body/css/horizontal-menu-template/style.css')}}">
     <link rel="stylesheet" type="text/css" href="{{url('template/body/css/layouts/style-horizontal.css')}}">
     <link rel="stylesheet" type="text/css" href="{{url('template/body/css/pages/user-profile-page.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{url('template/body/css/pages/app-chat.css')}}">
     <!-- END: Page Level CSS-->
     <!-- BEGIN: Custom CSS-->
     <link rel="stylesheet" type="text/css" href="{{url('template/body/css/custom/custom.css')}}">

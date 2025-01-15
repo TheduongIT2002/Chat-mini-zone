@@ -15,14 +15,26 @@ class MessageService
 
     public function sendMessage($request)
     {
+        $senderId = auth()->user()->id;
+        $receiverId = $request['receiver_id'];
+
+        $chatId = $senderId < $receiverId
+            ? "{$senderId}.{$receiverId}"
+            : "{$receiverId}.{$senderId}";
+
+
         $data = [
-            'user_id' => auth()->user()->id,
-            'chat_id' => $request['chat_id'],
+            'sender_id' => auth()->user()->id,
+            'receiver_id' =>   $request['receiver_id'],
             'message' => $request['message'],
+            'chat_id' => $chatId,
         ];
+
         $message = $this->messageRepository->create($data);
 
+
         broadcast(new MessageSent($message))->toOthers();
+
 
         return $message;
     }

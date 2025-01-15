@@ -8,6 +8,7 @@
 <script src="{{url('template/body/js/search.js')}}"></script>
 <!-- END THEME  JS-->
 <!-- BEGIN PAGE LEVEL JS-->
+<script src="{{url('template/body/js/app-chat.js')}}"></script>
 <!-- END PAGE LEVEL JS-->
 
 
