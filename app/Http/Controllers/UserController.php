@@ -53,6 +53,23 @@ class UserController extends Controller
         return view('components.users.chat-content', compact('user', 'messages'));
     }
 
+    public function updateProfile(Request $req){
+        try {
+            $result = $this->userService->updateProfile($req);
+            return response()->json($result);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'status' => 400,
+                'message' => 'Dữ liệu không hợp lệ',
+                'errors' => $e->errors()
+            ], 400);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 500,
+                'message' => 'Có lỗi xảy ra: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 
 
 }

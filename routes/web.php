@@ -56,8 +56,9 @@ Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $route
 });
 /* end auth */
 
-Route::group(['as' => 'users.', 'middleware' => 'auth'], function (Router $router) {
+Route::group(['prefix' => 'users', 'as' => 'users.', 'middleware' => 'auth'], function (Router $router) {
     $router->get('profile', [UserController::class, 'profile'])->name('profile');
+    $router->post('update/profile', [UserController::class, 'updateProfile'])->name('update-profile');
     $router->get('chat', [UserController::class, 'chat'])->name('chat');
     $router->get('chat/{userId}', [UserController::class, 'loadChat'])->name('load-chat');
 });

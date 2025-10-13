@@ -4,7 +4,7 @@
             <div class="nav-wrapper">
                 <ul class="left">
                     <li class="hide-on-small-only">
-                        <img src="{{url('uploads/logo/icon-logo.jpg')}}" alt="materialize logo" style="width: 100px; border-radius: 30%; padding: 10px 10px">
+                        <img src="{{asset('uploads/logo/icon-logo.jpg')}}" alt="materialize logo" style="width: 100px; border-radius: 30%; padding: 10px 10px">
                     </li>
                 </ul>
                 <div style="width: 800px" class="header-search-wrapper hide-on-med-and-down"><i class="material-icons">search</i>
@@ -26,7 +26,7 @@
                                     class="notification-badge orange accent-3">5</small></i></a></li>
                     <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
                            data-target="profile-dropdown"><span class="avatar-status avatar-online"><img
-                                    src="{{auth()->user()->avatar}}" alt="avatar"><i></i></span></a></li>
+                                    src="{{asset(auth()->user()->avatar)}}" alt="avatar"><i></i></span></a></li>
                     <li><a class="waves-effect waves-block waves-light" href="{{route('users.chat')}}"
                            data-target="slide-out-right"><i class="material-icons dp48">chat</i></a></li>
                 </ul>

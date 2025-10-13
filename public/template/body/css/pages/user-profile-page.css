@@ -67,6 +67,214 @@
     opacity: .4;
 }
 
+/* Avatar Upload Section */
+.image-upload-section {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px dashed #e0e6ed;
+    transition: all 0.3s ease;
+}
+
+.image-upload-section:hover {
+    border-color: #5e72e4;
+    background: #f6f9fc;
+}
+
+#imagePreview {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#imagePreview.d-none {
+    display: none !important;
+}
+
+#imagePreview h2 {
+    color: #32325d;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+#previewImg {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: 3px solid #fff;
+}
+
+.general-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.general-action-btn .btn {
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-weight: 500;
+    text-transform: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    line-height: 1;
+}
+
+.general-action-btn .btn.indigo {
+    background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(94, 114, 228, 0.3);
+}
+
+.general-action-btn .btn.indigo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(94, 114, 228, 0.4);
+}
+
+.general-action-btn .btn.indigo:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(94, 114, 228, 0.3);
+}
+
+.general-action-btn .btn.btn-light-pink {
+    background: #f8f9fa;
+    color: #6c757d;
+    border: 1px solid #e9ecef;
+}
+
+.general-action-btn .btn.btn-light-pink:hover {
+    background: #e9ecef;
+    color: #495057;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.general-action-btn .btn.btn-light-pink:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Icon spacing trong button */
+.general-action-btn .btn .material-icons {
+    margin-right: 8px;
+    font-size: 18px;
+    vertical-align: middle;
+}
+
+.general-action-btn .btn span {
+    vertical-align: middle;
+}
+
+.upfilewrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.upfilewrapper input[type=file] {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.image-upload-section small {
+    color: #8898aa;
+    font-size: 0.875rem;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Form Styling */
+#frm_update_profile {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+#frm_update_profile .input-field {
+    margin-bottom: 20px;
+}
+
+#frm_update_profile .input-field label {
+    color: #8898aa;
+    font-weight: 500;
+}
+
+#frm_update_profile .input-field input:focus + label {
+    color: #5e72e4 !important;
+}
+
+#frm_update_profile .input-field input:focus {
+    border-bottom: 1px solid #5e72e4 !important;
+    box-shadow: 0 1px 0 0 #5e72e4 !important;
+}
+
+.form-action {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+}
+
+.form-action .btn {
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-transform: none;
+}
+
+
+
+/* Responsive Design */
+@media only screen and (max-width: 768px) {
+    .general-action-btn {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .general-action-btn .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    #previewImg {
+        max-width: 150px;
+        max-height: 150px;
+    }
+    
+    .image-upload-section {
+        padding: 15px;
+    }
+    
+    #frm_update_profile {
+        padding: 20px;
+    }
+    
+    .custom-notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+        transform: translateY(-100px);
+    }
+    
+    .custom-notification.show {
+        transform: translateY(0);
+    }
+}
+
 @media only screen and (max-device-width: 1024px)
 {
     .user-profile
