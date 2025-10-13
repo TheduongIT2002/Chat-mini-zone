@@ -18,10 +18,11 @@ class User extends Authenticatable
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
+     *
      */
     protected $fillable = [
         'id','name','birthday', 'email', 'password','phone','avatar','cover','address','href',
-        'province','district','deleted','wards','is_online', 'last_active_at'
+        'province','district','deleted','wards','is_online', 'last_active_at', 'user_id'
     ];
 
     /**
@@ -59,7 +60,13 @@ class User extends Authenticatable
                 $count = static::where('href', $slug)->count();
             }
 
+            /* Tạo user id tự động */
+       $baseId = '@chatzone' . Str::slug($user->name, '');
+        $randomNumber = rand(10000, 99999);
+
+
             $user->href = $slug;
+            $user->user_id = $baseId . $randomNumber;
 
 
         });

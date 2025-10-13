@@ -13,28 +13,29 @@
     <meta name="user-id" content="{{ auth()->user()->id ?? "" }}">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{url('uploads/logo/icon-logo.png')}}" />
-    <link rel="apple-touch-icon" sizes="57x57" href="{{url('uploads/favicon/apple-icon-57x57.png')}}" />
-    <link rel="apple-touch-icon" sizes="72x72" href="{{url('uploads/favicon/apple-icon-72x72.png')}}" />
-    <link rel="apple-touch-icon" sizes="76x76" href="{{url('uploads/favicon/apple-icon-76x76.png')}}" />
-    <link rel="apple-touch-icon" sizes="114x114" href="{{url('uploads/favicon/apple-icon-114x114.png')}}" />
-    <link rel="apple-touch-icon" sizes="120x120" href="{{url('uploads/favicon/apple-icon-120x120.png')}}" />
-    <link rel="apple-touch-icon" sizes="144x144" href="{{url('uploads/favicon/apple-icon-144x144.png')}}" />
-    <link rel="apple-touch-icon" sizes="152x152" href="{{url('uploads/favicon/apple-icon-152x152.png')}}" />
-    <link rel="apple-touch-icon" sizes="180x180" href="{{url('uploads/favicon/apple-icon-180x180.png')}}}" />
+    <link rel="icon" type="image/x-icon" href="{{asset('uploads/logo/icon-logo.png')}}" />
+    <link rel="apple-touch-icon" sizes="57x57" href="{{asset('uploads/favicon/apple-icon-57x57.png')}}" />
+    <link rel="apple-touch-icon" sizes="72x72" href="{{asset('uploads/favicon/apple-icon-72x72.png')}}" />
+    <link rel="apple-touch-icon" sizes="76x76" href="{{asset('uploads/favicon/apple-icon-76x76.png')}}" />
+    <link rel="apple-touch-icon" sizes="114x114" href="{{asset('uploads/favicon/apple-icon-114x114.png')}}" />
+    <link rel="apple-touch-icon" sizes="120x120" href="{{asset('uploads/favicon/apple-icon-120x120.png')}}" />
+    <link rel="apple-touch-icon" sizes="144x144" href="{{asset('uploads/favicon/apple-icon-144x144.png')}}" />
+    <link rel="apple-touch-icon" sizes="152x152" href="{{asset('uploads/favicon/apple-icon-152x152.png')}}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{asset('uploads/favicon/apple-icon-180x180.png')}}" />
 
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <!-- BEGIN: VENDOR CSS-->
-    <link rel="stylesheet" type="text/css" href="{{url('template/body/vendors/vendors.min.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/vendors/vendors.min.css')}}">
     <!-- END: VENDOR CSS-->
     <!-- BEGIN: Page Level CSS-->
-    <link rel="stylesheet" type="text/css" href="{{url('template/body/css/horizontal-menu-template/materialize.css')}}">
-    <link rel="stylesheet" type="text/css" href="{{url('template/body/css/horizontal-menu-template/style.css')}}">
-    <link rel="stylesheet" type="text/css" href="{{url('template/body/css/layouts/style-horizontal.css')}}">
-    <link rel="stylesheet" type="text/css" href="{{url('template/body/css/pages/user-profile-page.css')}}">
-    <link rel="stylesheet" type="text/css" href="{{url('template/body/css/pages/app-chat.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/horizontal-menu-template/materialize.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/horizontal-menu-template/style.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/layouts/style-horizontal.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/pages/user-profile-page.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/pages/app-chat.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/pages/page-account-settings.css')}}">
     <!-- END: Page Level CSS-->
     <!-- BEGIN: Custom CSS-->
-    <link rel="stylesheet" type="text/css" href="{{url('template/body/css/custom/custom.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/custom.css')}}">
     <!-- END: Custom CSS-->
 </head>

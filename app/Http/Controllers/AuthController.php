@@ -92,7 +92,7 @@ class AuthController extends Controller
             ]);
             Auth::login($newUser, true);
         }
-        return redirect()->to('profile');
+        return redirect()->to('users/profile');
     }
     /* end login google */
 

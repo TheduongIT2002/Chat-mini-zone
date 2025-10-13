@@ -10,18 +10,9 @@
             display: block;
         }
 
-        /* Edge Legacy (Microsoft Edge version 18 and earlier) */
-        @supports (-ms-ime-align:auto) {
-            input[type="password"]::-ms-reveal {
-                display: none !important;
-            }
-        }
-
-        /* Edge Chromium (Microsoft Edge version 79 and later) */
-        @supports (-ms-ime-align:auto) and (not (-ms-ime-align:auto)) {
-            input[type="password"]::-ms-reveal {
-                display: none !important;
-            }
+        /* Hide password reveal button in Edge */
+        input[type="password"]::-ms-reveal {
+            display: none !important;
         }
     </style>
     <div class="position-relative">
