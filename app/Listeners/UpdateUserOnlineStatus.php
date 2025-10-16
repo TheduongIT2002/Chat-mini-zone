@@ -32,6 +32,7 @@ class UpdateUserOnlineStatus
             'last_active_at' => now(),
         ]);
 
-        broadcast(new UserOnlineStatusChanged($user))->toOthers();
+        // Broadcast cho tất cả users (không dùng toOthers)
+        broadcast(new UserOnlineStatusChanged($user));
     }
 }

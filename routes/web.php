@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Api\UserStatusController;
 use App\Http\Controllers\MessageController;
+use App\Http\Controllers\LanguageController;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +31,9 @@ Route::get('/clear-cache', function () {
 Route::post('/broadcasting/auth', function () {
     return Auth::check();
 });
+
+// Language switching route
+Route::get('language/{locale}', [LanguageController::class, 'switch'])->name('language.switch');
 
 Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $router) {
@@ -59,6 +64,7 @@ Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $route
 Route::group(['prefix' => 'users', 'as' => 'users.', 'middleware' => 'auth'], function (Router $router) {
     $router->get('profile', [UserController::class, 'profile'])->name('profile');
     $router->post('update/profile', [UserController::class, 'updateProfile'])->name('update-profile');
+    $router->post('change/password', [UserController::class, 'changePassword'])->name('change-password');
     $router->get('chat', [UserController::class, 'chat'])->name('chat');
     $router->get('chat/{userId}', [UserController::class, 'loadChat'])->name('load-chat');
 });

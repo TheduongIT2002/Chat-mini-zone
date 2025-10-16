@@ -36,6 +36,7 @@ class UserOnlineStatusChanged implements shouldBroadcast
         return [
             'user_id' => $this->user->id,
             'is_online' => $this->user->is_online,
+            'last_active_at' => $this->user->last_active_at,
         ];
     }
 }

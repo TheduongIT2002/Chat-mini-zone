@@ -11,6 +11,7 @@
     <title>{{'Chat Zone - '.$pageTitle}}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="user-id" content="{{ auth()->user()->id ?? "" }}">
+    <meta name="user-avatar" content="{{ auth()->check() ? (auth()->user()->avatar == 'uploads/image/avatar_default.png' ? asset(auth()->user()->avatar) : asset('storage/'.auth()->user()->avatar)) : '' }}">
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{asset('uploads/logo/icon-logo.png')}}" />

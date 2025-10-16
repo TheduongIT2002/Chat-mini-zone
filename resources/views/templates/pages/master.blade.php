@@ -136,6 +136,9 @@
 <!-- END: Footer-->
 @include('templates.pages.partials.script')
 <script src="{{asset('js/app.js')}}"></script>
+@auth
+<script src="{{asset('js/body/user-status.js')}}"></script>
+@endauth
 @stack('js')
 </body>
 

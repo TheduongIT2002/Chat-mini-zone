@@ -32,9 +32,11 @@ class MessageService
 
         $message = $this->messageRepository->create($data);
 
+        // Load sender relationship để có avatar
+        $message->load('sender');
 
-        broadcast(new MessageSent($message))->toOthers();
-
+        // Broadcast đến cả người gửi và người nhận
+        broadcast(new MessageSent($message));
 
         return $message;
     }

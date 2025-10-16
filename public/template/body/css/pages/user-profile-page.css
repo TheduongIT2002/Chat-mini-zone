@@ -175,6 +175,26 @@
     vertical-align: middle;
 }
 
+/* Đảm bảo avatar buttons không ảnh hưởng đến form buttons */
+.image-upload-section .btn {
+    /* Chỉ áp dụng cho buttons trong image upload section */
+}
+
+/* Form submit button riêng biệt */
+#frm_update_profile button[type="submit"] {
+    background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%) !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 30px !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    min-height: 44px !important;
+    line-height: 1.2 !important;
+}
+
 .upfilewrapper {
     position: relative;
     overflow: hidden;
@@ -232,6 +252,23 @@
     border-radius: 8px;
     font-weight: 500;
     text-transform: none;
+    background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%) !important;
+    color: white !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease;
+    min-height: 44px;
+    line-height: 1.2;
+}
+
+.form-action .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(94, 114, 228, 0.4);
+}
+
+.form-action .btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(94, 114, 228, 0.3);
 }
 
 

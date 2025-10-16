@@ -79,4 +79,54 @@ return [
 
     'send_mail_success' => 'Hệ thống đã gửi cho bạn một mã xác nhận. Bạn vui lòng kiểm tra hòm thư để nhập mã xác nhận của mình',
 
+    // Login page
+    'welcome_message' => 'Chào bạn đến với chat zone! 👋',
+    'login_description' => 'Vui lòng đăng nhập hoặc đăng ký để truy cập hệ thống',
+    'email_label' => 'Email *',
+    'password_label' => 'Mật khẩu *',
+    'email_placeholder' => 'Vui lòng nhập email',
+    'password_helper' => 'Mật khẩu phải từ 8 đến 64 ký tự, chứa các ký tự a-z, A-Z, và 0-9, không bao gồm khoảng trắng và tiếng Việt có dấu',
+    'remember_me' => 'Nhớ mật khẩu của tôi',
+    'forgot_password' => 'Quên mật khẩu?',
+    'confirm_button' => 'Xác nhận',
+    'no_account' => 'Bạn chưa tài khoản?',
+    'register_now' => 'Đăng ký tài khoản',
+    'or' => 'hoặc',
+    
+    // Register page
+    'register_welcome' => 'Đăng ký tài khoản 🚀',
+    'register_description' => 'Đăng ký tài khoản để có thể đăng nhập hệ thống!',
+    'name_label' => 'Họ tên *',
+    'name_placeholder' => 'Vui lòng nhập tên',
+    'password_confirm_label' => 'Nhập lại mật khẩu *',
+    'phone_label' => 'Điện thoại *',
+    'phone_placeholder' => 'Vui lòng nhập số điện thoại',
+    'address_label' => 'Địa chỉ',
+    'address_placeholder' => 'Vui lòng nhập địa chỉ',
+    'province_placeholder' => 'Chọn tỉnh/thành',
+    'district_placeholder' => 'Chọn quận/huyện',
+    'ward_placeholder' => 'Chọn phường/xã',
+    'have_account' => 'Bạn đã có sẵn tài khoản?',
+    'login_now' => 'Đăng nhập ngay',
+    
+    // Forgot Password page
+    'forgot_password_title' => 'Quên mật khẩu? 🔒',
+    'forgot_password_description' => 'Nhập email của bạn và chúng tôi sẽ gửi cho bạn hướng dẫn để đặt lại mật khẩu của bạn',
+    'email_placeholder_forgot' => 'Nhập email của bạn',
+    'send_request' => 'Gửi yêu cầu',
+    'back_to_login' => 'Quay lại đăng nhập',
+    
+    // OTP Verification page
+    'otp_verification_title' => 'Xác thực OTP 🔒',
+    'otp_description' => 'Hệ thống vừa gửi cho bạn tin nhắn có chứa mã xác nhận tài khoản, hãy kiểm tra thiết bị và nhập mã vào ô bên dưới. Xin cảm ơn!',
+    'otp_note' => 'Lưu ý: Mã có hiệu lực trong vòng 2 phút.',
+    'code_placeholder' => 'Nhập mã xác nhận của bạn',
+    'back_button' => 'Quay lại',
+    
+    // Reset Password page
+    'reset_password_title' => 'Đổi lại mật khẩu 🔒',
+    'reset_password_description' => 'Mật khẩu mới của bạn phải khác với mật khẩu đã sử dụng trước đó',
+    'new_password_label' => 'Mật khẩu mới *',
+    'confirm_new_password_label' => 'Nhập lại mật khẩu mới *',
+    'password_requirements' => 'Mật khẩu mới phải từ 8 đến 64 ký tự, chứa các ký tự a-z, A-Z, và 0-9, không bao gồm khoảng trắng và tiếng Việt có dấu',
 ];

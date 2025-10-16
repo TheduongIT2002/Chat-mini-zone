@@ -1,11 +1,11 @@
 <div class="chat-header">
     <div class="row valign-wrapper">
         <div class="col media-image online pr-0">
-            <img src="{{ url($user->avatar) }}" alt="" class="circle z-depth-2 responsive-img avatar-online">
+            <img src="{{ $user->avatar == 'uploads/image/avatar_default.png' ? asset($user->avatar) : asset('storage/'.$user->avatar) }}" alt="" class="circle z-depth-2 responsive-img avatar-online">
         </div>
         <div class="col">
             <p class="m-0 blue-grey-text text-darken-4 font-weight-700">{{ $user->name }}</p>
-            <p class="m-0 chat-text truncate">{{$user->is_online  ? 'Đang hoạt động' : 'không hoạt động'}}</p>
+            <p class="m-0 chat-text truncate">{{$user->is_online  ? __('body.online') : __('body.offline')}}</p>
         </div>
     </div>
     <span class="option-icon">
@@ -22,7 +22,7 @@
             <div class="chat {{ $message->sender_id === auth()->id() ? 'chat-right' : '' }}">
                 <div class="chat-avatar">
                     <a class="avatar">
-                        <img src="{{ url($message->sender->avatar) }}" class="circle" alt="avatar">
+                        <img src="{{ $message->sender->avatar == 'uploads/image/avatar_default.png' ? asset($message->sender->avatar) : asset('storage/'.$message->sender->avatar) }}" class="circle" alt="avatar">
                     </a>
                 </div>
                 <div class="chat-body">
@@ -43,9 +43,9 @@
         <i class="material-icons mr-2">attachment</i>
         <input id="input-receiver-id" name="receiver_id" type="hidden">
         <input id="input-message" name="message" type="text"
-               placeholder="Nhập tin nhắn..." class="message mb-0">
+               placeholder="{{ __('body.type_message') }}" class="message mb-0">
         <a class="btn waves-effect waves-light send"
-           onclick="sendMessage();">Gửi</a>
+           onclick="sendMessage();">{{ __('body.send') }}</a>
     </form>
 </div>
 

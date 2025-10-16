@@ -24,8 +24,8 @@
                     </div>
                     <!-- /Logo -->
                     <div class="card-body mt-2">
-                        <h4 class="mb-2 fw-semibold">Chào bạn đến với chat zone! 👋</h4>
-                        <p class="mb-4">Vui lòng đăng nhập hoặc đăng ký để truy cập hệ thống</p>
+                        <h4 class="mb-2 fw-semibold">{{ __('auth.welcome_message') }}</h4>
+                        <p class="mb-4">{{ __('auth.login_description') }}</p>
 
                         <form onsubmit="event.preventDefault(); return checkLogin()" id="formAuthentication "
                               class="mb-3 frm_check_login" method="POST">
@@ -34,9 +34,9 @@
                                     type="email"
                                     class="form-control"
                                     name="email"
-                                    placeholder="Vui lòng nhập email"
+                                    placeholder="{{ __('auth.email_placeholder') }}"
                                     autofocus/>
-                                <label for="email">Email *</label>
+                                <label for="email">{{ __('auth.email_label') }}</label>
                                 <div class="invalid-feedback-e"></div>
                             </div>
                             <div class="mb-3">
@@ -51,7 +51,7 @@
                                                 placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
                                                 aria-describedby="password"
                                                 oninput="checkPassword()">
-                                            <label for="password">Mật khẩu *</label>
+                                            <label for="password">{{ __('auth.password_label') }}</label>
                                         </div>
                                         <span class="input-group-text cursor-pointer" id="multicol-confirm-password2"><i
                                                 class="mdi mdi-eye-off-outline"></i></span>
@@ -59,8 +59,7 @@
                                 </div>
                                 <div class="invalid-feedback-pw"></div>
                                 <div id="defaultFormControlHelp" class="form-text">
-                                    Mật khẩu phải từ 8 đến 64 kí tự, chứa các ký tự a-z, A-Z, và 0-9, không bao gồm
-                                    khoảng trắng và tiếng Việt có dấu
+                                    {{ __('auth.password_helper') }}
                                 </div>
                             </div>
                             <div style="color: red; padding-bottom: 10px" class="invalid-feedback-fail"></div>
@@ -68,26 +67,26 @@
                             <div class="mb-3 d-flex justify-content-between">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="remember-me"/>
-                                    <label class="form-check-label" for="remember-me"> Nhớ mật khẩu của tôi </label>
+                                    <label class="form-check-label" for="remember-me"> {{ __('auth.remember_me') }} </label>
                                 </div>
                                 <a href="{{url('forgot/password')}}" class="float-end mb-1">
-                                    <span>Quên mật khẩu?</span>
+                                    <span>{{ __('auth.forgot_password') }}</span>
                                 </a>
                             </div>
                             <div class="mb-3">
-                                <button class="btn btn-primary d-grid w-100" type="submit">Xác nhận</button>
+                                <button class="btn btn-primary d-grid w-100" type="submit">{{ __('auth.confirm_button') }}</button>
                             </div>
                         </form>
 
                         <p class="text-center">
-                            <span>Bạn chưa tài khoản?</span>
+                            <span>{{ __('auth.no_account') }}</span>
                             <a href="{{route('auth.register')}}">
-                                <span>Đăng ký tài khoản</span>
+                                <span>{{ __('auth.register_now') }}</span>
                             </a>
                         </p>
 
                         <div class="divider my-4">
-                            <div class="divider-text">hoặc</div>
+                            <div class="divider-text">{{ __('auth.or') }}</div>
                         </div>
 
                         <div class="d-flex justify-content-center gap-2">

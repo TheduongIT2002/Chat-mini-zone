@@ -29,8 +29,8 @@
                     <!-- /Logo -->
                     <!-- Reset Password -->
                     <div class="card-body mt-2">
-                        <h4 style="text-align: center" class="mb-2 fw-semibold">Đổi lại mật khẩu 🔒</h4>
-                        <p class="mb-4">Mật khẩu mới của bạn phải khác với mật khẩu đã sử dụng trước đó</p>
+                        <h4 style="text-align: center" class="mb-2 fw-semibold">{{ __('auth.reset_password_title') }}</h4>
+                        <p class="mb-4">{{ __('auth.reset_password_description') }}</p>
                         <form id="" class="mb-0 frm_reset_pass" onsubmit="event.preventDefault(); return reset_pass()"
                               method="POST">
                             <div class="mb-3 form-password-toggle">
@@ -44,7 +44,7 @@
                                             name="password"
                                             placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
                                             aria-describedby="password"/>
-                                        <label for="password">Mật khẩu mới *</label>
+                                        <label for="password">{{ __('auth.new_password_label') }}</label>
 
                                     </div>
                                     <span class="input-group-text pass cursor-pointer"
@@ -53,8 +53,7 @@
                                 </div>
                                 <div class="invalid-feedback-pw"></div>
                                 <div id="defaultFormControlHelp" class="form-text">
-                                    Mật khẩu mới phải từ 8 đến 64 ký tự, chứa các ký tự a-z, A-Z, và 0-9, không bao gồm
-                                    khoảng trắng và tiếng Việt có dấu
+                                    {{ __('auth.password_requirements') }}
                                 </div>
                             </div>
                             <div class="mb-3 form-password-toggle">
@@ -69,7 +68,7 @@
                                             onpaste="return false;"
                                             placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
                                             aria-describedby="password"/>
-                                        <label for="confirm-password">Nhập lại mật khẩu mới *</label>
+                                        <label for="confirm-password">{{ __('auth.confirm_new_password_label') }}</label>
                                     </div>
                                     <span class="input-group-text pass-cf cursor-pointer-cf"
                                           id="multicol-confirm-password2">
@@ -78,11 +77,11 @@
                                 </div>
                                 <div class="invalid-feedback-cf-pw"></div>
                             </div>
-                            <button class="btn btn-primary d-grid w-100 mb-3">Xác nhận</button>
+                            <button class="btn btn-primary d-grid w-100 mb-3">{{ __('auth.confirm_button') }}</button>
                             <div class="text-center">
                                 <a href="{{url('/')}}" class="d-flex align-items-center justify-content-center">
                                     <i class="mdi mdi-chevron-left scaleX-n1-rtl mdi-24px"></i>
-                                    Quay lại đăng nhập
+                                    {{ __('auth.back_to_login') }}
                                 </a>
                             </div>
                         </form>

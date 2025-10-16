@@ -22,7 +22,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'id','name','birthday', 'email', 'password','phone','avatar','cover','address','href',
-        'province','district','deleted','wards','is_online', 'last_active_at', 'user_id'
+        'province','district','deleted','ward','is_online', 'last_active_at', 'user_id'
     ];
 
     /**

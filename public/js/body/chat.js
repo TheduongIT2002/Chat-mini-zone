@@ -18,21 +18,50 @@ function sendMessage() {
                 receiver_id: receiverId,
                 _token: $('meta[name="csrf-token"]').attr('content')
             },
-            success: function (data) {
+            success: function (response) {
+             
                 $("#input-message").val('');
+                
+                // Hiển thị tin nhắn ngay lập tức cho người gửi
+                var currentUserId = $('meta[name="user-id"]').attr('content');
+                var currentUserAvatar = $('meta[name="user-avatar"]').attr('content');
+                
+                var html = `
+                    <div class="chat chat-right">
+                        <div class="chat-avatar">
+                            <a class="avatar">
+                                <img src="${currentUserAvatar}" class="circle" alt="avatar">
+                            </a>
+                        </div>
+                        <div class="chat-body">
+                            <div class="chat-text">
+                                <p>${message}</p>
+                            </div>
+                        </div>
+                    </div>`;
+                $(".chats").append(html);
+                $(".chat-area").animate({ scrollTop: $(".chat-area > .chats").height() }, 500);
             },
             error: function (xhr, status, error) {
                 console.error("Error sending message:", error);
             }
         });
-
- }
+    }
 }
+
+var currentChatChannel = null;
+
 /* hiển thị khung chat khi click  vào  user */
 function loadChat(userId) {
+    // Leave channel cũ nếu có
+    if (currentChatChannel) {
+        Echo.leave(currentChatChannel);
+        currentChatChannel = null;
+    }
+    
     $.ajax({
         type: "GET",
-        url: '/chat/' + userId,
+        url: routeLoadChat.replace(':userId', userId),
         success: function (data) {
             $('.chat-content-area').html(data);
             $(".chat-area").scrollTop($(".chat-area > .chats").height());
@@ -51,30 +80,48 @@ function listenToChatChannel() {
     var senderId = $('meta[name="user-id"]').attr('content');
     var receiverId = $('#input-receiver-id').val();
 
-// Tạo channel đồng nhất giữa hai người
+    // Tạo channel đồng nhất giữa hai người
     var chatId = senderId < receiverId
         ? `chat.${senderId}.${receiverId}`
         : `chat.${receiverId}.${senderId}`;
 
+   
+    
+    // Lưu tên channel để có thể leave sau này
+    currentChatChannel = chatId;
 
     Echo.private(chatId)
         .listen('MessageSent', (data) => {
+            console.log('Received message:', data);
             var currentUserId = $('meta[name="user-id"]').attr('content');
-            var html = `
-                <div class="chat ${data.sender_id == currentUserId ? 'chat-right' : ''}">
-                    <div class="chat-avatar">
-                        <a class="avatar">
-                            <img src="${data.sender_avatar}" class="circle" alt="avatar">
-                        </a>
-                    </div>
-                    <div class="chat-body">
-                        <div class="chat-text">
-                            <p>${data.message}</p>
+            
+            if (data.sender_id != currentUserId) {
+                // Xử lý avatar path
+                var avatarPath = data.sender_avatar;
+                if (avatarPath && !avatarPath.startsWith('http') && !avatarPath.startsWith('/')) {
+                    if (avatarPath.startsWith('uploads/')) {
+                        avatarPath = '/' + avatarPath;
+                    } else {
+                        avatarPath = '/storage/' + avatarPath;
+                    }
+                }
+                
+                var html = `
+                    <div class="chat">
+                        <div class="chat-avatar">
+                            <a class="avatar">
+                                <img src="${avatarPath}" class="circle" alt="avatar">
+                            </a>
                         </div>
-                    </div>
-                </div>`;
-            $(".chats").append(html);
-            $(".chat-area").animate({ scrollTop: $(".chat-area > .chats").height() }, 500);
+                        <div class="chat-body">
+                            <div class="chat-text">
+                                <p>${data.message}</p>
+                            </div>
+                        </div>
+                    </div>`;
+                $(".chats").append(html);
+                $(".chat-area").animate({ scrollTop: $(".chat-area > .chats").height() }, 500);
+            }
         })
         .error((error) => {
             console.error('Error connecting to chat channel:', error);
