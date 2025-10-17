@@ -23,18 +23,19 @@ class SetLocale
             $locale = Session::get('locale');
         } else {
             // Nếu chưa có trong session, sử dụng locale mặc định từ config
-            $locale = config('app.locale', 'vn');
+            $locale = config('app.locale', 'vi');
             Session::put('locale', $locale);
         }
 
-        // Đảm bảo locale hợp lệ (chỉ cho phép 'en' hoặc 'vn')
-        if (!in_array($locale, ['en', 'vn'])) {
-            $locale = 'vn';
+       
+        if (!in_array($locale, ['en', 'vi'])) {
+            $locale = 'vi';
             Session::put('locale', $locale);
         }
 
-        // Set locale cho ứng dụng
+        // Set locale cho ứng dụng và Carbon
         App::setLocale($locale);
+        \Carbon\Carbon::setLocale($locale);
 
         return $next($request);
     }

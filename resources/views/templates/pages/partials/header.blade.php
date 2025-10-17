@@ -33,18 +33,31 @@
                 <!-- translation-button-->
                 <ul class="dropdown-content" id="translation-dropdown">
                     <li class="dropdown-item">
-                        <a class="grey-text text-darken-1 {{ app()->getLocale() == 'en' ? 'active' : '' }}" 
-                           href="{{ route('language.switch', 'en') }}">
-                            <i class="flag-icon flag-icon-gb"></i> English
+                        <a class="grey-text text-darken-1 language-switch-link {{ app()->getLocale() == 'en' ? 'active' : '' }}" 
+                           href="{{ route('language.switch', 'en') }}"
+                           data-locale="en">
+                            <i class="flag-icon flag-icon-gb"></i> {{__('body.english')}}
                         </a>
                     </li>
                     <li class="dropdown-item">
-                        <a class="grey-text text-darken-1 {{ app()->getLocale() == 'vn' ? 'active' : '' }}" 
-                           href="{{ route('language.switch', 'vn') }}">
-                            <i class="flag-icon flag-icon-vn"></i> Tiếng Việt
+                        <a class="grey-text text-darken-1 language-switch-link {{ app()->getLocale() == 'vi' ? 'active' : '' }}" 
+                           href="{{ route('language.switch', 'vi') }}"
+                           data-locale="vi">
+                            <i class="flag-icon flag-icon-vn"></i> {{__('body.vietnamese')}}
                         </a>
                     </li>
                 </ul>
+                
+                <script>
+                // Clear translations cache khi đổi ngôn ngữ
+                $(document).on('click', '.language-switch-link', function(e) {
+                    // Clear localStorage cache
+                    localStorage.removeItem('translations');
+                    localStorage.removeItem('translations_timestamp');
+                    localStorage.removeItem('translations_locale');
+                    console.log('Translations cache cleared for language switch');
+                });
+                </script>
                 <!-- notifications-dropdown-->
                 <ul class="dropdown-content" id="notifications-dropdown">
                     <li>
@@ -59,7 +72,7 @@
                 </ul>
                 <!-- profile-dropdown-->
                 <ul class="dropdown-content" id="profile-dropdown">
-                    <li><a class="grey-text text-darken-1" href="user-profile-page.html"><i class="material-icons">person_outline</i> {{__('body.profile')}}
+                    <li><a class="grey-text text-darken-1" href="{{route('users.profile')}}"><i class="material-icons">person_outline</i> {{__('body.profile')}}
                         </a></li>
                     <li><a class="grey-text text-darken-1" href="{{route('users.chat')}}"><i class="material-icons">chat_bubble_outline</i> {{__('body.chat')}}
                         </a></li>

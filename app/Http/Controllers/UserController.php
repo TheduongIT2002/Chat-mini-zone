@@ -2,14 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\MessageSent;
-use App\Events\UserSessionChanged;
 use App\Models\Message;
 use App\Models\User;
-use App\Services\MessageService;
 use App\Services\UserService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Broadcast;
 
 class UserController extends Controller
 {
@@ -28,12 +24,6 @@ class UserController extends Controller
         return view('websites.pages.users.profile', compact('user'));
     }
 
-    public function messageReceived(Request $req){
-            Broadcast(new MessageSent($req->user(), $req->message) );
-
-            return response()->json('message broadcast');
-    }
-
     public function chat(){
         $user = auth()->user();
         return view('websites.pages.users.chat',  [
@@ -44,10 +34,16 @@ class UserController extends Controller
     public function loadChat($userId){
         $user = User::find($userId);
 
-        $messages = Message::where('sender_id', auth()->id())
-            ->where('receiver_id', $userId)
-            ->orWhere('sender_id', $userId)
-            ->where('receiver_id', auth()->id())
+        // Lấy tin nhắn giữa 2 người dùng và sắp xếp theo thời gian
+        $messages = Message::where(function($query) use ($userId) {
+                $query->where('sender_id', auth()->id())
+                      ->where('receiver_id', $userId);
+            })
+            ->orWhere(function($query) use ($userId) {
+                $query->where('sender_id', $userId)
+                      ->where('receiver_id', auth()->id());
+            })
+            ->orderBy('created_at', 'asc')
             ->get();
 
         return view('components.users.chat-content', compact('user', 'messages'));

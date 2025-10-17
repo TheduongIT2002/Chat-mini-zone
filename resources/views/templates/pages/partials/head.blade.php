@@ -38,5 +38,6 @@
     <!-- END: Page Level CSS-->
     <!-- BEGIN: Custom CSS-->
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/custom.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('css/ai-avatar.css')}}">
     <!-- END: Custom CSS-->
 </head>

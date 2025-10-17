@@ -40,6 +40,8 @@ class MessageSent implements ShouldBroadcast
             'sender_id' => $this->message->sender_id,
             'receiver_id' => $this->message->receiver_id,
             'message' => $this->message->message,
+            'message_type' => $this->message->message_type,
+            'image' => $this->message->image,
             'sender_avatar' => $this->message->sender->avatar,
             'created_at' => $this->message->created_at->toDateTimeString(),
         ];

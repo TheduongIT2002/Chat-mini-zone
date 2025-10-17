@@ -8,7 +8,7 @@
                     <div class="chat-content-head">
                         <div class="header-details">
                             <h5 class="m-0 sidebar-title"><i class="material-icons app-header-icon text-top">mail_outline</i>
-                                {{ __('body.chat_title') }}</h5>
+                                Chat</h5>
                         </div>
 
                     </div>
@@ -54,7 +54,7 @@
                                                             <div class="sidebar-search animate fadeUp">
                                                                 <div class="search-area">
                                                                     <i class="material-icons search-icon">search</i>
-                                                                    <input type="text" placeholder="{{ __('body.search_chat') }}"
+                                                                    <input type="text" placeholder="Search Chat"
                                                                            class="app-filter" id="chat_filter">
                                                                 </div>
                                                                 <div class="add-user">
@@ -67,9 +67,12 @@
 
                                                             <!-- Sidebar Content List -->
                                                             <div class="sidebar-content sidebar-chat ps ps--active-y">
+                                                                <div class="chat-list">
+                                                                    @foreach($followingLists as $followingList)
                                                                         @if(areFriends(auth()->user()->id, $followingList->id ))
                                                                             <div class="chat-user animate fadeUp delay-{{$followingList->id}}" onclick="loadChat({{$followingList->id}})">
                                                                                 <div class="user-section">
+                                                                                    <div class="row valign-wrapper">
                                                                                         <div class="col s2 media-image online pr-0">
                                                                                             <span id="avatar-status-{{$followingList->id}}" class="avatar-status {{$followingList->is_online ? "avatar-online" : ""}}">
                                                                                                 <img
@@ -80,7 +83,7 @@
                                                                                         <div class="col s10">
                                                                                             <p class="m-0 blue-grey-text text-darken-4 font-weight-700">
                                                                                                 {{$followingList->name}}</p>
-                                                                                            <p id="user-status-{{$followingList->id}}" class="m-0 info-text">{{$followingList->is_online  ? __('body.online') : __('body.offline') }}</p>
+                                                                                            <p id="user-status-{{$followingList->id}}" class="m-0 info-text">{{$followingList->is_online  ? 'Đang hoạt động' : 'không hoạt động'}}</p>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
@@ -99,7 +102,7 @@
                                                                 </div>
 
                                                                 <div class="no-data-found">
-                                                                    <h6 class="center">{{ __('body.no_results_found') }}</h6>
+                                                                    <h6 class="center">No Results Found</h6>
                                                                 </div>
                                                                 <div class="ps__rail-x" style="left: 0px; bottom: 0px;">
                                                                     <div class="ps__thumb-x" tabindex="0"
@@ -145,17 +148,17 @@
                                             <ul class="tabs">
                                                 <li class="tab col s4 p-0">
                                                     <a href="#messages" class="active">
-                                                        <span>{{ __('body.messages') }}</span>
+                                                        <span>Messages</span>
                                                     </a>
                                                 </li>
                                                 <li class="tab col s4 p-0">
                                                     <a href="#settings">
-                                                        <span>{{ __('body.settings') }}</span>
+                                                        <span>Settings</span>
                                                     </a>
                                                 </li>
                                                 <li class="tab col s4 p-0">
                                                     <a href="#activity">
-                                                        <span>{{ __('body.activity') }}</span>
+                                                        <span>Activity</span>
                                                     </a>
                                                 </li>
                                                 <li class="indicator" style="left: 0px; right: 188px;"></li>
@@ -168,12 +171,12 @@
                                 <div id="messages" class="col s12 pb-0 active">
                                     <div class="collection border-none mb-0">
                                         <input class="header-search-input mt-4 mb-2" type="text" name="Search"
-                                               placeholder="{{ __('body.search_messages') }}">
+                                               placeholder="Search Messages">
                                         <ul class="collection right-sidebar-chat p-0 mb-0">
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-7.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-7.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -186,7 +189,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-1.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-1.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -199,7 +202,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-2.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-2.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -212,7 +215,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-3.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-3.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -225,7 +228,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-4.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-4.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -238,7 +241,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-5.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-5.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -251,7 +254,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-6.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-6.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -264,7 +267,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-7.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-7.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -277,7 +280,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-8.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-8.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -289,7 +292,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-1.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-1.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -302,7 +305,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-9.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-9.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -315,7 +318,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-10.png"
+                                                            src="{{asset('template/body/images/avatar/avatar-10.png')}}"
                                                             alt="avatar">
                                                         <i></i>
                                                     </span>
@@ -329,7 +332,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-11.png"
+                                                            src="{{asset('template/body/images/avatar/avatar-11.png')}}"
                                                             alt="avatar">
                                                         <i></i>
                                                     </span>
@@ -343,7 +346,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-12.png"
+                                                            src="{{asset('template/body/images/avatar/avatar-12.png')}}"
                                                             alt="avatar">
                                                         <i></i>
                                                     </span>
@@ -358,11 +361,11 @@
                                     </div>
                                 </div>
                                 <div id="settings" class="col s12" style="display: none;">
-                                    <p class="setting-header mt-8 mb-3 ml-5 font-weight-900">{{ __('body.general_settings') }}</p>
+                                    <p class="setting-header mt-8 mb-3 ml-5 font-weight-900">GENERAL SETTINGS</p>
                                     <ul class="collection border-none">
                                         <li class="collection-item border-none">
                                             <div class="m-0">
-                                                <span>{{ __('body.notifications_label') }}</span>
+                                                <span>Notifications</span>
                                                 <div class="switch right">
                                                     <label>
                                                         <input checked="" type="checkbox">
@@ -373,7 +376,7 @@
                                         </li>
                                         <li class="collection-item border-none">
                                             <div class="m-0">
-                                                <span>{{ __('body.show_recent_activity') }}</span>
+                                                <span>Show recent activity</span>
                                                 <div class="switch right">
                                                     <label>
                                                         <input type="checkbox">
@@ -384,7 +387,7 @@
                                         </li>
                                         <li class="collection-item border-none">
                                             <div class="m-0">
-                                                <span>{{ __('body.show_recent_activity') }}</span>
+                                                <span>Show recent activity</span>
                                                 <div class="switch right">
                                                     <label>
                                                         <input type="checkbox">
@@ -395,7 +398,7 @@
                                         </li>
                                         <li class="collection-item border-none">
                                             <div class="m-0">
-                                                <span>{{ __('body.show_task_statistics') }}</span>
+                                                <span>Show Task statistics</span>
                                                 <div class="switch right">
                                                     <label>
                                                         <input type="checkbox">
@@ -406,7 +409,7 @@
                                         </li>
                                         <li class="collection-item border-none">
                                             <div class="m-0">
-                                                <span>{{ __('body.show_your_emails') }}</span>
+                                                <span>Show your emails</span>
                                                 <div class="switch right">
                                                     <label>
                                                         <input type="checkbox">
@@ -417,7 +420,7 @@
                                         </li>
                                         <li class="collection-item border-none">
                                             <div class="m-0">
-                                                <span>{{ __('body.email_notifications') }}</span>
+                                                <span>Email Notifications</span>
                                                 <div class="switch right">
                                                     <label>
                                                         <input checked="" type="checkbox">
@@ -427,11 +430,11 @@
                                             </div>
                                         </li>
                                     </ul>
-                                    <p class="setting-header mt-7 mb-3 ml-5 font-weight-900">{{ __('body.system_settings') }}</p>
+                                    <p class="setting-header mt-7 mb-3 ml-5 font-weight-900">SYSTEM SETTINGS</p>
                                     <ul class="collection border-none">
                                         <li class="collection-item border-none">
                                             <div class="m-0">
-                                                <span>{{ __('body.system_logs') }}</span>
+                                                <span>System Logs</span>
                                                 <div class="switch right">
                                                     <label>
                                                         <input type="checkbox">
@@ -442,7 +445,7 @@
                                         </li>
                                         <li class="collection-item border-none">
                                             <div class="m-0">
-                                                <span>{{ __('body.error_reporting') }}</span>
+                                                <span>Error Reporting</span>
                                                 <div class="switch right">
                                                     <label>
                                                         <input type="checkbox">
@@ -453,7 +456,7 @@
                                         </li>
                                         <li class="collection-item border-none">
                                             <div class="m-0">
-                                                <span>{{ __('body.applications_logs') }}</span>
+                                                <span>Applications Logs</span>
                                                 <div class="switch right">
                                                     <label>
                                                         <input checked="" type="checkbox">
@@ -464,7 +467,7 @@
                                         </li>
                                         <li class="collection-item border-none">
                                             <div class="m-0">
-                                                <span>{{ __('body.backup_servers') }}</span>
+                                                <span>Backup Servers</span>
                                                 <div class="switch right">
                                                     <label>
                                                         <input type="checkbox">
@@ -475,7 +478,7 @@
                                         </li>
                                         <li class="collection-item border-none">
                                             <div class="m-0">
-                                                <span>{{ __('body.audit_logs') }}</span>
+                                                <span>Audit Logs</span>
                                                 <div class="switch right">
                                                     <label>
                                                         <input type="checkbox">
@@ -488,20 +491,20 @@
                                 </div>
                                 <div id="activity" class="col s12" style="display: none;">
                                     <div class="activity">
-                                        <p class="mt-5 mb-0 ml-5 font-weight-900">{{ __('body.system_logs_title') }}</p>
+                                        <p class="mt-5 mb-0 ml-5 font-weight-900">SYSTEM LOGS</p>
                                         <ul class="widget-timeline mb-0">
                                             <li class="timeline-items timeline-icon-green active">
-                                                <div class="timeline-time">{{ __('body.today') }}</div>
+                                                <div class="timeline-time">Today</div>
                                                 <h6 class="timeline-title">Homepage mockup design</h6>
                                                 <p class="timeline-text">Melissa liked your activity.</p>
-                                                <div class="timeline-content orange-text">{{ __('body.important') }}</div>
+                                                <div class="timeline-content orange-text">Important</div>
                                             </li>
                                             <li class="timeline-items timeline-icon-cyan active">
                                                 <div class="timeline-time">10 min</div>
                                                 <h6 class="timeline-title">Melissa liked your activity Drinks.</h6>
                                                 <p class="timeline-text">Here are some news feed interactions
                                                     concepts.</p>
-                                                <div class="timeline-content green-text">{{ __('body.resolved') }}</div>
+                                                <div class="timeline-content green-text">Resolved</div>
                                             </li>
                                             <li class="timeline-items timeline-icon-red active">
                                                 <div class="timeline-time">30 mins</div>
@@ -509,7 +512,7 @@
                                                 <p class="timeline-text">Here are some news feed interactions
                                                     concepts.</p>
                                                 <div class="timeline-content">
-                                                    <img src="template/body/images/icon/pdf.png" alt="document"
+                                                    <img src="{{asset('template/body/images/icon/pdf.png')}}" alt="document"
                                                          height="30" width="25" class="mr-1">Registration.doc
                                                 </div>
                                             </li>
@@ -519,7 +522,7 @@
                                                 <p class="timeline-text">Here are some news feed interactions
                                                     concepts.</p>
                                                 <div class="timeline-content">
-                                                    <img src="template/body/images/icon/pdf.png" alt="document"
+                                                    <img src="{{asset('template/body/images/icon/pdf.png')}}" alt="document"
                                                          height="30" width="25" class="mr-1">Activity.doc
                                                 </div>
                                             </li>
@@ -528,23 +531,23 @@
                                                 <h6 class="timeline-title">Josh is now following you</h6>
                                                 <p class="timeline-text">Here are some news feed interactions
                                                     concepts.</p>
-                                                <div class="timeline-content red-text">{{ __('body.pending') }}</div>
+                                                <div class="timeline-content red-text">Pending</div>
                                             </li>
                                         </ul>
-                                        <p class="mt-5 mb-0 ml-5 font-weight-900">{{ __('body.applications_logs_title') }}</p>
+                                        <p class="mt-5 mb-0 ml-5 font-weight-900">APPLICATIONS LOGS</p>
                                         <ul class="widget-timeline mb-0">
                                             <li class="timeline-items timeline-icon-green active">
-                                                <div class="timeline-time">{{ __('body.just_now') }}</div>
+                                                <div class="timeline-time">Just now</div>
                                                 <h6 class="timeline-title">New order received urgent</h6>
                                                 <p class="timeline-text">Melissa liked your activity.</p>
-                                                <div class="timeline-content orange-text">{{ __('body.important') }}</div>
+                                                <div class="timeline-content orange-text">Important</div>
                                             </li>
                                             <li class="timeline-items timeline-icon-cyan active">
                                                 <div class="timeline-time">05 min</div>
                                                 <h6 class="timeline-title">System shutdown.</h6>
                                                 <p class="timeline-text">Here are some news feed interactions
                                                     concepts.</p>
-                                                <div class="timeline-content blue-text">{{ __('body.urgent') }}</div>
+                                                <div class="timeline-content blue-text">Urgent</div>
                                             </li>
                                             <li class="timeline-items timeline-icon-red">
                                                 <div class="timeline-time">20 mins</div>
@@ -552,25 +555,25 @@
                                                 <p class="timeline-text">Here are some news feed interactions
                                                     concepts.</p>
                                                 <div class="timeline-content">
-                                                    <img src="template/body/images/icon/pdf.png" alt="document"
+                                                    <img src="{{asset('template/body/images/icon/pdf.png')}}" alt="document"
                                                          height="30" width="25" class="mr-1">Database-log.doc
                                                 </div>
                                             </li>
                                         </ul>
-                                        <p class="mt-5 mb-0 ml-5 font-weight-900">{{ __('body.server_logs') }}</p>
+                                        <p class="mt-5 mb-0 ml-5 font-weight-900">SERVER LOGS</p>
                                         <ul class="widget-timeline mb-0">
                                             <li class="timeline-items timeline-icon-green active">
                                                 <div class="timeline-time">10 min</div>
                                                 <h6 class="timeline-title">System error</h6>
                                                 <p class="timeline-text">Melissa liked your activity.</p>
-                                                <div class="timeline-content red-text">{{ __('body.error') }}</div>
+                                                <div class="timeline-content red-text">Error</div>
                                             </li>
                                             <li class="timeline-items timeline-icon-cyan">
                                                 <div class="timeline-time">1 min</div>
                                                 <h6 class="timeline-title">Production server down.</h6>
                                                 <p class="timeline-text">Here are some news feed interactions
                                                     concepts.</p>
-                                                <div class="timeline-content blue-text">{{ __('body.urgent') }}</div>
+                                                <div class="timeline-content blue-text">Urgent</div>
                                             </li>
                                         </ul>
                                     </div>
@@ -594,7 +597,7 @@
 @push('js')
     <script>
         var routeSendMessage = "{{route('chat.message')}}"
-        var routeLoadChat = "{{route('users.load-chat', ['userId' => ':userId'])}}"
+        var routeLoadChat = "{{route('users.load-chat', ':userId')}}"
     </script>
 
 

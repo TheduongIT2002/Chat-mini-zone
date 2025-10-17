@@ -292,6 +292,10 @@
                                                                                     <i class="material-icons left">cloud_upload</i>
                                                                                     <span>{{ __('body.upload_avatar') }}</span>
                                                                                 </button>
+                                                                                <button type="button" class="btn purple darken-2 modal-trigger" data-target="aiAvatarModal">
+                                                                                    <i class="material-icons left">auto_awesome</i>
+                                                                                    <span>{{ __('body.ai_avatar_generator') }}</span>
+                                                                                </button>
                                                                                 <button type="button" class="btn btn-light-pink" onclick="resetImage()">
                                                                                     <i class="material-icons left">refresh</i>
                                                                                     <span>{{ __('body.reset') }}</span>
@@ -501,9 +505,117 @@
             <div class="content-overlay"></div>
         </div>
     </div>
+
+    <!-- AI Avatar Generator Modal -->
+    <div id="aiAvatarModal" class="modal modal-fixed-footer ai-avatar-modal">
+        <div class="modal-content">
+            <h4 class="ai-avatar-header">
+                <i class="material-icons left">auto_awesome</i>
+                {{ __('body.ai_avatar_title') }}
+            </h4>
+            <p class="ai-avatar-desc">{{ __('body.ai_avatar_description') }}</p>
+
+            <!-- Tab Navigation -->
+            <ul class="tabs ai-avatar-tabs">
+                <li class="tab"><a class="active" href="#generate-tab">
+                    <i class="material-icons tiny">create</i> {{ __('body.ai_avatar_generate') }}
+                </a></li>
+                <li class="tab"><a href="#history-tab">
+                    <i class="material-icons tiny">history</i> {{ __('body.ai_avatar_history') }}
+                </a></li>
+            </ul>
+
+            <!-- Generate Tab -->
+            <div id="generate-tab" class="ai-avatar-tab-content">
+                <div class="row">
+                    <div class="col s12">
+                        <div class="input-field">
+                            <i class="material-icons prefix">edit</i>
+                            <textarea id="ai-prompt" class="materialize-textarea" placeholder="{{ __('body.ai_avatar_prompt_placeholder') }}"></textarea>
+                            <label for="ai-prompt">{{ __('body.ai_avatar_prompt') }}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col s12">
+                        <label>{{ __('body.ai_avatar_style') }}</label>
+                        <div class="ai-style-grid" id="styleGrid">
+                            <!-- Styles will be loaded via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col s12 center-align">
+                        <button class="btn waves-effect waves-light purple darken-2 btn-large" id="generateAvatarBtn">
+                            <i class="material-icons left">auto_awesome</i>
+                            {{ __('body.ai_avatar_generate') }}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="ai-loading" style="display: none;">
+                    <div class="preloader-wrapper big active">
+                        <div class="spinner-layer spinner-purple-only">
+                            <div class="circle-clipper left">
+                                <div class="circle"></div>
+                            </div>
+                            <div class="gap-patch">
+                                <div class="circle"></div>
+                            </div>
+                            <div class="circle-clipper right">
+                                <div class="circle"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p>{{ __('body.ai_avatar_generating') }}</p>
+                    <p class="grey-text">{{ __('body.ai_avatar_generating_time') }}</p>
+                </div>
+
+                <!-- Generated Result -->
+                <div id="generatedResult" class="ai-result" style="display: none;">
+                    <div class="card">
+                        <div class="card-image">
+                            <img id="generatedImage" src="" alt="Generated Avatar">
+                        </div>
+                        <div class="card-content center-align">
+                            <p class="grey-text" id="generationInfo"></p>
+                        </div>
+                        <div class="card-action center-align">
+                            <button class="btn waves-effect waves-light green" id="setAsAvatarBtn">
+                                <i class="material-icons left">check_circle</i>
+                                {{ __('body.ai_avatar_set_as_avatar') }}
+                            </button>
+                            <button class="btn waves-effect waves-light blue" id="downloadAvatarBtn">
+                                <i class="material-icons left">download</i>
+                                {{ __('body.ai_avatar_download') }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history-tab" class="ai-avatar-tab-content">
+                <div id="avatarHistory" class="ai-history-grid">
+                    <!-- History will be loaded via JavaScript -->
+                </div>
+                <div id="noHistory" style="display: none;" class="center-align grey-text">
+                    <i class="material-icons large">image_not_supported</i>
+                    <p>{{ __('body.ai_avatar_no_history') }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <a href="#!" class="modal-close waves-effect waves-light btn-flat">{{ __('body.ai_avatar_close') }}</a>
+        </div>
+    </div>
 @endsection
 @push('js')
     <script src="{{url('js/body/profile.js')}}"></script>
+    <script src="{{url('js/body/ai-avatar.js')}}"></script>
     <script src="{{ mix('js/app.js') }}"></script>
     
     <script>

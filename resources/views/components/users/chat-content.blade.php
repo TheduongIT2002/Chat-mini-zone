@@ -27,8 +27,13 @@
                 </div>
                 <div class="chat-body">
                         <div class="chat-text">
-                            <p>{{ $message->message }}</p>
+                            @if($message->message_type === 'image')
+                                <img src="{{ asset($message->image) }}" alt="Image" class="chat-image" style="max-width: 300px; border-radius: 8px; cursor: pointer;" onclick="window.open('{{ asset($message->image) }}', '_blank')">
+                            @else
+                                <p>{{ $message->message }}</p>
+                            @endif
                         </div>
+                        <div class="chat-time">{{ $message->created_at->diffForHumans() }}</div>
                 </div>
             </div>
         @endforeach
@@ -40,13 +45,18 @@
           id="formSendMessage" action="javascript:void(0);"
           class="chat-input">
         <i class="material-icons mr-2">face</i>
-        <i class="material-icons mr-2">attachment</i>
+        <i class="material-icons mr-2 image-upload-trigger" onclick="document.getElementById('imageInput').click()" style="cursor: pointer;" title="Upload Image">image</i>
+        <input type="file" id="imageInput" name="image" accept="image/*" style="display: none;" onchange="handleImageSelect(event)">
         <input id="input-receiver-id" name="receiver_id" type="hidden">
         <input id="input-message" name="message" type="text"
                placeholder="{{ __('body.type_message') }}" class="message mb-0">
         <a class="btn waves-effect waves-light send"
            onclick="sendMessage();">{{ __('body.send') }}</a>
     </form>
+    <div id="imagePreview" style="display: none; margin-top: 10px; position: relative;">
+        <img id="previewImg" src="" alt="Preview" style="max-width: 200px; max-height: 200px; border-radius: 8px;">
+        <i class="material-icons" onclick="clearImagePreview()" style="position: absolute; top: 5px; right: 5px; cursor: pointer; background: rgba(0,0,0,0.6); color: white; border-radius: 50%; padding: 2px;">close</i>
+    </div>
 </div>
 
 <script>

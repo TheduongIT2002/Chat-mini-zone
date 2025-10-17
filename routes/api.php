@@ -19,6 +19,16 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+// Avatar AI Routes
+Route::group(['prefix' => 'ai-avatar', 'middleware' => 'auth:sanctum'], function () {
+    Route::post('/generate', [\App\Http\Controllers\AiAvatarController::class, 'generate'])->name('ai-avatar.generate');
+    Route::post('/set-avatar', [\App\Http\Controllers\AiAvatarController::class, 'setAsAvatar'])->name('ai-avatar.set');
+    Route::get('/history', [\App\Http\Controllers\AiAvatarController::class, 'history'])->name('ai-avatar.history');
+    Route::delete('/delete', [\App\Http\Controllers\AiAvatarController::class, 'delete'])->name('ai-avatar.delete');
+    Route::get('/styles', [\App\Http\Controllers\AiAvatarController::class, 'getStyles'])->name('ai-avatar.styles');
+    Route::get('/download/{avatarId}', [\App\Http\Controllers\AiAvatarController::class, 'download'])->name('ai-avatar.download');
+});
+
 // Lấy danh sách tất cả tỉnh thành
 Route::get('/get-provinces', function () {
     try {
@@ -78,3 +88,5 @@ Route::get('/get-district/{id}', function ($id) {
         ], 500);
     }
 });
+
+

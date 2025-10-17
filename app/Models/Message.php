@@ -9,7 +9,7 @@ class Message extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['sender_id', 'receiver_id', 'message', 'chat_id'];
+    protected $fillable = ['sender_id', 'receiver_id', 'message', 'chat_id', 'message_type', 'image'];
 
     public function user()
     {

@@ -32,8 +32,9 @@ Route::post('/broadcasting/auth', function () {
     return Auth::check();
 });
 
-// Language switching route
+// Language routes
 Route::get('language/{locale}', [LanguageController::class, 'switch'])->name('language.switch');
+Route::get('translations', [LanguageController::class, 'getTranslations'])->name('translations');
 
 Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $router) {
@@ -67,6 +68,14 @@ Route::group(['prefix' => 'users', 'as' => 'users.', 'middleware' => 'auth'], fu
     $router->post('change/password', [UserController::class, 'changePassword'])->name('change-password');
     $router->get('chat', [UserController::class, 'chat'])->name('chat');
     $router->get('chat/{userId}', [UserController::class, 'loadChat'])->name('load-chat');
+    
+    // AI Avatar Generator Routes
+    $router->post('ai-avatar/generate', [\App\Http\Controllers\AiAvatarController::class, 'generate'])->name('ai-avatar.generate');
+    $router->post('ai-avatar/set-avatar', [\App\Http\Controllers\AiAvatarController::class, 'setAsAvatar'])->name('ai-avatar.set');
+    $router->get('ai-avatar/history', [\App\Http\Controllers\AiAvatarController::class, 'history'])->name('ai-avatar.history');
+    $router->delete('ai-avatar/delete', [\App\Http\Controllers\AiAvatarController::class, 'delete'])->name('ai-avatar.delete');
+    $router->get('ai-avatar/styles', [\App\Http\Controllers\AiAvatarController::class, 'getStyles'])->name('ai-avatar.styles');
+    $router->get('ai-avatar/download/{avatarId}', [\App\Http\Controllers\AiAvatarController::class, 'download'])->name('ai-avatar.download');
 });
 
 Route::group(['as' => 'chat.', 'middleware' => 'auth'], function (Router $router) {
