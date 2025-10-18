@@ -66,6 +66,7 @@ Route::group(['prefix' => 'users', 'as' => 'users.', 'middleware' => 'auth'], fu
     $router->get('profile', [UserController::class, 'profile'])->name('profile');
     $router->post('update/profile', [UserController::class, 'updateProfile'])->name('update-profile');
     $router->post('change/password', [UserController::class, 'changePassword'])->name('change-password');
+    $router->post('update/banner', [UserController::class, 'updateBanner'])->name('update-banner');
     $router->get('chat', [UserController::class, 'chat'])->name('chat');
     $router->get('chat/{userId}', [UserController::class, 'loadChat'])->name('load-chat');
     
@@ -76,6 +77,30 @@ Route::group(['prefix' => 'users', 'as' => 'users.', 'middleware' => 'auth'], fu
     $router->delete('ai-avatar/delete', [\App\Http\Controllers\AiAvatarController::class, 'delete'])->name('ai-avatar.delete');
     $router->get('ai-avatar/styles', [\App\Http\Controllers\AiAvatarController::class, 'getStyles'])->name('ai-avatar.styles');
     $router->get('ai-avatar/download/{avatarId}', [\App\Http\Controllers\AiAvatarController::class, 'download'])->name('ai-avatar.download');
+});
+
+// Post Routes - Web Views
+Route::group(['prefix' => 'posts', 'as' => 'posts.', 'middleware' => 'auth'], function (Router $router) {
+    // Page view
+    $router->get('/newsfeed', [\App\Http\Controllers\PostController::class, 'index'])->name('newsfeed');
+    
+    // API endpoints (AJAX calls)
+    $router->get('/feed', [\App\Http\Controllers\PostController::class, 'getFeed'])->name('feed');
+    $router->get('/user/{userId}', [\App\Http\Controllers\PostController::class, 'getUserPosts'])->name('user');
+    $router->get('/{postId}', [\App\Http\Controllers\PostController::class, 'show'])->name('show');
+    $router->post('/', [\App\Http\Controllers\PostController::class, 'store'])->name('store');
+    $router->put('/{postId}', [\App\Http\Controllers\PostController::class, 'update'])->name('update');
+    $router->delete('/{postId}', [\App\Http\Controllers\PostController::class, 'destroy'])->name('destroy');
+    
+    // Like
+    $router->post('/{postId}/like', [\App\Http\Controllers\PostController::class, 'toggleLike'])->name('like');
+    
+    // Comments
+    $router->post('/{postId}/comments', [\App\Http\Controllers\PostController::class, 'addComment'])->name('comment');
+    $router->delete('/comments/{commentId}', [\App\Http\Controllers\PostController::class, 'deleteComment'])->name('comment.delete');
+    
+    // Share
+    $router->post('/{postId}/share', [\App\Http\Controllers\PostController::class, 'sharePost'])->name('share');
 });
 
 Route::group(['as' => 'chat.', 'middleware' => 'auth'], function (Router $router) {

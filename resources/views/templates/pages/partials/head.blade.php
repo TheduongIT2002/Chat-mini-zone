@@ -35,9 +35,12 @@
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/pages/user-profile-page.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/pages/app-chat.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/pages/page-account-settings.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/pages/newsfeed.css')}}">
     <!-- END: Page Level CSS-->
     <!-- BEGIN: Custom CSS-->
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/custom.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('css/ai-avatar.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('css/post-images.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('css/image-gallery-modal.css')}}">
     <!-- END: Custom CSS-->
 </head>

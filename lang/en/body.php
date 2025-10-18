@@ -148,5 +148,26 @@ return [
     'ai_avatar_delete_error' => 'Failed to delete avatar. Please try again.',
     'ai_avatar_delete_success' => 'Avatar deleted successfully!',
     'ai_avatar_delete_confirm' => 'Are you sure you want to delete this avatar?',
+    
+    // Posts feature
+    'posts' => [
+        'my_posts' => 'My Posts',
+        'followers' => 'Followers',
+        'following' => 'Following',
+        'whats_on_mind' => 'What\'s on your mind?',
+        'photo_video' => 'Photo/Video',
+        'public' => 'Public',
+        'followers_only' => 'Followers Only',
+        'private' => 'Private',
+        'post' => 'Post',
+        'load_more' => 'Load More',
+        'edit_post' => 'Edit Post',
+        'update' => 'Update',
+        'suggestions' => 'Suggestions',
+        'no_suggestions' => 'No suggestions',
+    ],
+    
+    'cancel' => 'Cancel',
+    'password_google' => 'The password when you login with google is: TV123456',
 ];
 

@@ -87,5 +87,24 @@ class UserController extends Controller
         }
     }
 
+    public function updateBanner(Request $req){
+        try {
+            $result = $this->userService->updateBanner($req);
+            
+            return response()->json($result);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'status' => 400,
+                'message' => 'Dữ liệu không hợp lệ',
+                'errors' => $e->errors()
+            ], 400);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 500,
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
 
 }

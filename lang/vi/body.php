@@ -20,6 +20,13 @@ return [
     'change_password' => 'Đổi mật khẩu',
     'privacy' => 'Quyền riêng tư',
     'language' => 'Ngôn ngữ',
+    'newsfeed' => 'Bảng tin',
+    'post' => 'Bài viết',
+    'quick_actions' => 'Thao tác nhanh',
+    'my_profile' => 'Hồ sơ của tôi',
+    'messages' => 'Tin nhắn',
+    'online_friends' => 'Bạn bè trực tuyến',
+    'trending' => 'Xu hướng',
     
     // Chat page
     'chat_title' => 'Chat',
@@ -148,4 +155,26 @@ return [
      'ai_avatar_delete_success' => 'Xóa avatar thành công!',
      'ai_avatar_delete_confirm' => 'Bạn có chắc chắn muốn xóa avatar này?',
      'ai_avatar_generating_time' => 'Tạo trong vài giây',
+     
+     // Posts feature
+     'posts' => [
+         'my_posts' => 'Bài viết của tôi',
+         'followers' => 'Người theo dõi',
+         'following' => 'Đang theo dõi',
+         'whats_on_mind' => 'Bạn đang nghĩ gì?',
+         'photo_video' => 'Ảnh/Video',
+         'public' => 'Công khai',
+         'followers_only' => 'Chỉ người theo dõi',
+         'private' => 'Riêng tư',
+         'post' => 'Đăng',
+         'load_more' => 'Xem thêm',
+         'edit_post' => 'Chỉnh sửa bài viết',
+         'update' => 'Cập nhật',
+         'suggestions' => 'Gợi ý',
+         'no_suggestions' => 'Không có gợi ý',
+     ],
+     'post' => 'Bài viết',
+     
+     'cancel' => 'Hủy',
+     'password_google' => 'Mật khẩu khi bạn đăng nhập bằng google là: TV123456',
  ];

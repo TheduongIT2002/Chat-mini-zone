@@ -1,0 +1,218 @@
+/**
+ * Post Images Layout Styles
+ * Supports 1, 2, 3, 4, and 4+ images with Facebook-like layout
+ */
+
+/* General post images container */
+.post-images-container {
+    margin-top: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.post-images-container .post-image {
+    border-radius: 0;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.post-images-container .post-image:hover {
+    transform: scale(1.02);
+}
+
+/* Single image layout */
+.post-images-container.single-image .post-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+/* Two images layout - side by side */
+.post-images-container.two-images .image-grid {
+    display: flex;
+    gap: 2px;
+}
+
+.post-images-container.two-images .post-image {
+    width: 50%;
+    height: 250px;
+    object-fit: cover;
+}
+
+/* Three images layout - 2 top, 1 bottom */
+.post-images-container.three-images .image-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.post-images-container.three-images .top-row {
+    display: flex;
+    gap: 2px;
+}
+
+.post-images-container.three-images .top-row .post-image {
+    width: 50%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.post-images-container.three-images .bottom-row .post-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Four images layout - 2x2 grid */
+.post-images-container.four-images .image-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.post-images-container.four-images .top-row,
+.post-images-container.four-images .bottom-row {
+    display: flex;
+    gap: 2px;
+}
+
+.post-images-container.four-images .post-image {
+    width: 50%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Many images layout (4+ images) */
+.post-images-container.many-images .image-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.post-images-container.many-images .top-row {
+    display: flex;
+    gap: 2px;
+}
+
+.post-images-container.many-images .top-row .post-image {
+    width: 50%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.post-images-container.many-images .bottom-row {
+    display: flex;
+    gap: 2px;
+}
+
+.post-images-container.many-images .bottom-row .post-image {
+    width: 50%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* More images overlay */
+.more-images-overlay {
+    position: relative;
+    width: 50%;
+    height: 200px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.more-images-overlay .post-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.more-images-overlay .overlay-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 24px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.more-images-overlay .overlay-text:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.more-images-overlay:hover .overlay-text {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.more-images-overlay .more-count {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Privacy status styling */
+.privacy-status {
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.privacy-status .material-icons {
+    font-size: 14px;
+}
+
+.privacy-status .small {
+    font-size: 12px;
+}
+
+/* Post header improvements */
+.post-header {
+    margin-bottom: 10px;
+}
+
+.user-info .user-name {
+    font-weight: 500;
+}
+
+.user-info .time-ago {
+    font-size: 13px;
+}
+
+/* Post content styling */
+.post-content {
+    margin-bottom: 0;
+}
+
+.post-content p {
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* Responsive adjustments */
+@media only screen and (max-width: 600px) {
+    .post-images-container.two-images .post-image,
+    .post-images-container.three-images .top-row .post-image,
+    .post-images-container.four-images .post-image,
+    .post-images-container.many-images .top-row .post-image,
+    .post-images-container.many-images .bottom-row .post-image,
+    .more-images-overlay {
+        height: 150px;
+    }
+    
+    .post-images-container.three-images .bottom-row .post-image {
+        height: 150px;
+    }
+    
+    .more-images-overlay .overlay-text {
+        font-size: 18px;
+    }
+}

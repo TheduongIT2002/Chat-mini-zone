@@ -6,9 +6,36 @@
             <div class="container">
                 <div class="section">
                     <div class="row user-profile mt-1 ml-0 mr-0">
-                        <img class="responsive-img" alt="" src="{{ asset('template/body/images/gallery/profile-bg.png') }}">
+                        <img class="responsive-img" alt="Profile Banner" src="{{ auth()->user()->banner ? asset('storage/'.auth()->user()->banner) : asset('template/body/images/gallery/profile-bg.png') }}">
+                        
+                        <!-- Banner Actions -->
+                        <div class="banner-actions">
+                            <button class="banner-action-btn" onclick="editBanner()">
+                                <i class="material-icons">edit</i>
+                                <span class="hide-on-small-only">Chỉnh sửa</span>
+                            </button>
+                            <button class="banner-action-btn" onclick="viewBanner()">
+                                <i class="material-icons">fullscreen</i>
+                                <span class="hide-on-small-only">Xem</span>
+                            </button>
+                        </div>
+                        
+                        
+                        <!-- Banner Upload Overlay (hiển thị khi hover) -->
+                        <div class="banner-upload-overlay" onclick="triggerBannerUpload()">
+                            <div class="upload-text">
+                                <i class="material-icons">cloud_upload</i>
+                                Thay đổi ảnh bìa
+                            </div>
+                        </div>
+                        
+                        <!-- Hidden file input for banner upload -->
+                        <input type="file" id="banner-upload-input" accept="image/*" style="display: none;" onchange="handleBannerUpload(this)">
                     </div>
                     <div class="section" id="user-profile">
+                        <!-- Hidden data for JavaScript -->
+                        <div id="user-profile-data" data-user-id="{{ auth()->id() }}" style="display: none;"></div>
+                        
                         <div class="row">
                             <!-- User Profile Feed -->
                             <div class="col s12 m4 l3 user-section-negative-margin">
@@ -28,13 +55,6 @@
                                     <div class="col s6">
                                         <h6>{{ __('body.following') }}</h6>
                                         <h5 class="m-0"><a href="#">128</a></h5>
-                                    </div>
-                                </div>
-                                <hr>
-                                <div class="row">
-                                    <div class="col s12">
-                                        <p class="m-0">{{ __('body.performance') }}</p>
-                                        <p class="m-0"><a href="#">56</a> {{ __('body.and') }} <a href="#">42</a> {{ __('body.reviews') }}</p>
                                     </div>
                                 </div>
                                 <hr>
@@ -166,112 +186,87 @@
                                             <div class="row">
                                                 <div class="col s12">
                                                     <ul class="tabs card-border-gray mt-4">
-                                                        <li class="tab col m3 s6 p-0"><a  href="#test1">
+                                                        <li class="tab col m3 s6 p-0" class="active"><a  href="#posts">
                                                                 <i class="material-icons vertical-align-middle">bookmark_border</i>
-                                                                {{ __('body.posts') }}
+                                                                {{ __('body.post') }}
                                                             </a></li>
-                                                        <li class="tab col m3 s6 p-0"><a class="active" href="#test2">
+                                                        <li class="tab col m3 s6 p-0"><a class="" href="#profile">
                                                                 <i class="material-icons vertical-align-middle">crop_portrait</i>
                                                                 {{ __('body.profile') }}
                                                             </a></li>
                                                     </ul>
                                                 </div>
                                             </div>
-                                            <div class="tab-content" id="test1">
-                                                <div class="row mt-5">
-                                                    <div class="col s1 pr-0 circle">
-                                                        <a href="#"><img class="responsive-img circle"
-                                                                         src="{{asset('template/body/images/user/12.jpg')}}" alt=""></a>
-                                                    </div>
-                                                    <div class="col s11">
-                                                        <a href="#">
-                                                            <p class="m-0">Suzanne Martin <span><i
-                                                                        class="material-icons vertical-align-bottom">access_time</i>
-                                                                    1
-                                                                    {{ __('body.days') }}</span></p>
-                                                        </a>
-                                                        <div class="row">
+                                            <div class="tab-content" id="posts">
+                                                <!-- Create Post Form -->
+                                                <div class="card mt-3">
+                                                    <div class="card-content">
+                                                        <div class="row mb-0">
                                                             <div class="col s12">
-                                                                <div class="card card-border z-depth-2">
-                                                                    <div class="card-image">
-                                                                        <img src="{{asset('template/body/images/gallery/post-1.png')}}"
-                                                                             alt="">
+                                                                <div class="input-field">
+                                                                    <textarea id="post-content" class="materialize-textarea" placeholder="Bạn đang nghĩ gì?"></textarea>
                                                                     </div>
-                                                                    <div class="card-content">
-                                                                        <h6 class="font-weight-900 text-uppercase"><a
-                                                                                href="#">Designing Services</a></h6>
-                                                                        <p>UI/UX & Graphics Design</p>
                                                                     </div>
                                                                 </div>
-                                                                <div class="social-icon">
-                                                                <span><i
-                                                                        class="material-icons vertical-align-bottom mr-1">favorite_border</i>90</span>
-                                                                    <i class="material-icons vertical-align-bottom ml-3 mr-1">chat_bubble_outline</i>
-                                                                    15 <span><i
-                                                                            class="material-icons vertical-align-bottom ml-3 mr-1">redo</i> 6</span>
+                                                        
+                                                        <!-- ảnh preview  -->
+                                                        <div id="post-images-preview" class="row" style="display: none;">
+                                                            <div class="col s12">
+                                                                <div id="preview-container" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                                                    <!-- Image previews will be added here -->
                                                                 </div>
                                                             </div>
                                                         </div>
+
+                                                        <!-- Quyền riêng tư, bạn bè, công khai -->
+                                                        <div class="row mb-0">
+                                                            <div class="col s12 m6">
+                                                                <div class="input-field">
+                                                                    <select id="post-visibility" class="browser-default">
+                                                                        <option value="public">🌍 Công khai</option>
+                                                                        <option value="followers">👥 Bạn bè</option>
+                                                                        <option value="private">🔒 Riêng tư</option>
+                                                                    </select>
                                                     </div>
                                                 </div>
-                                                <hr class="mt-5">
-                                                <div class="row mt-5">
-                                                    <div class="col s1 pr-0 circle">
-                                                        <a href="#"><img class="responsive-img circle"
-                                                                         src="{{asset('template/body/images/user/7.jpg')}}" alt=""></a>
-                                                    </div>
-                                                    <div class="col s11">
-                                                        <a href="#">
-                                                            <p class="m-0">Luiza Ales <span><i
-                                                                        class="material-icons vertical-align-bottom">access_time</i> 10
-                                                                    {{ __('body.days') }}</span></p>
-                                                        </a>
-                                                        <div class="row">
-                                                            <div class="col s12">
-                                                                <div class="card card-border z-depth-2">
-                                                                    <div class="card-content">
-                                                                        <div class="row">
-                                                                            <div class="col s2 pr-0 circle">
-                                                                                <a href="#"><img
-                                                                                        class="responsive-img circle"
-                                                                                        src="{{asset('template/body/images/user/1.jpg')}}"
-                                                                                        alt=""></a>
-                                                                            </div>
-                                                                            <div class="col s10">
-                                                                                <a href="#">
-                                                                                    <h6>Mario Mendez</h6>
-                                                                                </a>
-                                                                                <p class="m-0 amber-text"><span
-                                                                                        class="material-icons star-width">star_rate</span>
-                                                                                    <span class="material-icons star-width">star_rate</span>
-                                                                                    <span class="material-icons star-width">star_rate</span>
-                                                                                    <span class="material-icons star-width">star_rate</span>
-                                                                                    <span class="material-icons star-width">star_rate</span>
-                                                                                </p>
+                                                            <div class="col s12 m6">
+                                                                <!-- Button để trigger chọn ảnh -->
+                                                                <button type="button" id="select-images-btn" class="btn blue lighten-1 waves-effect waves-light">
+                                                                    <i class="material-icons left">add_photo_alternate</i>
+                                                                    Chọn ảnh
+                                                                </button>
+                                                                <!-- Input file ẩn đi -->
+                                                                <input type="file" id="post-images" multiple accept="image/*" style="display: none;">
                                                                             </div>
                                                                         </div>
-                                                                        <hr>
-                                                                        <h6 class="font-weight-900 text-uppercase"><a
-                                                                                href="#">Senior Developer</a></h6>
-                                                                        <p>When I hear “Senior Developer” I think of someone
-                                                                            who has mastered ... When looking at
-                                                                            software engineers I see 4 tiers of skills:
-                                                                            Luminary, Senior.</p>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="social-icon">
-                                                                <span><i
-                                                                        class="material-icons vertical-align-bottom mr-1">favorite_border</i>90</span>
-                                                                    <i class="material-icons vertical-align-bottom ml-3 mr-1">chat_bubble_outline</i>
-                                                                    15 <span><i
-                                                                            class="material-icons vertical-align-bottom ml-3 mr-1">redo</i> 6</span>
+
+                                                        <!-- Nút hủy, đăng bài -->
+                                                        <div class="row mb-0">
+                                                            <div class="col s12 right-align">
+                                                                <button id="clear-post-btn" class="btn-flat waves-effect waves-light" style="display: none;">
+                                                                    <i class="material-icons left">clear</i>{{ __('body.cancel') }}
+                                                                </button>
+                                                                <button id="submit-post-btn" class="btn waves-effect waves-light gradient-45deg-purple-deep-orange">
+                                                                    <i class="material-icons left">send</i>{{ __('body.post') }}
+                                                                </button>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
+
+                                                <!-- Bài viết sẽ được tải về đây -->
+                                                <div id="posts-container">
+                                                
+                                                </div>
+                                                
+                                              
+                                                <div class="center-align mt-5 mb-5">
+                                                    <button id="load-more-btn" class="btn waves-effect waves-light" style="display: none;">
+                                                        <i class="material-icons left">expand_more</i>Xem thêm
+                                                    </button>
                                                 </div>
                                             </div>
-                                           <div class="tab-content" id="test2">
+                                           <div class="tab-content" id="profile">
                                                <div>
                                                    <div class="row">
                                                        <div class="col l12 s12">
@@ -282,12 +277,12 @@
                                                                    <div class="row">
                                                                    
                                                                     <div class="image-upload-section">
-                                                                        <div id="imagePreview" class="d-none">
+                                                                       <div id="imagePreview" class="d-none">
                                                                             <h2>🖼️ Image Preview:</h2>
                                                                             <img id="previewImg" src="{{ auth()->user()->avatar == 'uploads/image/avatar_default.png' ? asset(auth()->user()->avatar) : asset('storage/'.auth()->user()->avatar) }}" alt="Preview of the uploaded image">
-                                                                        </div>
-                                                                        <div class="media-body">
-                                                                            <div class="general-action-btn">
+                                                                       </div>
+                                                                       <div class="media-body">
+                                                                           <div class="general-action-btn">
                                                                                 <button type="button" id="select-files" class="btn indigo" onclick="document.getElementById('upfile').click()">
                                                                                     <i class="material-icons left">cloud_upload</i>
                                                                                     <span>{{ __('body.upload_avatar') }}</span>
@@ -299,13 +294,13 @@
                                                                                 <button type="button" class="btn btn-light-pink" onclick="resetImage()">
                                                                                     <i class="material-icons left">refresh</i>
                                                                                     <span>{{ __('body.reset') }}</span>
-                                                                                </button>
-                                                                            </div>
+                                                                               </button>
+                                                                           </div>
                                                                             <small>📁 {{ __('body.allowed_formats') }}</small>
-                                                                            <div class="upfilewrapper">
+                                                                           <div class="upfilewrapper">
                                                                                 <input id="upfile" name="avatar" type="file" accept="image/*" />
-                                                                            </div>
-                                                                        </div>
+                                                                           </div>
+                                                                       </div>
                                                                    
                                                                    </div>
                                                                        <div class="row">
@@ -354,23 +349,23 @@
                                                                                <div class="input-field">
                                                                                    <select id="district" name="district">
                                                                                        <option value="" disabled selected>{{ __('body.select_district') }}</option>
-                                                                                   </select>
+                                                                                      </select>
                                                                                    <label>{{ __('body.district_label') }}</label>
-                                                                               </div>
+                                                                                 </div>
                                                                            </div>
                                                                            <div class="col s6">
                                                                                <div class="input-field">
                                                                                    <select id="ward" name="ward">
                                                                                        <option value="" disabled selected>{{ __('body.select_ward') }}</option>
-                                                                                   </select>
+                                                                                      </select>
                                                                                    <label>{{ __('body.ward_label') }}</label>
-                                                                               </div>
+                                                                                 </div>
                                                                            </div>
                                                                            <div class="col s6">
                                                                                <div class="input-field">
                                                                                    <input id="address" name="address" type="text" value="{{auth()->user()->address ?? ""}}">
                                                                                    <label for="address">{{ __('body.address_label') }}</label>
-                                                                               </div>
+                                                                                 </div>
                                                                            </div>
                                                                            <div class="col s12 display-flex justify-content-end form-action">
                                                                                <button type="submit" class="btn indigo waves-effect waves-light mr-2">
@@ -381,42 +376,45 @@
                                                                    </form>
                                                                </div>
                                                            </div>
-                                                          <div id="change-password">
-                                                              <div class="card-panel">
+                                                           <div id="change-password">
+                                                               <div class="card-panel">
                                                                   <form id="frm_change_password" onsubmit="event.preventDefault(); return changePassword();">
                                                                       @csrf
-                                                                      <div class="row">
-                                                                          <div class="col s12">
-                                                                              <div class="input-field">
+                                                                       <div class="row">
+                                                                           <div class="col s12">
+                                                                               <div class="input-field">
                                                                                   <input id="oldpswd" name="oldpswd" type="password" required data-error=".errorTxt4">
                                                                                   <label for="oldpswd">{{ __('body.old_password') }}</label>
                                                                                   <small class="errorTxt4 red-text"></small>
-                                                                              </div>
-                                                                          </div>
-                                                                          <div class="col s12">
-                                                                              <div class="input-field">
+                                                                               </div>
+                                                                              <small>{{ __('body.password_google') }}</small>
+                                                                           </div>
+                                                                           <div class="col s12">
+                                                                               <div class="input-field">
                                                                                   <input id="newpswd"  name="newpswd" type="password" required minlength="6" data-error=".errorTxt5">
                                                                                   <label for="newpswd">{{ __('body.new_password') }}</label>
                                                                                   <small class="errorTxt5 red-text"></small>
-                                                                              </div>
-                                                                          </div>
-                                                                          <div class="col s12">
-                                                                              <div class="input-field">
+                                                                               </div>
+                                                                           </div>
+                                                                           <div class="col s12">
+                                                                               <div class="input-field">
                                                                                   <input id="repswd" onpaste="return false" type="password" name="repswd" required data-error=".errorTxt6">
                                                                                   <label for="repswd">{{ __('body.confirm_new_password') }}</label>
                                                                                   <small class="errorTxt6 red-text"></small>
-                                                                              </div>
-                                                                          </div>
-                                                                          <div class="col s12 display-flex justify-content-end form-action">
+                                                                               </div>
+                                                                              
+                                                                           </div>
+                                                                         
+                                                                           <div class="col s12 display-flex justify-content-end form-action">
                                                                               <button type="submit" class="btn indigo waves-effect waves-light mr-1">
                                                                                   <i class="material-icons left">lock</i>
                                                                                   {{ __('body.change_password') }}
                                                                               </button>
-                                                                          </div>
-                                                                      </div>
-                                                                  </form>
-                                                              </div>
-                                                          </div>
+                                                                           </div>
+                                                                       </div>
+                                                                   </form>
+                                                               </div>
+                                                           </div>
                                                        </div>
                                                    </div>
                                                </div>
@@ -612,13 +610,59 @@
             <a href="#!" class="modal-close waves-effect waves-light btn-flat">{{ __('body.ai_avatar_close') }}</a>
         </div>
     </div>
+
+<!-- Image Gallery Modal -->
+<div id="imageGalleryModal" class="modal modal-fixed-footer">
+    <div class="modal-content">
+        <h4 class="white-text">{{ __('body.photos') }}</h4>
+        <div class="gallery-container">
+            <!-- Main Image Display -->
+            <div class="gallery-main-image">
+                <img id="modalMainImage" src="" alt="Post Image" class="responsive-img">
+            </div>
+            
+            <!-- Navigation Arrows -->
+            <button class="btn-floating btn-large waves-effect waves-light gallery-nav gallery-nav-left" id="prevImageBtn">
+                <i class="material-icons">chevron_left</i>
+            </button>
+            <button class="btn-floating btn-large waves-effect waves-light gallery-nav gallery-nav-right" id="nextImageBtn">
+                <i class="material-icons">chevron_right</i>
+            </button>
+            
+            <!-- Image Counter -->
+            <div class="gallery-counter">
+                <span class="badge white-text" id="imageCounter">1 / 1</span>
+            </div>
+        </div>
+        
+        <!-- Thumbnail Strip -->
+        <div class="gallery-thumbnails">
+            <div class="thumbnails-container" id="thumbnailStrip">
+                <!-- Thumbnails will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="modal-close waves-effect waves-green btn-flat white-text">Đóng</button>
+    </div>
+</div>
+
 @endsection
+
+@push('css')
+    <link rel="stylesheet" href="{{ url('css/posts-custom.css') }}">
+@endpush
+
 @push('js')
     <script src="{{url('js/body/profile.js')}}"></script>
     <script src="{{url('js/body/ai-avatar.js')}}"></script>
     <script src="{{ mix('js/app.js') }}"></script>
-    
+
     <script>
+        // User data
+        var currentUserId = {{ auth()->id() }};
+        
+        // Location data
         var district_db = "{{ auth()->user()->district ?? '' }}";
         var province_db = "{{ auth()->user()->province ?? '' }}";
         var ward_db = "{{ auth()->user()->ward ?? '' }}";

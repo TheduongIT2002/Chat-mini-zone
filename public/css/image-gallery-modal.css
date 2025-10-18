@@ -1,0 +1,182 @@
+/* Image Gallery Modal Styles */
+.modal-xl {
+    max-width: 95vw;
+}
+
+#imageGalleryModal .modal-content {
+    background-color: rgba(0, 0, 0, 0.95) !important;
+    border: none;
+    border-radius: 8px;
+}
+
+#imageGalleryModal .modal-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#imageGalleryModal .modal-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+#modalMainImage {
+    max-height: 70vh;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* Navigation Buttons */
+#prevImageBtn, #nextImageBtn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    opacity: 0.8;
+}
+
+#prevImageBtn:hover, #nextImageBtn:hover {
+    background-color: rgba(0, 0, 0, 0.9) !important;
+    border-color: rgba(255, 255, 255, 0.6);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+#prevImageBtn:disabled, #nextImageBtn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#prevImageBtn:disabled:hover, #nextImageBtn:disabled:hover {
+    transform: none;
+    background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Image Counter */
+#imageCounter {
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+/* Thumbnail Strip */
+#thumbnailStrip {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+#thumbnailStrip::-webkit-scrollbar {
+    height: 6px;
+}
+
+#thumbnailStrip::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+#thumbnailStrip::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+#thumbnailStrip::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.thumbnail-item {
+    width: 80px;
+    height: 80px;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.thumbnail-item:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: scale(1.05);
+}
+
+.thumbnail-item.active {
+    border-color: #007bff;
+    transform: scale(1.1);
+}
+
+.thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Loading Animation */
+.modal-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+}
+
+.modal-loading .spinner-border {
+    color: #007bff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .modal-xl {
+        max-width: 100vw;
+        margin: 0;
+    }
+    
+    #imageGalleryModal .modal-content {
+        border-radius: 0;
+        height: 100vh;
+    }
+    
+    #modalMainImage {
+        max-height: 60vh;
+    }
+    
+    #prevImageBtn, #nextImageBtn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .thumbnail-item {
+        width: 60px;
+        height: 60px;
+    }
+    
+    #imageGalleryModal .modal-header {
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* Animation for image transitions */
+.image-transition {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.image-transition.show {
+    opacity: 1;
+}
+
+/* Zoom functionality */
+#modalMainImage.zoomable {
+    cursor: zoom-in;
+}
+
+#modalMainImage.zoomed {
+    cursor: zoom-out;
+    transform: scale(1.5);
+    transition: transform 0.3s ease;
+}

@@ -21,7 +21,7 @@ class User extends Authenticatable
      *
      */
     protected $fillable = [
-        'id','name','birthday', 'email', 'password','phone','avatar','cover','address','href',
+        'id','name','birthday', 'email', 'password','phone','avatar','cover','banner','address','href',
         'province','district','deleted','ward','is_online', 'last_active_at', 'user_id'
     ];
 
@@ -94,6 +94,21 @@ class User extends Authenticatable
     public function message()
     {
         return $this->hasMany(Message::class, 'sender_id');
+    }
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
+
+    public function likes()
+    {
+        return $this->hasMany(Like::class);
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
     }
 
 }

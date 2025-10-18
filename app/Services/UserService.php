@@ -125,6 +125,49 @@ class UserService
             'message' => 'Đổi mật khẩu thành công!',
         ];
     }
+
+    public function updateBanner(Request $req)
+    {
+        $user = auth()->user();
+        
+        // Validate request
+        $validated = $req->validate([
+            'banner' => 'required|image|mimes:jpeg,png,jpg,gif|max:5120',
+        ], [
+            'banner.required' => 'Vui lòng chọn ảnh bìa',
+            'banner.image' => 'File phải là hình ảnh',
+            'banner.mimes' => 'Ảnh bìa phải có định dạng: jpeg, png, jpg, gif',
+            'banner.max' => 'Ảnh bìa không được vượt quá 5MB',
+        ]);
+
+        if ($req->hasFile('banner')) {
+            $banner = $req->file('banner');
+            
+            // Delete old banner if exists
+            if ($user->banner && Storage::disk('public')->exists($user->banner)) {
+                Storage::disk('public')->delete($user->banner);
+            }
+            
+            // Generate unique filename
+            $filename = 'banner_' . $user->id . '_' . time() . '.' . $banner->getClientOriginalExtension();
+            
+            // Store banner
+            $path = $banner->storeAs('uploads/banners', $filename, 'public');
+            
+            // Update user banner
+            $user->banner = $path;
+            $user->save();
+            
+            return [
+                'success' => true,
+                'status' => 200,
+                'message' => 'Cập nhật ảnh bìa thành công!',
+                'banner_url' => Storage::url($path),
+            ];
+        }
+
+        throw new \Exception('Không tìm thấy file ảnh bìa');
+    }
 }
 
 

@@ -27,6 +27,7 @@
                     <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
                            data-target="profile-dropdown"><span class="avatar-status avatar-online"><img
                                     src="{{ auth()->user()->avatar == 'uploads/image/avatar_default.png' ? asset(auth()->user()->avatar) : asset('storage/'.auth()->user()->avatar) }}" alt="avatar"><i></i></span></a></li>
+                    <li><a class="waves-effect waves-block waves-light" href="{{route('posts.newsfeed')}}"><i class="material-icons dp48">dynamic_feed</i></a></li>
                     <li><a class="waves-effect waves-block waves-light" href="{{route('users.chat')}}"
                            data-target="slide-out-right"><i class="material-icons dp48">chat</i></a></li>
                 </ul>
