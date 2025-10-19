@@ -614,43 +614,47 @@
 <!-- Image Gallery Modal -->
 <div id="imageGalleryModal" class="modal modal-fixed-footer">
     <div class="modal-content">
-        <h4 class="white-text">{{ __('body.photos') }}</h4>
-        <div class="gallery-container">
-            <!-- Main Image Display -->
-            <div class="gallery-main-image">
-                <img id="modalMainImage" src="" alt="Post Image" class="responsive-img">
-            </div>
-            
-            <!-- Navigation Arrows -->
-            <button class="btn-floating btn-large waves-effect waves-light gallery-nav gallery-nav-left" id="prevImageBtn">
+        
+        <!-- Main Image Display -->
+        <div class="center-align">
+            <img id="modalMainImage" src="" alt="Post Image" class="responsive-img show">
+        </div>
+        
+        <!-- Navigation Arrows -->
+        <div class="fixed-action-btn horizontal" style="top: 50%; left: 20px; transform: translateY(-50%);">
+            <button class="btn-floating btn-large waves-effect waves-light" id="prevImageBtn">
                 <i class="material-icons">chevron_left</i>
             </button>
-            <button class="btn-floating btn-large waves-effect waves-light gallery-nav gallery-nav-right" id="nextImageBtn">
+        </div>
+        <div class="fixed-action-btn horizontal" style="top: 50%; right: 20px; transform: translateY(-50%);">
+            <button class="btn-floating btn-large waves-effect waves-light" id="nextImageBtn">
                 <i class="material-icons">chevron_right</i>
             </button>
-            
-            <!-- Image Counter -->
-            <div class="gallery-counter">
-                <span class="badge white-text" id="imageCounter">1 / 1</span>
-            </div>
+        </div>
+        
+        <!-- Image Counter -->
+        <div class="center-align" style="margin-top: 20px;">
+            <span class="badge" id="imageCounter">1 / 1</span>
         </div>
         
         <!-- Thumbnail Strip -->
-        <div class="gallery-thumbnails">
-            <div class="thumbnails-container" id="thumbnailStrip">
-                <!-- Thumbnails will be populated by JavaScript -->
+        <div class="row" style="margin-top: 20px;">
+            <div class="col s12">
+                <div id="thumbnailStrip" style="display: flex; gap: 10px; overflow-x: auto; max-height: 100px;">
+                    <!-- Thumbnails will be populated by JavaScript -->
+                </div>
             </div>
         </div>
     </div>
     <div class="modal-footer">
-        <button class="modal-close waves-effect waves-green btn-flat white-text">Đóng</button>
+        <button class="modal-close waves-effect waves-green btn-flat">Đóng</button>
     </div>
 </div>
 
 @endsection
 
 @push('css')
-    <link rel="stylesheet" href="{{ url('css/posts-custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/user-profile-page.css') }}">
 @endpush
 
 @push('js')

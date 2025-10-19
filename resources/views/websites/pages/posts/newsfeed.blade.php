@@ -169,7 +169,6 @@
 <!-- Image Gallery Modal -->
 <div id="imageGalleryModal" class="modal modal-fixed-footer">
     <div class="modal-content">
-        <h4 class="center-align">{{ __('body.photos') }}</h4>
         
         <!-- Main Image Display -->
         <div class="center-align">

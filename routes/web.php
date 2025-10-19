@@ -62,13 +62,34 @@ Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $route
 });
 /* end auth */
 
+// Home page - redirect to newsfeed
+Route::get('/', function () {
+    if (auth()->check()) {
+        return redirect()->route('posts.newsfeed');
+    }
+    return redirect()->route('auth.login');
+})->name('home');
+
+// Legacy /home route - redirect to newsfeed
+Route::get('/home', function () {
+    return redirect()->route('posts.newsfeed');
+})->middleware('auth');
+
 Route::group(['prefix' => 'users', 'as' => 'users.', 'middleware' => 'auth'], function (Router $router) {
     $router->get('profile', [UserController::class, 'profile'])->name('profile');
     $router->post('update/profile', [UserController::class, 'updateProfile'])->name('update-profile');
     $router->post('change/password', [UserController::class, 'changePassword'])->name('change-password');
     $router->post('update/banner', [UserController::class, 'updateBanner'])->name('update-banner');
+    
+    // Chat
     $router->get('chat', [UserController::class, 'chat'])->name('chat');
     $router->get('chat/{userId}', [UserController::class, 'loadChat'])->name('load-chat');
+    
+    // Search
+    $router->get('search', [UserController::class, 'search'])->name('search');
+    
+    // Notifications
+    $router->get('notifications', [UserController::class, 'notifications'])->name('notifications');
     
     // AI Avatar Generator Routes
     $router->post('ai-avatar/generate', [\App\Http\Controllers\AiAvatarController::class, 'generate'])->name('ai-avatar.generate');

@@ -311,7 +311,7 @@
 
 /* Đảm bảo avatar buttons không ảnh hưởng đến form buttons */
 .image-upload-section .btn {
-    /* Chỉ áp dụng cho buttons trong image upload section */
+    display: inline-block;
 }
 
 /* Form submit button riêng biệt */
@@ -531,4 +531,119 @@
 
 #banner-preview-modal .modal-footer .btn {
     margin-left: 8px;
+}
+
+/* Image Gallery Modal Styles - Navigation Mode */
+#imageGalleryModal {
+    max-width: 95% !important;
+    width: 95% !important;
+    max-height: 95vh !important;
+}
+
+#imageGalleryModal .modal-content {
+    padding: 20px;
+    max-height: calc(95vh - 80px);
+    overflow-y: auto;
+}
+
+/* Main image - giới hạn kích thước */
+#modalMainImage {
+    max-height: 65vh;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+
+#modalMainImage.image-transition {
+    opacity: 0.5;
+}
+
+#modalMainImage.show {
+    opacity: 1;
+}
+
+/* Navigation buttons */
+#prevImageBtn,
+#nextImageBtn {
+    z-index: 1000;
+}
+
+#prevImageBtn:disabled,
+#nextImageBtn:disabled {
+    opacity: 0.3 !important;
+    cursor: not-allowed !important;
+}
+
+/* Image counter badge */
+#imageCounter {
+    font-size: 16px;
+    padding: 8px 16px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    border-radius: 20px;
+}
+
+/* Thumbnail strip */
+#thumbnailStrip {
+    padding: 10px 0;
+}
+
+#thumbnailStrip::-webkit-scrollbar {
+    height: 8px;
+}
+
+#thumbnailStrip::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#thumbnailStrip::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+#thumbnailStrip::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.thumbnail-item {
+    transition: all 0.3s ease;
+}
+
+.thumbnail-item:hover {
+    transform: scale(1.05);
+}
+
+.thumbnail-item.active {
+    border-color: #26a69a !important;
+}
+
+/* Responsive adjustments */
+@media only screen and (max-width: 768px) {
+    #imageGalleryModal {
+        max-width: 100%;
+        width: 100%;
+        height: 100vh;
+        margin: 0;
+    }
+    
+    #modalMainImage {
+        max-height: 55vh;
+    }
+    
+    .fixed-action-btn {
+        transform: scale(0.8) translateY(-50%) !important;
+    }
+    
+    #thumbnailStrip {
+        max-height: 60px;
+    }
+    
+    .thumbnail-item {
+        min-width: 60px !important;
+        max-width: 60px !important;
+        height: 60px !important;
+    }
 }

@@ -39,8 +39,12 @@
     <!-- END: Page Level CSS-->
     <!-- BEGIN: Custom CSS-->
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/custom.css')}}">
-    <link rel="stylesheet" type="text/css" href="{{asset('css/ai-avatar.css')}}">
-    <link rel="stylesheet" type="text/css" href="{{asset('css/post-images.css')}}">
-    <link rel="stylesheet" type="text/css" href="{{asset('css/image-gallery-modal.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/ai-avatar.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/post-images.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/image-gallery-modal.css')}}">
     <!-- END: Custom CSS-->
+    
+    <!-- BEGIN: Page Specific CSS-->
+    @stack('css')
+    <!-- END: Page Specific CSS-->
 </head>

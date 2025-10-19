@@ -123,8 +123,8 @@ $(document).ready(function () {
     // Khởi tạo Materialize select
     $('select').formSelect();
     
-    // Initialize Materialize components
-    $('.modal').modal();
+    // Initialize Materialize components - exclude imageGalleryModal (will init separately)
+    $('.modal:not(#imageGalleryModal)').modal();
     
     // Debug: Check if button exists
     console.log('Select images button found:', $('#select-images-btn').length > 0);
@@ -1348,20 +1348,26 @@ $(document).ready(function() {
     let currentImageIndex = 0;
     
     // Handle click on image overlay (show more images)
-    $(document).on('click', '.image-overlay', function(e) {
+    $(document).on('click', '.image-overlay, .more-images-overlay', function(e) {
         e.preventDefault();
         e.stopPropagation();
         
-        const postElement = $(this).closest('.post-card');
+        console.log('Image overlay clicked!'); // Debug log
+        
+        const postElement = $(this).closest('.post-item');
         const postId = postElement.data('post-id');
         
+        console.log('Post ID:', postId); // Debug log
+        
         // Get all images from this post
-        const imageElements = postElement.find('.post-images img');
+        const imageElements = postElement.find('.post-images-container img');
         currentImages = [];
         
         imageElements.each(function() {
             currentImages.push($(this).attr('src'));
         });
+        
+        console.log('Found images:', currentImages.length); // Debug log
         
         if (currentImages.length > 0) {
             currentImageIndex = 0;
@@ -1370,12 +1376,12 @@ $(document).ready(function() {
     });
     
     // Handle click on individual images to open gallery
-    $(document).on('click', '.post-images img', function(e) {
+    $(document).on('click', '.post-images-container img', function(e) {
         e.preventDefault();
         e.stopPropagation();
         
-        const postElement = $(this).closest('.post-card');
-        const imageElements = postElement.find('.post-images img');
+        const postElement = $(this).closest('.post-item');
+        const imageElements = postElement.find('.post-images-container img');
         currentImages = [];
         
         imageElements.each(function() {
@@ -1399,11 +1405,14 @@ $(document).ready(function() {
         updateNavigationButtons();
         
         // Show modal using Materialize
-        const modalElement = $('#imageGalleryModal');
-        if (modalElement.length > 0) {
-            // Initialize Materialize modal if not already initialized
-            if (!modalElement.hasClass('modal-initialized')) {
-                modalElement.modal({
+        const modalElement = document.getElementById('imageGalleryModal');
+        if (modalElement) {
+            // Get or create modal instance
+            let instance = M.Modal.getInstance(modalElement);
+            
+            if (!instance) {
+                // Initialize modal with custom options
+                instance = M.Modal.init(modalElement, {
                     dismissible: true,
                     opacity: 0.5,
                     inDuration: 300,
@@ -1411,15 +1420,18 @@ $(document).ready(function() {
                     startingTop: '4%',
                     endingTop: '10%'
                 });
-                modalElement.addClass('modal-initialized');
             }
-            modalElement.modal('open');
+            
+            // Open the modal
+            instance.open();
         }
     }
     
     function updateModalImage() {
         const mainImage = document.getElementById('modalMainImage');
         const imageCounter = document.getElementById('imageCounter');
+        
+        if (!mainImage || !imageCounter) return;
         
         // Add loading class
         mainImage.classList.add('image-transition');
@@ -1438,12 +1450,17 @@ $(document).ready(function() {
     
     function updateThumbnails() {
         const thumbnailStrip = document.getElementById('thumbnailStrip');
+        if (!thumbnailStrip) return;
+        
         thumbnailStrip.innerHTML = '';
         
         currentImages.forEach((imageSrc, index) => {
             const thumbnailDiv = document.createElement('div');
             thumbnailDiv.className = `thumbnail-item ${index === currentImageIndex ? 'active' : ''}`;
             thumbnailDiv.innerHTML = `<img src="${imageSrc}" alt="Thumbnail ${index + 1}">`;
+            thumbnailDiv.style.cssText = 'cursor: pointer; border: 2px solid ' + (index === currentImageIndex ? '#26a69a' : 'transparent') + '; border-radius: 4px; min-width: 80px; max-width: 80px; height: 80px; overflow: hidden;';
+            
+            thumbnailDiv.querySelector('img').style.cssText = 'width: 100%; height: 100%; object-fit: cover;';
             
             thumbnailDiv.addEventListener('click', () => {
                 currentImageIndex = index;
@@ -1460,8 +1477,27 @@ $(document).ready(function() {
         const prevBtn = document.getElementById('prevImageBtn');
         const nextBtn = document.getElementById('nextImageBtn');
         
+        if (!prevBtn || !nextBtn) return;
+        
         prevBtn.disabled = currentImageIndex === 0;
         nextBtn.disabled = currentImageIndex === currentImages.length - 1;
+        
+        // Add visual feedback for disabled state
+        if (prevBtn.disabled) {
+            prevBtn.style.opacity = '0.5';
+            prevBtn.style.cursor = 'not-allowed';
+        } else {
+            prevBtn.style.opacity = '1';
+            prevBtn.style.cursor = 'pointer';
+        }
+        
+        if (nextBtn.disabled) {
+            nextBtn.style.opacity = '0.5';
+            nextBtn.style.cursor = 'not-allowed';
+        } else {
+            nextBtn.style.opacity = '1';
+            nextBtn.style.cursor = 'pointer';
+        }
     }
     
     // Navigation button handlers
@@ -1485,8 +1521,8 @@ $(document).ready(function() {
     
     // Keyboard navigation
     $(document).on('keydown', function(e) {
-        const modal = document.getElementById('imageGalleryModal');
-        if (modal && modal.classList.contains('modal-open')) {
+        const modalElement = document.getElementById('imageGalleryModal');
+        if (modalElement && modalElement.classList.contains('open')) {
             if (e.key === 'ArrowLeft' && currentImageIndex > 0) {
                 currentImageIndex--;
                 updateModalImage();
@@ -1497,6 +1533,9 @@ $(document).ready(function() {
                 updateModalImage();
                 updateThumbnails();
                 updateNavigationButtons();
+            } else if (e.key === 'Escape') {
+                const instance = M.Modal.getInstance(modalElement);
+                if (instance) instance.close();
             }
         }
     });

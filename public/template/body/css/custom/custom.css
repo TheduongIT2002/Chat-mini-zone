@@ -32,3 +32,159 @@
 .custom-notification.info {
     background: linear-gradient(135deg, #17a2b8 0%, #6f42c1 100%);
 }
+
+/* ========================================
+   STICKY LAYOUT STYLES
+   ======================================== */
+
+/* Layout Container */
+.newsfeed-container {
+    display: flex;
+    gap: 20px;
+    position: relative;
+}
+
+/* Sticky Sidebar Styles */
+.sidebar-sticky {
+    position: sticky;
+    top: 120px;
+    align-self: flex-start;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+}
+
+/* Custom Scrollbar for Sidebars */
+.sidebar-sticky::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-sticky::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.sidebar-sticky::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.sidebar-sticky::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Main Content - Normal Scroll */
+.main-content-scroll {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Left Sidebar Specific */
+.left-sidebar {
+    width: 100%;
+    max-width: 300px;
+}
+
+/* Right Sidebar Specific */
+.right-sidebar {
+    width: 100%;
+    max-width: 300px;
+}
+
+/* Smooth Transitions */
+.sidebar-sticky {
+    transition: all 0.3s ease;
+}
+
+/* Card Styles within Sticky Sidebars */
+.sidebar-sticky .card {
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.sidebar-sticky .card .card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Collection Items in Sidebar */
+.sidebar-sticky .collection {
+    border: none;
+    margin: 0;
+}
+
+.sidebar-sticky .collection-item {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 12px 20px;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar-sticky .collection-item:hover {
+    background-color: #f8f9fa;
+}
+
+.sidebar-sticky .collection-item:last-child {
+    border-bottom: none;
+}
+
+/* Online Status Indicator */
+.sidebar-sticky .collection-item .circle {
+    position: relative;
+}
+
+.sidebar-sticky .collection-item .circle::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background-color: #4CAF50;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+/* Responsive Styles */
+@media only screen and (max-width: 992px) {
+    /* Disable sticky on tablets and mobile */
+    .sidebar-sticky {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+    }
+    
+    .newsfeed-container {
+        flex-direction: column;
+    }
+    
+    .left-sidebar,
+    .right-sidebar {
+        max-width: 100%;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    /* Stack all content on mobile */
+    .newsfeed-container {
+        gap: 15px;
+    }
+    
+    .sidebar-sticky .card {
+        margin-bottom: 10px;
+    }
+}
+
+/* Performance Optimization */
+.sidebar-sticky {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* Prevent content jump when scrolling */
+.sidebar-sticky > * {
+    backface-visibility: hidden;
+}
+

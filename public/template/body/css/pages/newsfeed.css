@@ -342,3 +342,62 @@
     display: none !important;
 }
 
+/* ========================================
+   STICKY SIDEBAR LAYOUT
+   ======================================== */
+
+/* Sticky sidebar for newsfeed page - works with Materialize grid */
+@media only screen and (min-width: 993px) {
+    /* Large screens - make sidebars sticky */
+    .newsfeed-page .col.m3.l3 .card,
+    .newsfeed-page .col.m6.l6 + .col .card {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 80px;
+        z-index: 10;
+        align-self: flex-start;
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+    }
+    
+    /* Smooth scrolling for sticky cards */
+    .newsfeed-page .col.m3.l3 .card,
+    .newsfeed-page .col.m6.l6 + .col .card {
+        scroll-behavior: smooth;
+    }
+}
+
+@media only screen and (min-width: 601px) and (max-width: 992px) {
+    /* Medium screens (tablets) - make left sidebar sticky */
+    .newsfeed-page .col.m3.l3 .card {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 80px;
+        z-index: 10;
+    }
+}
+
+/* Custom scrollbar for sticky cards */
+.newsfeed-page .card::-webkit-scrollbar {
+    width: 4px;
+}
+
+.newsfeed-page .card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.newsfeed-page .card::-webkit-scrollbar-thumb {
+    background: #e0e0e0;
+    border-radius: 2px;
+}
+
+.newsfeed-page .card::-webkit-scrollbar-thumb:hover {
+    background: #bdbdbd;
+}
+
+/* Ensure smooth transitions */
+.newsfeed-page .card {
+    transition: all 0.3s ease;
+}
+
+
