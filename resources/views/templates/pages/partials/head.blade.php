@@ -42,6 +42,7 @@
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/ai-avatar.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/post-images.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/image-gallery-modal.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/notifications.css')}}">
     <!-- END: Custom CSS-->
     
     <!-- BEGIN: Page Specific CSS-->

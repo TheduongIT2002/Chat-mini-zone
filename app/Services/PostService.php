@@ -6,6 +6,7 @@ use App\Models\Post;
 use App\Models\PostImage;
 use App\Models\Like;
 use App\Models\Comment;
+use App\Events\CommentAdded;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Exception;
@@ -221,8 +222,11 @@ class PostService
             // Increment comments count
             $post->increment('comments_count');
 
+            // Trigger event to create notification
+            event(new CommentAdded($comment->load('user'), $post->load('user')));
+
             DB::commit();
-            return $comment->load('user');
+            return $comment;
         } catch (Exception $e) {
             DB::rollBack();
             throw new Exception("Error adding comment: " . $e->getMessage());

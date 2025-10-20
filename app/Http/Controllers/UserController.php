@@ -106,5 +106,10 @@ class UserController extends Controller
         }
     }
 
+    public function notifications(){
+        $user = auth()->user();
+        return view('websites.pages.notifications.index', compact('user'));
+    }
+
 
 }

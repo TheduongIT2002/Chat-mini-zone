@@ -127,3 +127,13 @@ Route::group(['prefix' => 'posts', 'as' => 'posts.', 'middleware' => 'auth'], fu
 Route::group(['as' => 'chat.', 'middleware' => 'auth'], function (Router $router) {
     $router->post('/send-message', [MessageController::class, 'store'])->name('message');
 });
+
+// Notification Routes
+Route::group(['prefix' => 'notifications', 'as' => 'notifications.', 'middleware' => 'auth'], function (Router $router) {
+    $router->get('/', [\App\Http\Controllers\NotificationController::class, 'index'])->name('index');
+    $router->get('/unread-count', [\App\Http\Controllers\NotificationController::class, 'unreadCount'])->name('unread-count');
+    $router->post('/{id}/mark-as-read', [\App\Http\Controllers\NotificationController::class, 'markAsRead'])->name('mark-as-read');
+    $router->post('/mark-all-as-read', [\App\Http\Controllers\NotificationController::class, 'markAllAsRead'])->name('mark-all-as-read');
+    $router->delete('/{id}', [\App\Http\Controllers\NotificationController::class, 'destroy'])->name('destroy');
+    $router->delete('/', [\App\Http\Controllers\NotificationController::class, 'destroyAll'])->name('destroy-all');
+});

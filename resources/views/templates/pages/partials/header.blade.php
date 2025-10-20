@@ -21,9 +21,9 @@
                     <li class="hide-on-large-only"><a class="waves-effect waves-block waves-light search-button"
                                                       href="javascript:void(0);"><i
                                 class="material-icons">search </i></a></li>
-                    <li><a class="waves-effect waves-block waves-light notification-button" href="javascript:void(0);"
-                           data-target="notifications-dropdown"><i class="material-icons">notifications_none<small
-                                    class="notification-badge orange accent-3">5</small></i></a></li>
+                <li><a class="waves-effect waves-block waves-light notification-button" href="javascript:void(0);"
+                       data-target="notifications-dropdown"><i class="material-icons">notifications_none<small
+                                class="notification-badge orange accent-3" id="notification-count">0</small></i></a></li>
                     <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
                            data-target="profile-dropdown"><span class="avatar-status avatar-online"><img
                                     src="{{ auth()->user()->avatar == 'uploads/image/avatar_default.png' ? asset(auth()->user()->avatar) : asset('storage/'.auth()->user()->avatar) }}" alt="avatar"><i></i></span></a></li>
@@ -60,17 +60,51 @@
                 });
                 </script>
                 <!-- notifications-dropdown-->
-                <ul class="dropdown-content" id="notifications-dropdown">
+                <ul class="dropdown-content" id="notifications-dropdown" style="width: 400px; max-height: 500px; overflow-y: auto;">
                     <li>
-                        <h6>NOTIFICATIONS<span class="new badge">5</span></h6>
+                        <h6>{{ __('body.notifications') }}
+                            <span class="new badge orange accent-3" id="dropdown-badge" style="display: none;">0</span>
+                        </h6>
                     </li>
                     <li class="divider"></li>
-                    <li><a class="black-text" href="#!"><span class="material-icons icon-bg-circle amber small">trending_up</span>
-                            Generate monthly report</a>
-                        <time class="media-meta grey-text darken-2" datetime="2015-06-12T20:50:48+08:00">1 week ago
-                        </time>
+                    
+                    <!-- Loading State -->
+                    <li id="notifications-loading" class="display-none" style="text-align: center; padding: 20px;">
+                        <div class="preloader-wrapper small active">
+                            <div class="spinner-layer spinner-blue-only">
+                                <div class="circle-clipper left">
+                                    <div class="circle"></div>
+                                </div>
+                                <div class="gap-patch">
+                                    <div class="circle"></div>
+                                </div>
+                                <div class="circle-clipper right">
+                                    <div class="circle"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <!-- Empty State -->
+                    <li id="notifications-empty" class="display-none" style="text-align: center; padding: 30px;">
+                        <i class="material-icons grey-text" style="font-size: 48px;">notifications_none</i>
+                        <p class="grey-text">{{__('body.no_notifications')}}</p>
+                    </li>
+                    
+                    <!-- Notifications List -->
+                    <div id="notifications-list">
+                        <!-- Notifications will be loaded here by JavaScript -->
+                    </div>
+                    
+                    <!-- View All Button -->
+                    <li class="divider"></li>
+                    <li style="text-align: center; padding: 10px;">
+                        <a href="{{ route('users.notifications') }}" class="waves-effect waves-light btn-small blue">
+                            {{__('body.view_all_notifications')}}
+                        </a>
                     </li>
                 </ul>
+                
                 <!-- profile-dropdown-->
                 <ul class="dropdown-content" id="profile-dropdown">
                     <li><a class="grey-text text-darken-1" href="{{route('users.profile')}}"><i class="material-icons">person_outline</i> {{__('body.profile')}}

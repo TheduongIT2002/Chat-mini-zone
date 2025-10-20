@@ -169,5 +169,33 @@ return [
     
     'cancel' => 'Cancel',
     'password_google' => 'The password when you login with google is: TV123456',
+    
+    // Notifications page
+    'manage_your_notifications' => 'Manage all your notifications in one place',
+    'loading' => 'Loading',
+    'mark_all_as_read' => 'Mark All as Read',
+    'delete_all' => 'Delete All',
+    'loading_notifications' => 'Loading notifications',
+    'no_notifications' => 'No notifications yet',
+    'no_notifications_desc' => 'When you get notifications, they\'ll show up here',
+    'you_have' => 'You have',
+    'unread_notifications' => 'unread notifications',
+    'all_notifications_read' => 'All notifications have been read',
+    'just_now' => 'Just now',
+    'minutes_ago' => 'minutes ago',
+    'hours_ago' => 'hours ago',
+    'days_ago' => 'days ago',
+    'marked_as_read' => 'Notification marked as read',
+    'error_marking_read' => 'Error marking notification as read',
+    'confirm_delete_notification' => 'Are you sure you want to delete this notification?',
+    'notification_deleted' => 'Notification deleted successfully',
+    'error_deleting_notification' => 'Error deleting notification',
+    'all_marked_as_read' => 'All notifications marked as read',
+    'error_marking_all_read' => 'Error marking all notifications as read',
+    'confirm_delete_all_notifications' => 'Are you sure you want to delete all notifications?',
+    'all_notifications_deleted' => 'All notifications deleted successfully',
+    'error_deleting_all' => 'Error deleting all notifications',
+    'error_loading_notifications' => 'Error loading notifications',
+    'view_all_notifications' => 'View All Notifications',
 ];
 
