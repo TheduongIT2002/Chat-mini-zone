@@ -37,7 +37,7 @@ Route::get('language/{locale}', [LanguageController::class, 'switch'])->name('la
 Route::get('translations', [LanguageController::class, 'getTranslations'])->name('translations');
 
 Route::get('logout', [AuthController::class, 'logout'])->name('logout');
-Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $router) {
+Route::group(['prefix' => 'auth', 'as' => 'auth.', 'middleware' => 'guest'], function (Router $router) {
 
     $router->get('/', [AuthController::class, 'Login'])->name('login');
     $router->post('check/login', [AuthController::class, 'checkLogin'])->name('check-login');
@@ -48,7 +48,7 @@ Route::group(['as' => 'auth.', 'middleware' => 'guest'], function (Router $route
     /* end register*/
 
     $router->get('login/google', [AuthController::class, 'loginGoogle'])->name('login-google');
-    $router->get('auth/google/callback', [AuthController::class, 'loginGoogleCallback'])->name('login-google-callback');
+    $router->get('google/callback', [AuthController::class, 'loginGoogleCallback'])->name('login-google-callback');
     /* end login google */
 
     $router->get('forgot/password', [AuthController::class, 'forgotPassword'])->name('forgot-password');

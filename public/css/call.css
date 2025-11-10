@@ -1,0 +1,230 @@
+/* Call Modal Styles */
+.call-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.call-modal-content {
+    text-align: center;
+    padding: 40px;
+    max-width: 600px;
+    width: 90%;
+}
+
+.call-modal-content.active-call {
+    max-width: 900px;
+    width: 95%;
+}
+
+/* Call Avatar */
+.call-avatar-container {
+    margin-bottom: 30px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.call-avatar {
+    width: 150px;
+    height: 150px;
+    border: 5px solid #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.call-caller-name {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+}
+
+.call-type-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 18px;
+    margin: 0 0 30px;
+}
+
+.call-timer {
+    color: #4caf50;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+/* Call Action Buttons */
+.call-action-buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.call-action-buttons .btn-floating {
+    width: 70px;
+    height: 70px;
+    transition: all 0.3s ease;
+}
+
+.call-action-buttons .btn-floating:hover {
+    transform: scale(1.1);
+}
+
+.call-action-buttons .btn-floating i {
+    font-size: 36px;
+    line-height: 70px;
+}
+
+/* Video Container */
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.remote-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.local-video {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 200px;
+    height: 150px;
+    border-radius: 8px;
+    border: 3px solid #fff;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Call Header in Active Call */
+.call-header {
+    margin-bottom: 20px;
+}
+
+.call-header .call-caller-name {
+    margin: 10px 0 5px;
+}
+
+/* Call Action Button in Chat Header */
+.call-action-btn {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.call-action-btn:hover {
+    transform: scale(1.2);
+}
+
+.call-action-btn i {
+    font-size: 24px;
+    color: #2196F3;
+}
+
+.call-action-btn i:hover {
+    color: #1976D2;
+}
+
+/* Muted/Disabled States */
+.btn-floating.muted i {
+    opacity: 0.5;
+}
+
+.btn-floating.video-off i {
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .call-modal-content {
+        padding: 20px;
+    }
+
+    .call-avatar {
+        width: 120px;
+        height: 120px;
+    }
+
+    .call-caller-name {
+        font-size: 22px;
+    }
+
+    .call-type-text {
+        font-size: 16px;
+    }
+
+    .call-action-buttons .btn-floating {
+        width: 60px;
+        height: 60px;
+    }
+
+    .call-action-buttons .btn-floating i {
+        font-size: 28px;
+        line-height: 60px;
+    }
+
+    .video-container {
+        height: 300px;
+    }
+
+    .local-video {
+        width: 120px;
+        height: 90px;
+        bottom: 10px;
+        right: 10px;
+    }
+}
+
+/* Ringing Animation */
+@keyframes ringing {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    10%, 30% {
+        transform: rotate(-15deg);
+    }
+    20%, 40% {
+        transform: rotate(15deg);
+    }
+}
+
+.call-modal .call-avatar-container.ringing {
+    animation: ringing 1s ease-in-out infinite;
+}
+
