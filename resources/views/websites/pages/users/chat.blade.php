@@ -34,7 +34,7 @@
                                                             <div class="sidebar-header">
                                                                 <div class="row valign-wrapper">
                                                                     <div class="col s2 media-image pr-0">
-                                                                        <img src="{{url(auth()->user()->avatar)}}"
+                                                                        <img src="{{ auth()->user()->avatar == 'uploads/image/avatar_default.png' ? asset(auth()->user()->avatar) : asset('storage/'.auth()->user()->avatar) }}"
                                                                              alt=""
                                                                              class="circle z-depth-2 responsive-img">
                                                                     </div>
@@ -76,7 +76,7 @@
                                                                                         <div class="col s2 media-image online pr-0">
                                                                                             <span id="avatar-status-{{$followingList->id}}" class="avatar-status {{$followingList->is_online ? "avatar-online" : ""}}">
                                                                                                 <img
-                                                                                                    src="{{url($followingList->avatar)}}"
+                                                                                                    src="{{ $followingList->avatar == 'uploads/image/avatar_default.png' ? asset($followingList->avatar) : asset('storage/'.$followingList->avatar) }}"
                                                                                                     alt=""
                                                                                                     class="circle z-depth-2 responsive-img"><i></i></span>
                                                                                         </div>
@@ -89,11 +89,36 @@
                                                                                 </div>
                                                                                 <div class="info-section">
                                                                                     <div class="star-timing">
-                                                                                        <div class="time">
-                                                                                            <span>2.38 pm</span>
+                                                                                        <div class="time" id="user-time-{{$followingList->id}}">
+                                                                                            @if($followingList->last_active_time)
+                                                                                                @php
+                                                                                                    $lastActive = \Carbon\Carbon::parse($followingList->last_active_time);
+                                                                                                    $now = \Carbon\Carbon::now();
+                                                                                                    $diffMinutes = $now->diffInMinutes($lastActive);
+                                                                                                    $diffHours = $now->diffInHours($lastActive);
+                                                                                                    $diffDays = $now->diffInDays($lastActive);
+                                                                                                @endphp
+                                                                                                @if($diffMinutes < 1)
+                                                                                                    <span>Vừa xong</span>
+                                                                                                @elseif($diffMinutes < 60)
+                                                                                                    <span>{{ $diffMinutes }} phút trước</span>
+                                                                                                @elseif($diffHours < 24)
+                                                                                                    <span>{{ $diffHours }} giờ trước</span>
+                                                                                                @elseif($diffDays == 1)
+                                                                                                    <span>Hôm qua {{ $lastActive->format('H:i') }}</span>
+                                                                                                @elseif($diffDays < 7)
+                                                                                                    <span>{{ $diffDays }} ngày trước</span>
+                                                                                                @else
+                                                                                                    <span>{{ $lastActive->format('d/m H:i') }}</span>
+                                                                                                @endif
+                                                                                            @else
+                                                                                                <span>--</span>
+                                                                                            @endif
                                                                                         </div>
                                                                                     </div>
-                                                                                    <span class="badge badge pill red">4</span>
+                                                                                    @if($followingList->unread_count > 0)
+                                                                                        <span class="badge badge pill red">{{ $followingList->unread_count }}</span>
+                                                                                    @endif
                                                                                 </div>
                                                                             </div>
                                                                         @endif
@@ -176,7 +201,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-7.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-7.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -189,7 +214,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-1.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-1.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -202,7 +227,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-2.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-2.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -215,7 +240,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-3.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-3.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -228,7 +253,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-4.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-4.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -241,7 +266,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-5.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-5.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -254,7 +279,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-6.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-6.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -267,7 +292,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-7.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-7.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -280,7 +305,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-8.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-8.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -292,7 +317,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-1.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-1.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -305,7 +330,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-9.png" alt="avatar">
+                                                            src="{{asset('template/body/images/avatar/avatar-9.png')}}" alt="avatar">
                                                         <i></i>
                                                     </span>
                                                 <div class="user-content">
@@ -318,7 +343,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-10.png"
+                                                            src="{{asset('template/body/images/avatar/avatar-10.png')}}"
                                                             alt="avatar">
                                                         <i></i>
                                                     </span>
@@ -332,7 +357,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-off avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-11.png"
+                                                            src="{{asset('template/body/images/avatar/avatar-11.png')}}"
                                                             alt="avatar">
                                                         <i></i>
                                                     </span>
@@ -346,7 +371,7 @@
                                             <li class="collection-item right-sidebar-chat-item sidenav-trigger display-flex avatar pl-5 pb-0"
                                                 data-target="slide-out-chat">
                                                     <span class="avatar-status avatar-online avatar-50"><img
-                                                            src="template/body/images/avatar/avatar-12.png"
+                                                            src="{{asset('template/body/images/avatar/avatar-12.png')}}"
                                                             alt="avatar">
                                                         <i></i>
                                                     </span>
@@ -512,7 +537,7 @@
                                                 <p class="timeline-text">Here are some news feed interactions
                                                     concepts.</p>
                                                 <div class="timeline-content">
-                                                    <img src="template/body/images/icon/pdf.png" alt="document"
+                                                    <img src="{{asset('template/body/images/icon/pdf.png')}}" alt="document"
                                                          height="30" width="25" class="mr-1">Registration.doc
                                                 </div>
                                             </li>
@@ -522,7 +547,7 @@
                                                 <p class="timeline-text">Here are some news feed interactions
                                                     concepts.</p>
                                                 <div class="timeline-content">
-                                                    <img src="template/body/images/icon/pdf.png" alt="document"
+                                                    <img src="{{asset('template/body/images/icon/pdf.png')}}" alt="document"
                                                          height="30" width="25" class="mr-1">Activity.doc
                                                 </div>
                                             </li>
@@ -555,7 +580,7 @@
                                                 <p class="timeline-text">Here are some news feed interactions
                                                     concepts.</p>
                                                 <div class="timeline-content">
-                                                    <img src="template/body/images/icon/pdf.png" alt="document"
+                                                    <img src="{{asset('template/body/images/icon/pdf.png')}}" alt="document"
                                                          height="30" width="25" class="mr-1">Database-log.doc
                                                 </div>
                                             </li>
@@ -597,6 +622,8 @@
 @push('js')
     <script>
         var routeSendMessage = "{{route('chat.message')}}"
+        var routeLoadChat = "{{route('users.load-chat', ':userId')}}"
+        var routeUpdateActivity = "{{route('users.update-activity')}}"
     </script>
 
 

@@ -20,4 +20,29 @@ if (!function_exists('areFriends')) {
 
 }
 
+if (!function_exists('getCurrentLocale')) {
+    /**
+     * Get current locale
+     *
+     * @return string
+     */
+    function getCurrentLocale()
+    {
+        return app()->getLocale();
+    }
+}
+
+if (!function_exists('isCurrentLocale')) {
+    /**
+     * Check if given locale is current locale
+     *
+     * @param string $locale
+     * @return bool
+     */
+    function isCurrentLocale($locale)
+    {
+        return app()->getLocale() === $locale;
+    }
+}
+
 

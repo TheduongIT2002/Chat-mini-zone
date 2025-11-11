@@ -35,7 +35,7 @@ class AuthController extends Controller
         if ($check['success']){
             return response()->json([
                 'status' => 200,
-                'errors' => $check['message']
+                'message' => $check['message']
             ]);
         }else{
             return response()->json([
@@ -60,7 +60,7 @@ class AuthController extends Controller
         if ($check['success']){
             return response()->json([
                 'status' => 200,
-                'errors' => $check['message']
+                'message' => $check['message']
             ]);
         }else{
             return response()->json([
@@ -80,19 +80,40 @@ class AuthController extends Controller
 
     public function loginGoogleCallback(Request $request)
     {
-        $user = Socialite::driver('google')->stateless()->user();
-        $existingUser = User::where('email', $user->email)->first();
-        if ($existingUser) {
-            Auth::login($existingUser, true);
-        } else {
-            $newUser = User::create([
-                'name' => $user->name,
-                'email' => $user->email,
-                'password' => Hash::make('TV123456'),
+        try {
+            $user = Socialite::driver('google')->stateless()->user();
+            
+            if (!$user || !$user->email) {
+                Log::error('Google OAuth: User data missing', ['user' => $user]);
+                return redirect()->route('auth.login')
+                    ->with('error', 'Không thể lấy thông tin từ Google. Vui lòng thử lại.');
+            }
+            
+            $existingUser = User::where('email', $user->email)->first();
+            
+            if ($existingUser) {
+                Auth::login($existingUser, true);
+            } else {
+                $newUser = User::create([
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'password' => Hash::make('TV123456'),
+                ]);
+                Auth::login($newUser, true);
+            }
+            
+            return redirect()->route('users.profile');
+            
+        } catch (\Exception $e) {
+            Log::error('Google OAuth Callback Error', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'request' => $request->all()
             ]);
-            Auth::login($newUser, true);
+            
+            return redirect()->route('auth.login')
+                ->with('error', 'Đăng nhập bằng Google thất bại: ' . $e->getMessage());
         }
-        return redirect()->to('users/profile');
     }
     /* end login google */
 

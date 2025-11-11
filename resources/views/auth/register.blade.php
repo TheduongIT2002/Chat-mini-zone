@@ -32,8 +32,8 @@
                     </div>
                     <!-- /Logo -->
                     <div class="card-body mt-2">
-                        <h4 class="mb-2 fw-semibold" style="text-align: center">Đăng ký tài khoản 🚀</h4>
-                        <p class="mb-4">Đăng ký tài khoản để có thể đăng nhập hệ thống!</p>
+                        <h4 class="mb-2 fw-semibold" style="text-align: center">{{ __('auth.register_welcome') }}</h4>
+                        <p class="mb-4">{{ __('auth.register_description') }}</p>
                         <form id="frm_check_regiter" onsubmit="event.preventDefault(); return checkRegiter()"
                               class="mb-3" method="POST">
                             <div class="form-floating form-floating-outline mb-3">
@@ -41,16 +41,16 @@
                                     type="text"
                                     class="form-control"
                                     name="name"
-                                    placeholder="Vui lòng nhập tên"
+                                    placeholder="{{ __('auth.name_placeholder') }}"
                                     autofocus
                                 />
-                                <label for="username">Họ tên *</label>
+                                <label for="username">{{ __('auth.name_label') }}</label>
                                 <div class="invalid-feedback-name"></div>
                             </div>
                             <div class="form-floating form-floating-outline mb-3">
                                 <input type="text" class="form-control" id="email" name="email"
-                                       placeholder="Vui lòng nhập email"/>
-                                <label for="email">Email *</label>
+                                       placeholder="{{ __('auth.email_placeholder') }}"/>
+                                <label for="email">{{ __('auth.email_label') }}</label>
                                 <div class="invalid-feedback-email"></div>
                             </div>
                             <div class="mb-3 form-password-toggle">
@@ -65,15 +65,14 @@
                                             id="password-input"
                                             placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
                                             aria-describedby="password"/>
-                                        <label for="password">Mật khẩu *</label>
+                                        <label for="password">{{ __('auth.password_label') }}</label>
                                     </div>
                                     <span class="input-group-text pass cursor-pointer"
                                           id="multicol-confirm-password2 "><i class="mdi mdi-eye-off-outline"></i></span>
                                 </div>
                                 <div class="invalid-feedback-pw"></div>
                                 <div id="defaultFormControlHelp" class="form-text">
-                                    Mật khẩu phải từ 8 đến 64 ký tự, chứa các ký tự a-z, A-Z, và 0-9, không bao gồm
-                                    khoảng trắng và tiếng Việt có dấu
+                                    {{ __('auth.password_helper') }}
                                 </div>
                             </div>
                             <div class="mb-3 form-password-toggle">
@@ -89,7 +88,7 @@
                                             placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
                                             aria-describedby="password"
                                         />
-                                        <label for="password">Nhập lại mật khẩu *</label>
+                                        <label for="password">{{ __('auth.password_confirm_label') }}</label>
                                     </div>
                                     <span class="input-group-text pass-cf cursor-pointer-cf"
                                           id="multicol-confirm-password2">
@@ -105,9 +104,9 @@
                                     type="tel"
                                     class="form-control"
                                     name="phone"
-                                    placeholder="Vui lòng nhập số điện thoại"
+                                    placeholder="{{ __('auth.phone_placeholder') }}"
                                 />
-                                <label for="username">Điện thoại *</label>
+                                <label for="username">{{ __('auth.phone_label') }}</label>
                                 <div class="invalid-feedback-phone"></div>
                             </div>
 
@@ -119,9 +118,9 @@
                                             type="tel"
                                             class="form-control"
                                             name="address"
-                                            placeholder="Vui lòng nhập địa chỉ"
+                                            placeholder="{{ __('auth.address_placeholder') }}"
                                         />
-                                        <label for="email">Địa chỉ</label>
+                                        <label for="email">{{ __('auth.address_label') }}</label>
                                         <div class="invalid-feedback-addreess"></div>
                                     </div>
                                 </div>
@@ -132,7 +131,7 @@
                                             name="province"
                                             class="select2 form-select form-select"
                                             data-allow-clear="true">
-                                            <option>Chọn tỉnh/thành</option>
+                                            <option>{{ __('auth.province_placeholder') }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -145,7 +144,7 @@
                                             name="district"
                                             class="select2 form-select"
                                             data-allow-clear="true">
-                                            <option value='trống'>Chọn quận/huyện</option>
+                                            <option value='trống'>{{ __('auth.district_placeholder') }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -156,22 +155,22 @@
                                             name="wards"
                                             class="select2 form-select"
                                             data-allow-clear="true">
-                                            <option value='trống'>Chọn phường/xã</option>
+                                            <option value='trống'>{{ __('auth.ward_placeholder') }}</option>
                                         </select>
                                     </div>
                                 </div>
                             </div>
-                            <button style="margin-top: 15px" class="btn btn-primary d-grid w-100">Xác nhận</button>
+                            <button style="margin-top: 15px" class="btn btn-primary d-grid w-100">{{ __('auth.confirm_button') }}</button>
                         </form>
                         <p class="text-center">
-                            <span>Bạn đã có sẵn tài khoản?</span>
+                            <span>{{ __('auth.have_account') }}</span>
                             <a href="{{url('/')}}">
-                                <span>Đăng nhập ngay</span>
+                                <span>{{ __('auth.login_now') }}</span>
                             </a>
                         </p>
 
                         <div class="divider my-4">
-                            <div class="divider-text">hoặc</div>
+                            <div class="divider-text">{{ __('auth.or') }}</div>
                         </div>
 
                         <div class="d-flex justify-content-center gap-2">
@@ -211,7 +210,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.4.0/axios.min.js"></script>
     <script src="{{ url('js/auth/register.js') }}"></script>
     <script>
-        {{--var routeAdminAccount = "{{ route('dashboard') }}"--}}
+    
         var routeCheckRegiter = "{{route('auth.handle-register') }}"
         var routeLogin = "{{route('auth.login') }}"
         var phoneInput = document.getElementById('phone-input');

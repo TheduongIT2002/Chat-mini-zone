@@ -14,9 +14,9 @@
                     </div>
                     <!-- /Logo -->
                     <div class="card-body mt-2">
-                        <h4 style="text-align: center" class="mb-2">Xác thực OTP 🔒</h4>
-                        <p class="mb-4">Hệ thống vừa gửi cho bạn tin nhắn có chứa mã xác nhận tài khoản, hãy kiểm tra thiết bị và nhập mã vào ô bên dưới. Xin cảm ơn!</p>
-                           <span style="margin-bottom: 5px">Lưu ý: Mã có hiệu lực trong vòng 2 phút.</span>
+                        <h4 style="text-align: center" class="mb-2">{{ __('auth.otp_verification_title') }}</h4>
+                        <p class="mb-4">{{ __('auth.otp_description') }}</p>
+                           <span style="margin-bottom: 5px">{{ __('auth.otp_note') }}</span>
                         <form class="mb-3 frm_form_code" id="frm_form_code" onsubmit="event.preventDefault(); return check_code()" method="POST">
                             <div class="form-floating form-floating-outline mb-3">
                                 <input
@@ -24,18 +24,18 @@
                                     type="text"
                                     class="form-control"
                                     name="code"
-                                    placeholder="Nhập mã xác nhận của bạn"
+                                    placeholder="{{ __('auth.code_placeholder') }}"
                                     autofocus/>
                             </div>
                             <div style="text-align: center; padding-bottom: 10px">
                                 <span id="countdown" class="text-muted"></span>
                             </div>
-                            <button class="btn btn-primary d-grid w-100">Gửi yêu cầu</button>
+                            <button class="btn btn-primary d-grid w-100">{{ __('auth.send_request') }}</button>
                         </form>
                         <div class="text-center">
                             <a href="{{url('forgot/password')}}" class="d-flex align-items-center justify-content-center">
                                 <i class="mdi mdi-chevron-left scaleX-n1-rtl mdi-24px"></i>
-                                Quay lại
+                                {{ __('auth.back_button') }}
                             </a>
                         </div>
                     </div>

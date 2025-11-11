@@ -11,6 +11,7 @@
     <title>{{'Chat Zone - '.$pageTitle}}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="user-id" content="{{ auth()->user()->id ?? "" }}">
+    <meta name="user-avatar" content="{{ auth()->check() ? (auth()->user()->avatar == 'uploads/image/avatar_default.png' ? asset(auth()->user()->avatar) : asset('storage/'.auth()->user()->avatar)) : '' }}">
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{asset('uploads/logo/icon-logo.png')}}" />
@@ -34,8 +35,17 @@
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/pages/user-profile-page.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/pages/app-chat.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/pages/page-account-settings.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/pages/newsfeed.css')}}">
     <!-- END: Page Level CSS-->
     <!-- BEGIN: Custom CSS-->
     <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/custom.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/ai-avatar.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/post-images.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/image-gallery-modal.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('template/body/css/custom/notifications.css')}}">
     <!-- END: Custom CSS-->
+    
+    <!-- BEGIN: Page Specific CSS-->
+    @stack('css')
+    <!-- END: Page Specific CSS-->
 </head>

@@ -26,15 +26,27 @@ class MessageService
         $data = [
             'sender_id' => auth()->user()->id,
             'receiver_id' =>   $request['receiver_id'],
-            'message' => $request['message'],
+            'message' => $request['message'] ?? '',
             'chat_id' => $chatId,
+            'message_type' => $request['message_type'] ?? 'text',
         ];
+
+        // Xử lý upload ảnh nếu có
+        if (isset($request['image']) && $request['image']) {
+            $image = $request['image'];
+            $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('uploads/chat'), $imageName);
+            $data['image'] = 'uploads/chat/' . $imageName;
+            $data['message_type'] = 'image';
+        }
 
         $message = $this->messageRepository->create($data);
 
+        // Load sender relationship để có avatar
+        $message->load('sender');
 
-        broadcast(new MessageSent($message))->toOthers();
-
+        // Broadcast đến cả người gửi và người nhận
+        broadcast(new MessageSent($message));
 
         return $message;
     }

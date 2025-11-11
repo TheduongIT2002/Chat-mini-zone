@@ -3,7 +3,11 @@
 namespace App\Providers;
 
 
+use App\Events\MessageSent;
+use App\Events\CommentAdded;
 use App\Listeners\BroadcastUserLoginNotification;
+use App\Listeners\CreateCommentNotification;
+use App\Listeners\CreateMessageNotification;
 use App\Listeners\UpdateUserOfflineStatus;
 use App\Listeners\UpdateUserOnlineStatus;
 use Illuminate\Auth\Events\Login;
@@ -34,6 +38,14 @@ class EventServiceProvider extends ServiceProvider
             UpdateUserOfflineStatus::class
         ],
 
+        // Notification Events
+        MessageSent::class => [
+            CreateMessageNotification::class,
+        ],
+
+        CommentAdded::class => [
+            CreateCommentNotification::class,
+        ],
     ];
 
     /**

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class UserService
@@ -11,7 +12,7 @@ class UserService
     public function updateProfile(Request $req)
     {
         $user = auth()->user();
-        
+    
         // Validate request
         $validated = $req->validate([
             'name' => 'sometimes|string|max:255',
@@ -22,9 +23,10 @@ class UserService
             'wards' => 'sometimes|string|max:100',
             'birthday' => 'sometimes|date',
             'avatar' => 'sometimes|image|mimes:jpeg,png,jpg,gif', 
+            'user_id' => 'sometimes|string|max:100',
         ]);
 
-        // Update basic fields
+        
         if ($req->has('name')) {
             $user->name = $req->name;
         }
@@ -46,23 +48,26 @@ class UserService
         if ($req->has('birthday')) {
             $user->birthday = $req->birthday;
         }
+        if ($req->has('user_id')) {
+            $user->user_id = $req->user_id;
+        }
 
-        // Handle avatar upload
+       
         if ($req->hasFile('avatar')) {
             $avatar = $req->file('avatar');
             
-            // Delete old avatar if exists
+          
             if ($user->avatar && Storage::disk('public')->exists($user->avatar)) {
                 Storage::disk('public')->delete($user->avatar);
             }
             
-            // Generate unique filename
+        
             $filename = 'avatar_' . $user->id . '_' . time() . '.' . $avatar->getClientOriginalExtension();
             
-            // Store file
+          
             $path = $avatar->storeAs('uploads/avatars', $filename, 'public');
             
-            // Update user avatar path
+         
             $user->avatar = $path;
         }
 
@@ -82,6 +87,86 @@ class UserService
                 'avatar' => $user->avatar ? Storage::url($user->avatar) : null,
             ]
         ];
+    }
+
+    public function changePassword(Request $req)
+    {
+        $user = auth()->user();
+        
+        // Validate request
+        $validated = $req->validate([
+            'oldpswd' => 'required|string',
+            'newpswd' => 'required|string|min:6',
+            'repswd' => 'required|string|same:newpswd',
+        ], [
+            'oldpswd.required' => 'Vui lòng nhập mật khẩu cũ',
+            'newpswd.required' => 'Vui lòng nhập mật khẩu mới',
+            'newpswd.min' => 'Mật khẩu mới phải có ít nhất 6 ký tự',
+            'repswd.required' => 'Vui lòng nhập lại mật khẩu mới',
+            'repswd.same' => 'Mật khẩu nhập lại không khớp',
+        ]);
+
+        // Kiểm tra mật khẩu cũ có đúng không
+        if (!Hash::check($req->oldpswd, $user->password)) {
+            throw new \Exception('Mật khẩu cũ không đúng');
+        }
+
+        // Kiểm tra mật khẩu mới không được trùng với mật khẩu cũ
+        if (Hash::check($req->newpswd, $user->password)) {
+            throw new \Exception('Mật khẩu mới không được trùng với mật khẩu cũ');
+        }
+
+        // Cập nhật mật khẩu mới
+        $user->password = Hash::make($req->newpswd);
+        $user->save();
+
+        return [
+            'status' => 200,
+            'message' => 'Đổi mật khẩu thành công!',
+        ];
+    }
+
+    public function updateBanner(Request $req)
+    {
+        $user = auth()->user();
+        
+        // Validate request
+        $validated = $req->validate([
+            'banner' => 'required|image|mimes:jpeg,png,jpg,gif|max:5120',
+        ], [
+            'banner.required' => 'Vui lòng chọn ảnh bìa',
+            'banner.image' => 'File phải là hình ảnh',
+            'banner.mimes' => 'Ảnh bìa phải có định dạng: jpeg, png, jpg, gif',
+            'banner.max' => 'Ảnh bìa không được vượt quá 5MB',
+        ]);
+
+        if ($req->hasFile('banner')) {
+            $banner = $req->file('banner');
+            
+            // Delete old banner if exists
+            if ($user->banner && Storage::disk('public')->exists($user->banner)) {
+                Storage::disk('public')->delete($user->banner);
+            }
+            
+            // Generate unique filename
+            $filename = 'banner_' . $user->id . '_' . time() . '.' . $banner->getClientOriginalExtension();
+            
+            // Store banner
+            $path = $banner->storeAs('uploads/banners', $filename, 'public');
+            
+            // Update user banner
+            $user->banner = $path;
+            $user->save();
+            
+            return [
+                'success' => true,
+                'status' => 200,
+                'message' => 'Cập nhật ảnh bìa thành công!',
+                'banner_url' => Storage::url($path),
+            ];
+        }
+
+        throw new \Exception('Không tìm thấy file ảnh bìa');
     }
 }
 
