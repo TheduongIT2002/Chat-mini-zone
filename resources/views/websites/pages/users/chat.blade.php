@@ -89,11 +89,36 @@
                                                                                 </div>
                                                                                 <div class="info-section">
                                                                                     <div class="star-timing">
-                                                                                        <div class="time">
-                                                                                            <span>2.38 pm</span>
+                                                                                        <div class="time" id="user-time-{{$followingList->id}}">
+                                                                                            @if($followingList->last_active_time)
+                                                                                                @php
+                                                                                                    $lastActive = \Carbon\Carbon::parse($followingList->last_active_time);
+                                                                                                    $now = \Carbon\Carbon::now();
+                                                                                                    $diffMinutes = $now->diffInMinutes($lastActive);
+                                                                                                    $diffHours = $now->diffInHours($lastActive);
+                                                                                                    $diffDays = $now->diffInDays($lastActive);
+                                                                                                @endphp
+                                                                                                @if($diffMinutes < 1)
+                                                                                                    <span>Vừa xong</span>
+                                                                                                @elseif($diffMinutes < 60)
+                                                                                                    <span>{{ $diffMinutes }} phút trước</span>
+                                                                                                @elseif($diffHours < 24)
+                                                                                                    <span>{{ $diffHours }} giờ trước</span>
+                                                                                                @elseif($diffDays == 1)
+                                                                                                    <span>Hôm qua {{ $lastActive->format('H:i') }}</span>
+                                                                                                @elseif($diffDays < 7)
+                                                                                                    <span>{{ $diffDays }} ngày trước</span>
+                                                                                                @else
+                                                                                                    <span>{{ $lastActive->format('d/m H:i') }}</span>
+                                                                                                @endif
+                                                                                            @else
+                                                                                                <span>--</span>
+                                                                                            @endif
                                                                                         </div>
                                                                                     </div>
-                                                                                    <span class="badge badge pill red">4</span>
+                                                                                    @if($followingList->unread_count > 0)
+                                                                                        <span class="badge badge pill red">{{ $followingList->unread_count }}</span>
+                                                                                    @endif
                                                                                 </div>
                                                                             </div>
                                                                         @endif
@@ -598,6 +623,7 @@
     <script>
         var routeSendMessage = "{{route('chat.message')}}"
         var routeLoadChat = "{{route('users.load-chat', ':userId')}}"
+        var routeUpdateActivity = "{{route('users.update-activity')}}"
     </script>
 
 

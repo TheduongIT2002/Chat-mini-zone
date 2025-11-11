@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Events\UserOnlineStatusChanged;
 use Closure;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -24,6 +25,9 @@ class OnlineStatus
                     'last_active_at' => now(),
                     'is_online' => true
                 ]);
+                
+                // Broadcast event để update real-time
+                broadcast(new UserOnlineStatusChanged($user->fresh()));
                 
                 // Lưu vào cache với thời gian expire 5 phút
                 Cache::put($cacheKey, now(), now()->addMinutes(5));

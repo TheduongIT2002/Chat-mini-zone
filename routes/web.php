@@ -84,6 +84,7 @@ Route::group(['prefix' => 'users', 'as' => 'users.', 'middleware' => 'auth'], fu
     // Chat
     $router->get('chat', [UserController::class, 'chat'])->name('chat');
     $router->get('chat/{userId}', [UserController::class, 'loadChat'])->name('load-chat');
+    $router->post('update-activity', [UserController::class, 'updateActivity'])->name('update-activity');
     
     // Search
     $router->get('search', [UserController::class, 'search'])->name('search');

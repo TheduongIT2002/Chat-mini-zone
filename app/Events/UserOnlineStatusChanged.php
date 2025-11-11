@@ -7,11 +7,11 @@ use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;
 use Illuminate\Broadcasting\PrivateChannel;
-use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class UserOnlineStatusChanged implements shouldBroadcast
+class UserOnlineStatusChanged implements ShouldBroadcastNow
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
@@ -29,6 +29,11 @@ class UserOnlineStatusChanged implements shouldBroadcast
     public function broadcastOn(): PrivateChannel
     {
         return new PrivateChannel('users');
+    }
+
+    public function broadcastAs(): string
+    {
+        return 'UserOnlineStatusChanged';
     }
 
     public function broadcastWith(): array

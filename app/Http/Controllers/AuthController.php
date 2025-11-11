@@ -35,7 +35,7 @@ class AuthController extends Controller
         if ($check['success']){
             return response()->json([
                 'status' => 200,
-                'errors' => $check['message']
+                'message' => $check['message']
             ]);
         }else{
             return response()->json([
@@ -60,7 +60,7 @@ class AuthController extends Controller
         if ($check['success']){
             return response()->json([
                 'status' => 200,
-                'errors' => $check['message']
+                'message' => $check['message']
             ]);
         }else{
             return response()->json([
