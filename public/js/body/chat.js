@@ -1,4 +1,3 @@
-
 // Biến global để lưu translations
 var translations = {};
 
@@ -354,7 +353,9 @@ function listenToUserStatusUpdates() {
 function loadChat(userId) {
     // Leave channel cũ nếu có
     if (currentChatChannel) {
-        Echo.leave(currentChatChannel);
+        if (window.firebaseManager && typeof window.firebaseManager.stopChatListener === 'function') {
+            window.firebaseManager.stopChatListener(currentChatChannel);
+        }
         currentChatChannel = null;
     }
 
@@ -385,56 +386,87 @@ function listenToChatChannel() {
 
 
 
-    // Lưu tên channel để có thể leave sau này
+    // Lưu chatId hiện tại để stop listener khi switch chat
     currentChatChannel = chatId;
 
-    Echo.private(chatId)
-        .listen('MessageSent', (data) => {
-            var currentUserId = $('meta[name="user-id"]').attr('content');
-
-            if (data.sender_id != currentUserId) {
-                // Xử lý avatar path
-                var avatarPath = data.sender_avatar;
-                if (avatarPath && !avatarPath.startsWith('http') && !avatarPath.startsWith('/')) {
-                    if (avatarPath.startsWith('uploads/')) {
-                        avatarPath = '/' + avatarPath;
-                    } else {
-                        avatarPath = '/storage/' + avatarPath;
-                    }
-                }
-
-                // Xử lý message content (text hoặc image)
-                var messageContent = '';
-                if (data.message_type === 'image' && data.image) {
-                    var imagePath = data.image.startsWith('/') ? data.image : '/' + data.image;
-                    messageContent = `<img src="${imagePath}" alt="Image" class="chat-image" style="max-width: 300px; border-radius: 8px; cursor: pointer;" onclick="window.open('${imagePath}', '_blank')">`;
-                } else {
-                    messageContent = `<p>${data.message}</p>`;
-                }
-
-                var timeString = formatMessageTime(data.created_at);
-
-                var html = `
-                <div class="chat">
-                    <div class="chat-avatar">
-                        <a class="avatar">
-                            <img src="${avatarPath}" class="circle" alt="avatar">
-                        </a>
-                    </div>
-                    <div class="chat-body">
-                        <div class="chat-text">
-                            ${messageContent}
-                        </div>
-                        <div class="chat-time">${timeString}</div>
-                    </div>
-                </div>`;
-                $(".chats").append(html);
-                $(".chat-area").animate({ scrollTop: $(".chat-area > .chats").height() }, 500);
+    // Wait for FirebaseManager to be ready
+    waitForFirebaseManager()
+        .then(function () {
+            // Stop old listener (defensive)
+            if (window.firebaseManager && typeof window.firebaseManager.stopChatListener === 'function') {
+                window.firebaseManager.stopChatListener(chatId);
             }
+
+            // Listen messages from Firebase RTDB (replaces Pusher/Echo)
+            window.firebaseManager.listenForChatMessages(chatId, function (data) {
+                var currentUserId = $('meta[name="user-id"]').attr('content');
+
+                // Ignore messages sent by current user (we already append on AJAX success)
+                if (data.sender_id != currentUserId) {
+                    // Xử lý avatar path
+                    var avatarPath = data.sender_avatar;
+                    if (avatarPath && !avatarPath.startsWith('http') && !avatarPath.startsWith('/')) {
+                        if (avatarPath.startsWith('uploads/')) {
+                            avatarPath = '/' + avatarPath;
+                        } else {
+                            avatarPath = '/storage/' + avatarPath;
+                        }
+                    }
+
+                    // Xử lý message content (text hoặc image)
+                    var messageContent = '';
+                    if (data.message_type === 'image' && data.image) {
+                        var imagePath = data.image.startsWith('/') ? data.image : '/' + data.image;
+                        messageContent = `<img src="${imagePath}" alt="Image" class="chat-image" style="max-width: 300px; border-radius: 8px; cursor: pointer;" onclick="window.open('${imagePath}', '_blank')">`;
+                    } else {
+                        messageContent = `<p>${data.message}</p>`;
+                    }
+
+                    var timeString = formatMessageTime(data.created_at);
+
+                    var html = `
+                    <div class="chat">
+                        <div class="chat-avatar">
+                            <a class="avatar">
+                                <img src="${avatarPath}" class="circle" alt="avatar">
+                            </a>
+                        </div>
+                        <div class="chat-body">
+                            <div class="chat-text">
+                                ${messageContent}
+                            </div>
+                            <div class="chat-time">${timeString}</div>
+                        </div>
+                    </div>`;
+                    $(".chats").append(html);
+                    $(".chat-area").animate({ scrollTop: $(".chat-area > .chats").height() }, 500);
+                }
+            }, { limit: 50 });
         })
-        .error((error) => {
-            console.error('Error connecting to chat channel:', error);
+        .catch(function (err) {
+            console.error('FirebaseManager is not ready:', err);
         });
 
+}
+
+function waitForFirebaseManager() {
+    return new Promise(function (resolve, reject) {
+        var attempts = 0;
+        var maxAttempts = 100; // ~10s
+
+        var timer = setInterval(function () {
+            attempts++;
+            if (window.firebaseManager && window.firebaseManager.currentUser && typeof window.firebaseManager.listenForChatMessages === 'function') {
+                clearInterval(timer);
+                resolve(true);
+                return;
+            }
+
+            if (attempts >= maxAttempts) {
+                clearInterval(timer);
+                reject(new Error('timeout'));
+            }
+        }, 100);
+    });
 }
 

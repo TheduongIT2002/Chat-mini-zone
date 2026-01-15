@@ -2,15 +2,18 @@
 
 namespace App\Services;
 
-use App\Events\MessageSent;
 use App\Repositories\MessageRepository;
+use Illuminate\Support\Facades\Log;
 
 class MessageService
 {
     protected $messageRepository;
-    public function __construct(MessageRepository $messageRepository)
+    protected $firebaseService;
+
+    public function __construct(MessageRepository $messageRepository, FirebaseService $firebaseService)
     {
         $this->messageRepository = $messageRepository;
+        $this->firebaseService = $firebaseService;
     }
 
     public function sendMessage($request)
@@ -45,8 +48,33 @@ class MessageService
         // Load sender relationship để có avatar
         $message->load('sender');
 
-        // Broadcast đến cả người gửi và người nhận
-        broadcast(new MessageSent($message));
+        // Push to Firebase Realtime Database for realtime chat (replace Pusher/Echo)
+        try {
+            $this->firebaseService
+                ->database()
+                ->getReference("chats/{$chatId}/messages/{$message->id}")
+                ->set([
+                    'id' => $message->id,
+                    'chat_id' => $chatId,
+                    'sender_id' => (string) $message->sender_id,
+                    'receiver_id' => (string) $message->receiver_id,
+                    'message' => $message->message,
+                    'message_type' => $message->message_type,
+                    'image' => $message->image,
+                    'sender_avatar' => $message->sender?->avatar,
+                    'created_at' => $message->created_at?->toDateTimeString(),
+                    'created_at_ts' => (int) round(microtime(true) * 1000),
+                ]);
+        } catch (\Throwable $e) {
+            Log::error('Firebase: Error pushing chat message', [
+                'chat_id' => $chatId,
+                'message_id' => $message->id,
+                'error' => $e->getMessage(),
+            ]);
+        }
+
+        // Keep legacy broadcast for now (can be removed after Firebase migration is verified)
+        // broadcast(new MessageSent($message));
 
         return $message;
     }

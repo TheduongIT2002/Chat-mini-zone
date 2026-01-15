@@ -5,7 +5,7 @@
 
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInWithCustomToken, onAuthStateChanged } from 'firebase/auth';
-import { getDatabase, ref, onValue, set, update, remove, push, onDisconnect } from 'firebase/database';
+import { getDatabase, ref, onValue, set, update, remove, push, onDisconnect, onChildAdded, query, limitToLast } from 'firebase/database';
 
 class FirebaseManager {
     constructor() {
@@ -340,6 +340,33 @@ class FirebaseManager {
         this.listeners.clear();
         console.log('🔥 All listeners stopped');
     }
+
+    /**
+     * Listen for chat messages (Realtime Database)
+     * Path: chats/{chatId}/messages/{messageId}
+     */
+    listenForChatMessages(chatId, callback, options = {}) {
+        try {
+            const limit = options.limit || 50;
+            const messagesRef = ref(this.database, `chats/${chatId}/messages`);
+            const messagesQuery = query(messagesRef, limitToLast(limit));
+
+            const unsubscribe = onChildAdded(messagesQuery, (snapshot) => {
+                if (!snapshot.exists()) return;
+                const message = snapshot.val();
+                callback(message);
+            });
+
+            this.listeners.set(`chat_${chatId}`, unsubscribe);
+            console.log('🔥 Listening for chat messages:', chatId);
+        } catch (error) {
+            console.error('Firebase listen chat error:', error);
+        }
+    }
+
+    stopChatListener(chatId) {
+        this.stopListening(`chat_${chatId}`);
+    }
 }
 
 // Create singleton instance
@@ -350,3 +377,19 @@ window.firebaseManager = firebaseManager;
 
 export default firebaseManager;
 
+// Auto-initialize once on page load so other scripts (chat/presence/call) can rely on it.
+if (typeof window !== 'undefined') {
+    window.__firebaseManagerInitStarted = window.__firebaseManagerInitStarted || false;
+
+    const startInit = async () => {
+        if (window.__firebaseManagerInitStarted) return;
+        window.__firebaseManagerInitStarted = true;
+        await firebaseManager.initialize();
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startInit);
+    } else {
+        startInit();
+    }
+}

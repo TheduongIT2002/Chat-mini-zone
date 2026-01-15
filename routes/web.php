@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Api\UserStatusController;
+use App\Http\Controllers\FirebaseController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\LanguageController;
 use Illuminate\Routing\Router;
@@ -123,6 +124,12 @@ Route::group(['prefix' => 'posts', 'as' => 'posts.', 'middleware' => 'auth'], fu
     
     // Share
     $router->post('/{postId}/share', [\App\Http\Controllers\PostController::class, 'sharePost'])->name('share');
+});
+
+// Firebase (Realtime Database) helpers for frontend SDK auth/config
+Route::group(['prefix' => 'firebase', 'as' => 'firebase.', 'middleware' => 'auth'], function (Router $router) {
+    $router->get('config', [FirebaseController::class, 'getConfig'])->name('config');
+    $router->get('token', [FirebaseController::class, 'getCustomToken'])->name('token');
 });
 
 Route::group(['as' => 'chat.', 'middleware' => 'auth'], function (Router $router) {
