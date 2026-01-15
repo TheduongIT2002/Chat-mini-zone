@@ -16,14 +16,34 @@ class FirebaseService
     public function __construct()
     {
         try {
+            $credentialsPath = env('FIREBASE_CREDENTIALS');
+            if (!$credentialsPath) {
+                // Fallback to package config (config/firebase.php)
+                $credentialsPath = config('firebase.projects.app.credentials');
+            } else {
+                // If env uses a relative path, resolve it from base_path
+                $credentialsPath = base_path($credentialsPath);
+            }
+
+            if (!$credentialsPath || !is_string($credentialsPath) || !file_exists($credentialsPath)) {
+                throw new \RuntimeException('Firebase credentials file not found. Set FIREBASE_CREDENTIALS or place credentials at config(firebase.projects.app.credentials). Resolved path: ' . (string) $credentialsPath);
+            }
+
+            $databaseUrl = env('FIREBASE_DATABASE_URL') ?: config('firebase.projects.app.database.url');
+            if (!$databaseUrl) {
+                throw new \RuntimeException('FIREBASE_DATABASE_URL is not set.');
+            }
+
             $this->factory = (new Factory)
-                ->withServiceAccount(base_path(env('FIREBASE_CREDENTIALS')))
-                ->withDatabaseUri(env('FIREBASE_DATABASE_URL'));
+                ->withServiceAccount($credentialsPath)
+                ->withDatabaseUri($databaseUrl);
 
             $this->auth = $this->factory->createAuth();
             $this->database = $this->factory->createDatabase();
         } catch (\Exception $e) {
             Log::error('Firebase initialization error: ' . $e->getMessage());
+            $this->auth = null;
+            $this->database = null;
         }
     }
 
@@ -33,6 +53,9 @@ class FirebaseService
     public function createCustomToken($userId, array $claims = [])
     {
         try {
+            if (!$this->auth) {
+                throw new \RuntimeException('Firebase Auth is not initialized. Check Firebase credentials and FIREBASE_DATABASE_URL.');
+            }
             $customToken = $this->auth->createCustomToken($userId, $claims);
             return $customToken->toString();
         } catch (\Exception $e) {
@@ -46,6 +69,9 @@ class FirebaseService
      */
     public function database()
     {
+        if (!$this->database) {
+            throw new \RuntimeException('Firebase Database is not initialized. Check Firebase credentials and FIREBASE_DATABASE_URL.');
+        }
         return $this->database;
     }
 

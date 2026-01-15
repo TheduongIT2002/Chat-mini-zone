@@ -29,9 +29,7 @@ Route::get('/clear-cache', function () {
     die('clear!!!');
 });
 
-Route::post('/broadcasting/auth', function () {
-    return Auth::check();
-});
+
 
 // Language routes
 Route::get('language/{locale}', [LanguageController::class, 'switch'])->name('language.switch');
