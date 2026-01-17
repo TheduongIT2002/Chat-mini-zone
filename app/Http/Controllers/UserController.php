@@ -63,7 +63,6 @@ class UserController extends Controller
         });
         
         return view('websites.pages.users.chat',  [
-            'followingLists' => $user->following,
             'followingLists' => $chatUsers,
         ]);
     }
@@ -182,8 +181,7 @@ class UserController extends Controller
           
             $user = User::find($user->id);
             
-          
-            broadcast(new UserOnlineStatusChanged($user));
+
             
             
             Cache::put($cacheKey, now(), now()->addMinutes(2));

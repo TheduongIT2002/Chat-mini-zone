@@ -1,3 +1,7 @@
+// Đảm bảo jQuery đã được load trước khi chạy code
+(function($) {
+    'use strict';
+
 // Biến global để lưu translations
 var translations = {};
 
@@ -66,6 +70,9 @@ $(document).ready(function() {
         listenToUserStatusUpdates();
         
         startActivityHeartbeat();
+        
+        // Khởi động interval để kiểm tra và cập nhật icon xanh định kỳ
+        startStatusCheckInterval();
 
         // Update activity khi user tương tác (scroll, click, type, etc.)
         $(document).on('scroll click keypress mousemove', function() {
@@ -80,6 +87,9 @@ $(document).ready(function() {
         $(window).on('beforeunload', function() {
             if (activityHeartbeatInterval) {
                 clearInterval(activityHeartbeatInterval);
+            }
+            if (statusCheckInterval) {
+                clearInterval(statusCheckInterval);
             }
         });
     }
@@ -240,6 +250,12 @@ function sendMessage() {
 
 var currentChatChannel = null;
 var activityHeartbeatInterval = null;
+// Lưu trữ lastActiveAt của các user để kiểm tra real-time
+var userLastActiveTimes = {};
+// Lưu lastActiveAt cho mỗi user để kiểm tra real-time
+var userLastActiveTimes = {};
+// Interval để kiểm tra và cập nhật icon xanh định kỳ
+var statusCheckInterval = null;
 
 /* Format thời gian hoạt động gần nhất */
 function formatLastActiveTime(dateString) {
@@ -285,13 +301,39 @@ function formatLastActiveTime(dateString) {
 
 
 function updateUserStatus(userId, isOnline, lastActiveAt) {
+    // Lưu lastActiveAt để kiểm tra real-time sau này
+    if (lastActiveAt) {
+        userLastActiveTimes[userId] = lastActiveAt;
+    }
+    
+    // Tính toán isOnline dựa trên lastActiveAt nếu có (user được coi là online nếu hoạt động trong vòng 5 phút)
+    var actualIsOnline = isOnline;
+    if (lastActiveAt) {
+        var lastActive = new Date(lastActiveAt);
+        var now = new Date();
+        var diffMs = now - lastActive;
+        var diffMinutes = Math.floor(diffMs / 60000);
+        // User được coi là online nếu hoạt động trong vòng 5 phút
+        actualIsOnline = diffMinutes < 5;
+    }
+    
     // Update status text
     var statusElement = $('#user-status-' + userId);
     if (statusElement.length) {
-        statusElement.text(isOnline ? 'Đang hoạt động' : 'không hoạt động');
+        statusElement.text(actualIsOnline ? 'Đang hoạt động' : 'không hoạt động');
     }
 
+    // Update icon xanh (avatar-online class)
+    var avatarStatusElement = $('#avatar-status-' + userId);
+    if (avatarStatusElement.length) {
+        if (actualIsOnline) {
+            avatarStatusElement.addClass('avatar-online');
+        } else {
+            avatarStatusElement.removeClass('avatar-online');
+        }
+    }
 
+    // Update time
     var timeElement = $('#user-time-' + userId);
     if (timeElement.length && lastActiveAt) {
         timeElement.find('span').text(formatLastActiveTime(lastActiveAt));
@@ -331,21 +373,85 @@ function updateUserActivity() {
     });
 }
 
+/* Khởi động interval để kiểm tra và cập nhật icon xanh định kỳ dựa trên lastActiveAt */
+function startStatusCheckInterval() {
+    // Clear interval cũ nếu có
+    if (statusCheckInterval) {
+        clearInterval(statusCheckInterval);
+    }
+    
+    // Kiểm tra và cập nhật icon xanh mỗi 30 giây
+    statusCheckInterval = setInterval(function() {
+        checkAndUpdateUserStatuses();
+    }, 30000); // 30 giây
+    
+    // Chạy ngay lập tức lần đầu
+    checkAndUpdateUserStatuses();
+}
+
+/* Kiểm tra và cập nhật icon xanh cho tất cả users dựa trên lastActiveAt */
+function checkAndUpdateUserStatuses() {
+    var now = new Date();
+    
+    // Lặp qua tất cả users trong chat list
+    $('.chat-user').each(function() {
+        var onclickAttr = $(this).attr('onclick');
+        if (onclickAttr) {
+            var match = onclickAttr.match(/loadChat\((\d+)\)/);
+            if (match && match[1]) {
+                var userId = match[1];
+                var lastActiveAt = userLastActiveTimes[userId];
+                
+                if (lastActiveAt) {
+                    var lastActive = new Date(lastActiveAt);
+                    var diffMs = now - lastActive;
+                    var diffMinutes = Math.floor(diffMs / 60000);
+                    
+                    // User được coi là online nếu hoạt động trong vòng 5 phút
+                    var actualIsOnline = diffMinutes < 5;
+                    
+                    // Update icon xanh
+                    var avatarStatusElement = $('#avatar-status-' + userId);
+                    if (avatarStatusElement.length) {
+                        if (actualIsOnline) {
+                            avatarStatusElement.addClass('avatar-online');
+                        } else {
+                            avatarStatusElement.removeClass('avatar-online');
+                        }
+                    }
+                    
+                    // Update status text
+                    var statusElement = $('#user-status-' + userId);
+                    if (statusElement.length) {
+                        statusElement.text(actualIsOnline ? 'Đang hoạt động' : 'không hoạt động');
+                    }
+                }
+            }
+        }
+    });
+}
+
 /* Listen real-time status updates - Đã chuyển sang Firebase */
 /* User status updates hiện được xử lý bởi firebase-presence.js */
 function listenToUserStatusUpdates() {
+    // Lưu lastActiveAt ban đầu từ server cho tất cả users trong chat list
+    $('.chat-user').each(function() {
+        var userId = $(this).data('user-id');
+        var lastActiveAt = $(this).data('last-active');
+        
+        if (userId && lastActiveAt) {
+            // Lưu lastActiveAt ban đầu từ server
+            userLastActiveTimes[userId] = lastActiveAt;
+        }
+    });
+    
     // Đã chuyển sang Firebase - xem firebase-presence.js
     // Watch users từ chat list qua Firebase presence system
     if (window.userPresence && $('.chat-user').length > 0) {
         $('.chat-user').each(function() {
-            // Extract userId từ onclick="loadChat(userId)"
-            var onclickAttr = $(this).attr('onclick');
-            if (onclickAttr) {
-                var match = onclickAttr.match(/loadChat\((\d+)\)/);
-                if (match && match[1]) {
-                    var userId = match[1];
-                    window.userPresence.watchUser(userId);
-                }
+            var userId = $(this).data('user-id');
+            if (userId) {
+                window.userPresence.watchUser(userId);
             }
         });
     }
@@ -449,7 +555,14 @@ function listenToChatChannel() {
             }, { limit: 50 });
         })
         .catch(function (err) {
-            console.error('FirebaseManager is not ready:', err);
+            console.error('❌ FirebaseManager chưa sẵn sàng:', err);
+            console.error('💡 Hướng dẫn: Kiểm tra console để xem lỗi Firebase initialization. Có thể do:');
+            console.error('   1. FIREBASE_DATABASE_URL trong .env không đúng');
+            console.error('   2. Firebase Database chưa được tạo trong Firebase Console');
+            console.error('   3. Firebase credentials file không đúng');
+            
+            // Vẫn cho phép user gửi tin nhắn (backend vẫn hoạt động)
+            // Chỉ không có real-time listener thôi
         });
 
 }
@@ -461,17 +574,61 @@ function waitForFirebaseManager() {
 
         var timer = setInterval(function () {
             attempts++;
-            if (window.firebaseManager && window.firebaseManager.database && typeof window.firebaseManager.listenForChatMessages === 'function') {
-                clearInterval(timer);
-                resolve(true);
-                return;
+            
+            // Kiểm tra FirebaseManager có tồn tại không
+            if (!window.firebaseManager) {
+                if (attempts >= maxAttempts) {
+                    clearInterval(timer);
+                    console.error('❌ FirebaseManager không tồn tại sau ' + maxAttempts + ' lần thử');
+                    reject(new Error('FirebaseManager không tồn tại'));
+                    return;
+                }
+                return; // Tiếp tục đợi
             }
 
-            if (attempts >= maxAttempts) {
-                clearInterval(timer);
-                reject(new Error('timeout'));
+            // Kiểm tra database đã được khởi tạo chưa
+            if (!window.firebaseManager.database) {
+                if (attempts >= maxAttempts) {
+                    clearInterval(timer);
+                    console.error('❌ Firebase Database chưa được khởi tạo. Kiểm tra FIREBASE_DATABASE_URL trong .env');
+                    reject(new Error('Firebase Database chưa được khởi tạo'));
+                    return;
+                }
+                return; // Tiếp tục đợi
             }
+
+            // Kiểm tra hàm listenForChatMessages có tồn tại không
+            if (typeof window.firebaseManager.listenForChatMessages !== 'function') {
+                if (attempts >= maxAttempts) {
+                    clearInterval(timer);
+                    console.error('❌ FirebaseManager.listenForChatMessages không tồn tại');
+                    reject(new Error('listenForChatMessages không tồn tại'));
+                    return;
+                }
+                return; // Tiếp tục đợi
+            }
+
+            // Tất cả đều OK
+            clearInterval(timer);
+            console.log('✅ FirebaseManager đã sẵn sàng sau ' + attempts + ' lần thử');
+            resolve(true);
         }, 100);
     });
 }
 
+// Expose các function cần thiết ra window để có thể gọi từ HTML (onclick, etc.)
+window.loadChat = loadChat;
+window.sendMessage = sendMessage;
+window.handleImageSelect = handleImageSelect;
+window.clearImagePreview = clearImagePreview;
+window.formatMessageTime = formatMessageTime;
+window.formatLastActiveTime = formatLastActiveTime;
+window.updateUserStatus = updateUserStatus;
+window.startActivityHeartbeat = startActivityHeartbeat;
+window.updateUserActivity = updateUserActivity;
+window.listenToUserStatusUpdates = listenToUserStatusUpdates;
+window.listenToChatChannel = listenToChatChannel;
+window.waitForFirebaseManager = waitForFirebaseManager;
+
+// End IIFE - đảm bảo jQuery được truyền vào
+})(typeof jQuery !== 'undefined' ? jQuery : window.$ || window.jQuery);
