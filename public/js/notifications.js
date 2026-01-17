@@ -3,6 +3,8 @@
  * Handles real-time notifications via Pusher
  */
 
+import axios from 'axios';
+
 class NotificationManager {
     constructor() {
         this.userId = this.getCurrentUserId();

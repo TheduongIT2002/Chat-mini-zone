@@ -27992,6 +27992,7 @@ var FirebaseManager = /*#__PURE__*/function () {
     this.database = null;
     this.currentUser = null;
     this.listeners = new Map();
+    this.presenceInterval = null; // Interval để cập nhật last_seen định kỳ
   }
 
   /**
@@ -28013,27 +28014,43 @@ var FirebaseManager = /*#__PURE__*/function () {
               return axios__WEBPACK_IMPORTED_MODULE_3__["default"].get('/firebase/config');
             case 4:
               configResponse = _context.sent;
-              firebaseConfig = configResponse.data.config; // Initialize Firebase
+              firebaseConfig = configResponse.data.config;
+              if (!(!firebaseConfig || !firebaseConfig.databaseURL)) {
+                _context.next = 8;
+                break;
+              }
+              throw new Error('Firebase config không hợp lệ hoặc thiếu databaseURL. Kiểm tra FIREBASE_DATABASE_URL trong .env');
+            case 8:
+              console.log('📋 Firebase config:', {
+                projectId: firebaseConfig.projectId,
+                databaseURL: firebaseConfig.databaseURL
+              });
+
+              // Initialize Firebase
               this.app = (0,firebase_app__WEBPACK_IMPORTED_MODULE_0__.initializeApp)(firebaseConfig);
               this.auth = (0,firebase_auth__WEBPACK_IMPORTED_MODULE_1__.getAuth)(this.app);
               this.database = (0,firebase_database__WEBPACK_IMPORTED_MODULE_2__.getDatabase)(this.app);
               console.log('✅ Firebase initialized successfully');
 
               // Authenticate with custom token
-              _context.next = 12;
+              _context.next = 15;
               return this.authenticateUser();
-            case 12:
-              return _context.abrupt("return", true);
             case 15:
-              _context.prev = 15;
+              return _context.abrupt("return", true);
+            case 18:
+              _context.prev = 18;
               _context.t0 = _context["catch"](0);
               console.error('❌ Firebase initialization error:', _context.t0);
+              console.error('💡 Kiểm tra:');
+              console.error('   1. FIREBASE_DATABASE_URL trong .env có đúng không?');
+              console.error('   2. Firebase Database đã được tạo trong Firebase Console chưa?');
+              console.error('   3. Firebase credentials file có đúng không?');
               return _context.abrupt("return", false);
-            case 19:
+            case 26:
             case "end":
               return _context.stop();
           }
-        }, _callee, this, [[0, 15]]);
+        }, _callee, this, [[0, 18]]);
       }));
       function initialize() {
         return _initialize.apply(this, arguments);
@@ -28400,6 +28417,23 @@ var FirebaseManager = /*#__PURE__*/function () {
           online: false,
           last_seen: Date.now()
         });
+
+        // Clear interval cũ nếu có
+        if (this.presenceInterval) {
+          clearInterval(this.presenceInterval);
+        }
+
+        // Cập nhật last_seen định kỳ mỗi 30 giây khi user đang online
+        this.presenceInterval = setInterval(function () {
+          try {
+            (0,firebase_database__WEBPACK_IMPORTED_MODULE_2__.update)(presenceRef, {
+              last_seen: Date.now()
+            });
+          } catch (error) {
+            console.error('Firebase update last_seen error:', error);
+          }
+        }, 30000); // 30 giây
+
         console.log('🔥 Presence setup complete for user:', userId);
       } catch (error) {
         console.error('Firebase presence error:', error);
