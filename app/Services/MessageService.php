@@ -48,11 +48,14 @@ class MessageService
         // Load sender relationship để có avatar
         $message->load('sender');
 
-        // Push to Firebase Realtime Database for realtime chat (replace Pusher/Echo)
+        // Đẩy tin nhắn lên Firebase Realtime Database để chat real-time (thay thế Pusher/Echo)
+        // Firebase không cho phép dấu chấm (.) trong key, nên chuyển "1.2" thành "1_2"
+        $firebaseChatId = str_replace('.', '_', $chatId);
+        
         try {
             $this->firebaseService
                 ->database()
-                ->getReference("chats/{$chatId}/messages/{$message->id}")
+                ->getReference("chats/{$firebaseChatId}/messages/{$message->id}")
                 ->set([
                     'id' => $message->id,
                     'chat_id' => $chatId,
@@ -73,7 +76,7 @@ class MessageService
             ]);
         }
 
-        // Keep legacy broadcast for now (can be removed after Firebase migration is verified)
+        // Giữ lại broadcast cũ tạm thời (có thể xóa sau khi xác nhận migration Firebase thành công)
         // broadcast(new MessageSent($message));
 
         return $message;

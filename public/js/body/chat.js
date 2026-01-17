@@ -48,7 +48,7 @@ $(document).ready(function() {
     var cachedTime = localStorage.getItem('translations_timestamp');
     var cached = localStorage.getItem('translations');
 
-    // Check if cache is valid (< 1 hour old và cùng locale)
+    // Kiểm tra cache có hợp lệ không (< 1 giờ và cùng locale)
     var cacheAge = Date.now() - (parseInt(cachedTime) || 0);
     var cacheValid = cached && cachedLocale === currentLocale && cacheAge < 3600000; // 1 giờ
 
@@ -351,10 +351,12 @@ function listenToUserStatusUpdates() {
 
 /* hiển thị khung chat khi click  vào  user */
 function loadChat(userId) {
-    // Leave channel cũ nếu có
+    // Rời khỏi channel cũ nếu có
     if (currentChatChannel) {
+        // Chuyển đổi chatId từ format Laravel (1.2) sang format Firebase (1_2)
+        var firebaseChatId = currentChatChannel.replace(/\./g, '_');
         if (window.firebaseManager && typeof window.firebaseManager.stopChatListener === 'function') {
-            window.firebaseManager.stopChatListener(currentChatChannel);
+            window.firebaseManager.stopChatListener(firebaseChatId);
         }
         currentChatChannel = null;
     }
@@ -379,29 +381,30 @@ function loadChat(userId) {
 function listenToChatChannel() {
     var senderId = $('meta[name="user-id"]').attr('content');
     var receiverId = $('#input-receiver-id').val();
-    // Tạo channel đồng nhất giữa hai người
+    // Tạo channel đồng nhất giữa hai người (format cho Laravel DB)
     var chatId = senderId < receiverId
-        ? `chat.${senderId}.${receiverId}`
-        : `chat.${receiverId}.${senderId}`;
+        ? `${senderId}.${receiverId}`
+        : `${receiverId}.${senderId}`;
 
+    // Firebase không cho phép dấu chấm (.) trong key, nên chuyển "1.2" thành "1_2"
+    var firebaseChatId = chatId.replace(/\./g, '_');
 
-
-    // Lưu chatId hiện tại để stop listener khi switch chat
+    // Lưu chatId hiện tại để dừng listener khi chuyển sang chat khác
     currentChatChannel = chatId;
 
-    // Wait for FirebaseManager to be ready
+    // Đợi FirebaseManager sẵn sàng
     waitForFirebaseManager()
         .then(function () {
-            // Stop old listener (defensive)
+            // Dừng listener cũ (phòng ngừa) - sử dụng format Firebase
             if (window.firebaseManager && typeof window.firebaseManager.stopChatListener === 'function') {
-                window.firebaseManager.stopChatListener(chatId);
+                window.firebaseManager.stopChatListener(firebaseChatId);
             }
 
-            // Listen messages from Firebase RTDB (replaces Pusher/Echo)
-            window.firebaseManager.listenForChatMessages(chatId, function (data) {
+            // Lắng nghe tin nhắn từ Firebase RTDB (thay thế Pusher/Echo)
+            window.firebaseManager.listenForChatMessages(firebaseChatId, function (data) {
                 var currentUserId = $('meta[name="user-id"]').attr('content');
 
-                // Ignore messages sent by current user (we already append on AJAX success)
+                // Bỏ qua tin nhắn do người dùng hiện tại gửi (đã append khi AJAX success)
                 if (data.sender_id != currentUserId) {
                     // Xử lý avatar path
                     var avatarPath = data.sender_avatar;
@@ -452,11 +455,11 @@ function listenToChatChannel() {
 function waitForFirebaseManager() {
     return new Promise(function (resolve, reject) {
         var attempts = 0;
-        var maxAttempts = 100; // ~10s
+        var maxAttempts = 100; // ~10 giây
 
         var timer = setInterval(function () {
             attempts++;
-            if (window.firebaseManager && window.firebaseManager.currentUser && typeof window.firebaseManager.listenForChatMessages === 'function') {
+            if (window.firebaseManager && window.firebaseManager.database && typeof window.firebaseManager.listenForChatMessages === 'function') {
                 clearInterval(timer);
                 resolve(true);
                 return;
