@@ -13,18 +13,18 @@ class AiAvatarService
 {
     // Hugging Face API endpoints (FREE)
     private const HUGGING_FACE_API = 'https://api-inference.huggingface.co/models/';
-    
+
     // Available AI models for different styles (VERIFIED WORKING 2025)
     // Using FLUX models - latest and best quality from Hugging Face
     private const MODELS = [
-        'realistic' => 'black-forest-labs/FLUX.1-dev',        // Best quality, slower
-        'anime' => 'black-forest-labs/FLUX.1-schnell',        // Fast generation
-        'cyberpunk' => 'black-forest-labs/FLUX.1-schnell',    // Fast generation
-        'artistic' => 'black-forest-labs/FLUX.1-dev',         // Best quality
-        'chibi' => 'black-forest-labs/FLUX.1-schnell',        // Fast generation
-        'fantasy' => 'black-forest-labs/FLUX.1-dev',          // Best quality
-        'pixel' => 'black-forest-labs/FLUX.1-schnell',        // Fast generation
-        'oil_painting' => 'black-forest-labs/FLUX.1-dev',     // Best quality
+        'realistic' => 'black-forest-labs/FLUX.1-dev',
+        'anime' => 'black-forest-labs/FLUX.1-schnell',
+        'cyberpunk' => 'black-forest-labs/FLUX.1-schnell',
+        'artistic' => 'black-forest-labs/FLUX.1-dev',
+        'chibi' => 'black-forest-labs/FLUX.1-schnell',
+        'fantasy' => 'black-forest-labs/FLUX.1-dev',
+        'pixel' => 'black-forest-labs/FLUX.1-schnell',
+        'oil_painting' => 'black-forest-labs/FLUX.1-dev',
     ];
 
     // Style-specific prompt enhancements
@@ -49,23 +49,23 @@ class AiAvatarService
         try {
             // Get model for the selected style
             $model = self::MODELS[$style] ?? self::MODELS['realistic'];
-            
+
             // Enhance prompt with style-specific details
             $enhancedPrompt = $this->enhancePrompt($prompt, $style);
-            
+
             // Call Hugging Face API
             $imageData = $this->callHuggingFaceApi($model, $enhancedPrompt);
-            
+
             if (!$imageData) {
                 throw new Exception('Failed to generate image from AI service');
             }
-            
+
             // Save the generated image
             $imagePath = $this->saveGeneratedImage($imageData, $userId);
-            
+
             // Calculate generation time
             $generationTime = time() - $startTime;
-            
+
             // Save to database
             $aiAvatar = AiGeneratedAvatar::create([
                 'user_id' => $userId,
@@ -76,7 +76,7 @@ class AiAvatarService
                 'is_current_avatar' => false,
                 'generation_time' => $generationTime,
             ]);
-            
+
             return [
                 'status' => 200,
                 'success' => true,
@@ -89,7 +89,7 @@ class AiAvatarService
                     'generation_time' => $aiAvatar->generation_time,
                 ]
             ];
-            
+
         } catch (Exception $e) {
             return [
                 'status' => 500,
@@ -108,7 +108,7 @@ class AiAvatarService
         try {
             // Get API token from .env (required for Hugging Face)
             $apiToken = env('HUGGING_FACE_API_TOKEN');
-            
+
             if (!$apiToken) {
                 throw new Exception('Hugging Face API token is required. Please add HUGGING_FACE_API_TOKEN to your .env file. Get it free at: https://huggingface.co/settings/tokens');
             }
@@ -157,7 +157,7 @@ class AiAvatarService
             ]);
 
             throw new Exception('API returned status: ' . $response->status() . ' for model: ' . $model);
-            
+
         } catch (Exception $e) {
             throw new Exception('API call failed: ' . $e->getMessage());
         }
@@ -169,10 +169,10 @@ class AiAvatarService
     private function enhancePrompt($prompt, $style)
     {
         $styleEnhancement = self::STYLE_PROMPTS[$style] ?? self::STYLE_PROMPTS['realistic'];
-        
+
         // Add negative prompts to improve quality
         $negativePrompts = 'low quality, blurry, distorted, deformed, ugly, bad anatomy';
-        
+
         return $prompt . ', ' . $styleEnhancement . '. Negative: ' . $negativePrompts;
     }
 
@@ -183,9 +183,9 @@ class AiAvatarService
     {
         $fileName = 'ai_avatar_' . $userId . '_' . Str::random(10) . '.png';
         $path = 'ai-avatars/' . $userId . '/' . $fileName;
-        
+
         Storage::disk('public')->put($path, $imageData);
-        
+
         return $path;
     }
 
@@ -198,20 +198,20 @@ class AiAvatarService
             $aiAvatar = AiGeneratedAvatar::where('id', $avatarId)
                 ->where('user_id', $userId)
                 ->firstOrFail();
-            
+
             // Update all previous avatars to not current
             AiGeneratedAvatar::where('user_id', $userId)
                 ->update(['is_current_avatar' => false]);
-            
+
             // Set this avatar as current
             $aiAvatar->is_current_avatar = true;
             $aiAvatar->save();
-            
+
             // Update user's avatar
             $user = User::find($userId);
             $user->avatar = $aiAvatar->image_path;
             $user->save();
-            
+
             return [
                 'status' => 200,
                 'success' => true,
@@ -220,7 +220,7 @@ class AiAvatarService
                     'avatar_url' => $aiAvatar->image_url
                 ]
             ];
-            
+
         } catch (Exception $e) {
             return [
                 'status' => 500,
@@ -250,13 +250,13 @@ class AiAvatarService
                         'created_at' => $avatar->created_at->diffForHumans(),
                     ];
                 });
-            
+
             return [
                 'status' => 200,
                 'success' => true,
                 'data' => $avatars
             ];
-            
+
         } catch (Exception $e) {
             return [
                 'status' => 500,
@@ -275,19 +275,19 @@ class AiAvatarService
             $aiAvatar = AiGeneratedAvatar::where('id', $avatarId)
                 ->where('user_id', $userId)
                 ->firstOrFail();
-            
+
             // Delete image file
             Storage::disk('public')->delete($aiAvatar->image_path);
-            
+
             // Delete database record
             $aiAvatar->delete();
-            
+
             return [
                 'status' => 200,
                 'success' => true,
                 'message' => 'Avatar deleted successfully!',
             ];
-            
+
         } catch (Exception $e) {
             return [
                 'status' => 500,

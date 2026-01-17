@@ -42,7 +42,7 @@ class FirebaseController extends Controller
             if (!$customToken) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Failed to create Firebase token'
+                    'message' => 'Failed to create Firebase token (Firebase service not initialized). Check FIREBASE_CREDENTIALS and FIREBASE_DATABASE_URL.'
                 ], 500);
             }
 

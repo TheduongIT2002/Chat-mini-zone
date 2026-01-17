@@ -3,9 +3,10 @@
  * Thay thế Pusher/Echo cho WebRTC Call System
  */
 
+import axios from 'axios';
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInWithCustomToken, onAuthStateChanged } from 'firebase/auth';
-import { getDatabase, ref, onValue, set, update, remove, push, onDisconnect } from 'firebase/database';
+import { getDatabase, ref, onValue, get, set, update, remove, push, onDisconnect, onChildAdded, query, limitToLast } from 'firebase/database';
 
 class FirebaseManager {
     constructor() {
@@ -14,6 +15,7 @@ class FirebaseManager {
         this.database = null;
         this.currentUser = null;
         this.listeners = new Map();
+        this.presenceInterval = null; // Interval để cập nhật last_seen định kỳ
     }
 
     /**
@@ -26,6 +28,15 @@ class FirebaseManager {
             // Get Firebase config from backend
             const configResponse = await axios.get('/firebase/config');
             const firebaseConfig = configResponse.data.config;
+
+            if (!firebaseConfig || !firebaseConfig.databaseURL) {
+                throw new Error('Firebase config không hợp lệ hoặc thiếu databaseURL. Kiểm tra FIREBASE_DATABASE_URL trong .env');
+            }
+
+            console.log('📋 Firebase config:', {
+                projectId: firebaseConfig.projectId,
+                databaseURL: firebaseConfig.databaseURL
+            });
 
             // Initialize Firebase
             this.app = initializeApp(firebaseConfig);
@@ -40,6 +51,10 @@ class FirebaseManager {
             return true;
         } catch (error) {
             console.error('❌ Firebase initialization error:', error);
+            console.error('💡 Kiểm tra:');
+            console.error('   1. FIREBASE_DATABASE_URL trong .env có đúng không?');
+            console.error('   2. Firebase Database đã được tạo trong Firebase Console chưa?');
+            console.error('   3. Firebase credentials file có đúng không?');
             return false;
         }
     }
@@ -285,6 +300,22 @@ class FirebaseManager {
                 last_seen: Date.now(),
             });
 
+            // Clear interval cũ nếu có
+            if (this.presenceInterval) {
+                clearInterval(this.presenceInterval);
+            }
+
+            // Cập nhật last_seen định kỳ mỗi 30 giây khi user đang online
+            this.presenceInterval = setInterval(() => {
+                try {
+                    update(presenceRef, {
+                        last_seen: Date.now(),
+                    });
+                } catch (error) {
+                    console.error('Firebase update last_seen error:', error);
+                }
+            }, 30000); // 30 giây
+
             console.log('🔥 Presence setup complete for user:', userId);
         } catch (error) {
             console.error('Firebase presence error:', error);
@@ -300,17 +331,45 @@ class FirebaseManager {
 
             const unsubscribe = onValue(presenceRef, (snapshot) => {
                 if (!snapshot.exists()) {
-                    callback({ online: false });
+                    callback({ online: false, last_seen: null });
                     return;
                 }
 
                 const status = snapshot.val();
+                // Đảm bảo last_seen luôn có giá trị
+                if (!status.last_seen && status.online) {
+                    status.last_seen = Date.now();
+                }
                 callback(status);
             });
 
             this.listeners.set(`presence_${userId}`, unsubscribe);
         } catch (error) {
             console.error('Firebase listen presence error:', error);
+        }
+    }
+
+    /**
+     * Get current user status (one-time read)
+     */
+    async getUserStatus(userId) {
+        try {
+            const presenceRef = ref(this.database, `presence/${userId}`);
+            const snapshot = await get(presenceRef);
+
+            if (!snapshot.exists()) {
+                return { online: false, last_seen: null };
+            }
+
+            const status = snapshot.val();
+            // Đảm bảo last_seen luôn có giá trị
+            if (!status.last_seen && status.online) {
+                status.last_seen = Date.now();
+            }
+            return status;
+        } catch (error) {
+            console.error('Firebase get user status error:', error);
+            return { online: false, last_seen: null };
         }
     }
 
@@ -340,6 +399,33 @@ class FirebaseManager {
         this.listeners.clear();
         console.log('🔥 All listeners stopped');
     }
+
+    /**
+     * Listen for chat messages (Realtime Database)
+     * Path: chats/{chatId}/messages/{messageId}
+     */
+    listenForChatMessages(chatId, callback, options = {}) {
+        try {
+            const limit = options.limit || 50;
+            const messagesRef = ref(this.database, `chats/${chatId}/messages`);
+            const messagesQuery = query(messagesRef, limitToLast(limit));
+
+            const unsubscribe = onChildAdded(messagesQuery, (snapshot) => {
+                if (!snapshot.exists()) return;
+                const message = snapshot.val();
+                callback(message);
+            });
+
+            this.listeners.set(`chat_${chatId}`, unsubscribe);
+            console.log('🔥 Listening for chat messages:', chatId);
+        } catch (error) {
+            console.error('Firebase listen chat error:', error);
+        }
+    }
+
+    stopChatListener(chatId) {
+        this.stopListening(`chat_${chatId}`);
+    }
 }
 
 // Create singleton instance
@@ -350,3 +436,19 @@ window.firebaseManager = firebaseManager;
 
 export default firebaseManager;
 
+// Auto-initialize once on page load so other scripts (chat/presence/call) can rely on it.
+if (typeof window !== 'undefined') {
+    window.__firebaseManagerInitStarted = window.__firebaseManagerInitStarted || false;
+
+    const startInit = async () => {
+        if (window.__firebaseManagerInitStarted) return;
+        window.__firebaseManagerInitStarted = true;
+        await firebaseManager.initialize();
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startInit);
+    } else {
+        startInit();
+    }
+}

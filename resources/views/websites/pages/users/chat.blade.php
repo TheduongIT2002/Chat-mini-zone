@@ -70,11 +70,22 @@
                                                                 <div class="chat-list">
                                                                     @foreach($followingLists as $followingList)
                                                                         @if(areFriends(auth()->user()->id, $followingList->id ))
-                                                                            <div class="chat-user animate fadeUp delay-{{$followingList->id}}" onclick="loadChat({{$followingList->id}})">
+                                                                            @php
+                                                                                // Tính toán is_online dựa trên last_active_time thay vì chỉ dựa vào field is_online
+                                                                                $isOnline = false;
+                                                                                if ($followingList->last_active_time) {
+                                                                                    $lastActive = \Carbon\Carbon::parse($followingList->last_active_time);
+                                                                                    $now = \Carbon\Carbon::now();
+                                                                                    $diffMinutes = $now->diffInMinutes($lastActive);
+                                                                                    // User được coi là online nếu hoạt động trong vòng 5 phút
+                                                                                    $isOnline = $diffMinutes < 5;
+                                                                                }
+                                                                            @endphp
+                                                                            <div class="chat-user animate fadeUp delay-{{$followingList->id}}" onclick="loadChat({{$followingList->id}})" data-user-id="{{$followingList->id}}" data-last-active="{{$followingList->last_active_time ? \Carbon\Carbon::parse($followingList->last_active_time)->toIso8601String() : ''}}">
                                                                                 <div class="user-section">
                                                                                     <div class="row valign-wrapper">
                                                                                         <div class="col s2 media-image online pr-0">
-                                                                                            <span id="avatar-status-{{$followingList->id}}" class="avatar-status {{$followingList->is_online ? "avatar-online" : ""}}">
+                                                                                            <span id="avatar-status-{{$followingList->id}}" class="avatar-status{{ $isOnline ? ' avatar-online' : '' }}">
                                                                                                 <img
                                                                                                     src="{{ $followingList->avatar == 'uploads/image/avatar_default.png' ? asset($followingList->avatar) : asset('storage/'.$followingList->avatar) }}"
                                                                                                     alt=""
@@ -83,7 +94,7 @@
                                                                                         <div class="col s10">
                                                                                             <p class="m-0 blue-grey-text text-darken-4 font-weight-700">
                                                                                                 {{$followingList->name}}</p>
-                                                                                            <p id="user-status-{{$followingList->id}}" class="m-0 info-text">{{$followingList->is_online  ? 'Đang hoạt động' : 'không hoạt động'}}</p>
+                                                                                            <p id="user-status-{{$followingList->id}}" class="m-0 info-text">{{$isOnline ? 'Đang hoạt động' : 'không hoạt động'}}</p>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>

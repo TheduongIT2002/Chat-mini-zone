@@ -33,6 +33,6 @@ class UpdateUserOnlineStatus
         ]);
 
         // Broadcast cho tất cả users (không dùng toOthers)
-        broadcast(new UserOnlineStatusChanged($user));
+        // broadcast(new UserOnlineStatusChanged($user));
     }
 }
