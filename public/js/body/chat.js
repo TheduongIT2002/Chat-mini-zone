@@ -62,8 +62,9 @@ $(document).ready(function() {
 
     // Khởi động real-time status updates
     if ($('.chat-user').length > 0) {
-
+        // User status updates được xử lý bởi Firebase (đã thay thế Echo/Pusher)
         listenToUserStatusUpdates();
+        
         startActivityHeartbeat();
 
         // Update activity khi user tương tác (scroll, click, type, etc.)
@@ -330,23 +331,24 @@ function updateUserActivity() {
     });
 }
 
-/* Listen real-time status updates */
+/* Listen real-time status updates - Đã chuyển sang Firebase */
+/* User status updates hiện được xử lý bởi firebase-presence.js */
 function listenToUserStatusUpdates() {
-
-    Echo.private('users')
-        .listen('UserOnlineStatusChanged', (data) => {
-            console.log('User status changed:', data);
-
-            // Update UI cho user này
-            updateUserStatus(
-                data.user_id,
-                data.is_online,
-                data.last_active_at
-            );
-        })
-        .error((error) => {
-            console.error('Error connecting to users channel:', error);
+    // Đã chuyển sang Firebase - xem firebase-presence.js
+    // Watch users từ chat list qua Firebase presence system
+    if (window.userPresence && $('.chat-user').length > 0) {
+        $('.chat-user').each(function() {
+            // Extract userId từ onclick="loadChat(userId)"
+            var onclickAttr = $(this).attr('onclick');
+            if (onclickAttr) {
+                var match = onclickAttr.match(/loadChat\((\d+)\)/);
+                if (match && match[1]) {
+                    var userId = match[1];
+                    window.userPresence.watchUser(userId);
+                }
+            }
         });
+    }
 }
 
 /* hiển thị khung chat khi click  vào  user */
